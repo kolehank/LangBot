@@ -413,11 +413,10 @@ export default function RunnerSelect({
           installed: 'plugins.installed',
           noInstalled: 'agents.commandProcessor.noPlugins',
           marketplace: 'plugins.marketplace',
-          marketUrl:
-            'https://space.langbot.app/market?type=plugin&component=Command',
+          marketUrl: '',
           noMarketplace: 'agents.commandProcessor.noMarketplace',
           docs: 'agents.commandProcessor.docs',
-          docsUrl: 'https://langbot.app/docs/zh/plugin/dev/components/command',
+          docsUrl: '',
           loadingCatalog: 'agents.commandProcessor.loadingCatalog',
           catalogUnavailable: 'agents.commandProcessor.catalogUnavailable',
           diagnosis: 'agents.commandProcessor.diagnosis',
@@ -437,13 +436,13 @@ export default function RunnerSelect({
             usage === 'event'
               ? 'plugins.marketplace'
               : 'agents.marketplaceRunners',
-          marketUrl: `https://space.langbot.app/market?type=plugin&component=Runner&runner_usage=${usage}`,
+          marketUrl: '',
           noMarketplace: 'wizard.aiEngine.noMarketplaceRunners',
           docs:
             usage === 'event'
               ? 'bots.routingHelp.docs'
               : 'bots.routingHelp.runnerDocs',
-          docsUrl: 'https://langbot.app/docs/zh/plugin/dev/components/runner',
+          docsUrl: '',
           loadingCatalog: 'wizard.aiEngine.loadingCatalog',
           catalogUnavailable: 'wizard.aiEngine.catalogUnavailable',
           diagnosis: 'agents.runnerDiagnosis',
@@ -597,6 +596,7 @@ export default function RunnerSelect({
                 <Store className="size-3.5" />
                 {t(copy.marketplace)}
               </span>
+              {copy.marketUrl && (
               <a
                 href={copy.marketUrl}
                 target="_blank"
@@ -608,6 +608,7 @@ export default function RunnerSelect({
                 {t('agents.viewMarketplace')}
                 <ExternalLink className="size-3" />
               </a>
+              )}
             </SelectLabel>
             {catalogLoading && marketplaceOptions.length === 0 ? (
               <div className="flex items-center gap-2 px-2 py-1.5 text-xs text-muted-foreground">
@@ -644,6 +645,7 @@ export default function RunnerSelect({
             )}
           </SelectGroup>
           <SelectSeparator />
+          {copy.docsUrl && (
           <a
             href={copy.docsUrl}
             target="_blank"
@@ -655,6 +657,7 @@ export default function RunnerSelect({
             {t(copy.docs)}
             <ExternalLink className="size-3" />
           </a>
+          )}
         </SelectContent>
       </Select>
       {!diagnosing && runnerProblem && (

@@ -121,7 +121,7 @@ class DummyAPIClient:
                     aget=AsyncMock(return_value=DummyResponse(SimpleNamespace(items=[]))),
                 ),
                 chat=SimpleNamespace(
-                    aget=AsyncMock(return_value=DummyResponse(SimpleNamespace(chat_id='chat-1', name='LangBot Team')))
+                    aget=AsyncMock(return_value=DummyResponse(SimpleNamespace(chat_id='chat-1', name='DSimbot Team')))
                 ),
                 image=SimpleNamespace(
                     acreate=AsyncMock(return_value=DummyResponse(SimpleNamespace(image_key='img-key')))
@@ -190,7 +190,7 @@ def make_adapter(config: dict | None = None) -> LarkAdapter:
             {
                 'app_id': 'cli_xxx',
                 'app_secret': 'secret',
-                'bot_name': 'LangBotDev',
+                'bot_name': 'DSimbotDev',
                 'enable-webhook': False,
                 'enable-stream-reply': False,
                 'app_type': 'self',
@@ -775,7 +775,7 @@ async def test_lark_streaming_card_uses_strictly_increasing_sequences():
     assert 'header' not in final_card
     assert (
         final_card['body']['elements'][-1]['columns'][1]['elements'][0]['content']
-        == '[LangBot](https://langbot.app?utm_source=feishu&utm_medium=bot_card&utm_campaign=langbot)'
+        == 'DSimbot'
     )
     assert not final_card['config'].get('streaming_mode', False)
     assert 'response-1' not in adapter.card_id_dict
@@ -1086,7 +1086,8 @@ def test_lark_stream_card_separates_multiple_reasoning_rounds():
     assert panel['elements'][0]['content'] == 'first thought\n\nsecond thought'
     assert answer['content'] == 'first answer\n\nfinal answer'
     assert 'AI' in footer['columns'][0]['elements'][0]['content']
-    assert footer['columns'][1]['elements'][0]['icon']['tag'] == 'custom_icon'
+    assert footer['columns'][1]['elements'][0]['content'] == 'DSimbot'
+    assert 'icon' not in footer['columns'][1]['elements'][0]
 
 
 def test_lark_live_preview_is_bounded_but_final_reasoning_is_complete():
@@ -1110,7 +1111,7 @@ async def test_lark_stream_card_creation_is_async_and_branded():
     assert 'header' not in card
     assert (
         card['body']['elements'][-1]['columns'][1]['elements'][0]['content']
-        == '[LangBot](https://langbot.app?utm_source=feishu&utm_medium=bot_card&utm_campaign=langbot)'
+        == 'DSimbot'
     )
     assert card['config']['streaming_mode'] is True
     assert card['body']['elements'][0]['element_id'] == 'streaming_txt'

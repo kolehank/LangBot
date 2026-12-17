@@ -387,7 +387,7 @@ class TestUserServiceAuthenticate:
         service = UserService(ap)
 
         # Execute & Verify
-        with pytest.raises(ValueError, match='Please sign in with your LangBot Account'):
+        with pytest.raises(ValueError, match='Please sign in with your DSimbot Account'):
             await service.authenticate('space@example.com', 'password')
 
 
@@ -764,7 +764,7 @@ class TestUserServiceCreateOrUpdateSpaceUser:
         )
         service = UserService(ap)
 
-        with pytest.raises(ControlPlaneDirectoryRequiredError, match='LangBot Account'):
+        with pytest.raises(ControlPlaneDirectoryRequiredError, match='DSimbot Account'):
             await service.register_invited_account('invite-token', 'member@example.com', 'password')
 
     async def test_create_or_update_new_space_user_first_init(self):

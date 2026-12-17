@@ -41,7 +41,7 @@ export default {
   details: '迁移详情',
   notices: {
     customRunner:
-      '旧版自定义 Runner 需要改写为插件 Runner 后再绑定。参见插件开发文档：https://langbot.app/docs/zh/plugin/dev/tutor',
+      '旧版自定义 Runner 需要改写为插件 Runner 后再绑定。参见插件开发文档：',
     fieldDropped:
       '未识别的旧字段或配置段已从活动配置中移除，原值保存在迁移备份中。',
     valueRepaired:

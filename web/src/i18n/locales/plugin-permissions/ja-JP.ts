@@ -53,8 +53,8 @@ export default {
   },
   capability: {
     langbot_info: {
-      label: 'LangBot バージョン',
-      description: 'LangBot のバージョンを取得',
+      label: 'DSimbot バージョン',
+      description: 'DSimbot のバージョンを取得',
     },
     bot_read: {
       label: 'ボットの読み取り',

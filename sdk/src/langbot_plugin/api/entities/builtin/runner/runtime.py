@@ -13,7 +13,7 @@ class AgentRuntimeContext(pydantic.BaseModel):
     """
 
     langbot_version: str | None = None
-    """LangBot host version."""
+    """DSimbot host version."""
 
     trace_id: str | None = None
     """Trace ID for observability."""

@@ -163,7 +163,7 @@ def _adapt_path_for_e2b(path: str) -> str:
 
 
 def _rewrite_command_paths_for_e2b(command: str) -> str:
-    """Rewrite LangBot's logical /workspace paths for E2B's real writable path."""
+    """Rewrite DSimbot's logical /workspace paths for E2B's real writable path."""
     return re.sub(r"(?<![\w.-])/workspace(?=$|/|[^\w.-])", E2B_WORKSPACE_DIR, command)
 
 
@@ -186,7 +186,7 @@ class E2BSandboxBackend(BaseSandboxBackend):
     Supports both E2B cloud service and self-hosted CubeSandbox.
     Configuration sources (priority from high to low):
     1. Environment variables: E2B_API_KEY, E2B_API_URL, E2B_SANDBOX_URL
-    2. Configuration passed via configure() method (from LangBot config.yaml)
+    2. Configuration passed via configure() method (from DSimbot config.yaml)
     """
 
     content_addressed_mounts = True
@@ -215,7 +215,7 @@ class E2BSandboxBackend(BaseSandboxBackend):
         )
 
     def configure(self, config: dict) -> None:
-        """Apply configuration from LangBot config.yaml.
+        """Apply configuration from DSimbot config.yaml.
 
         Environment variables take precedence over config.yaml values.
         """
@@ -540,7 +540,7 @@ class E2BSandboxBackend(BaseSandboxBackend):
             if kept is not None:
                 network = kept.metadata.get(_DURABLE_NETWORK_METADATA)
                 if network is None:
-                    # Older LangBot versions left network policy to the provider.
+                    # Older DSimbot versions left network policy to the provider.
                     try:
                         info = await _AsyncSandbox.get_info(
                             sandbox_id=kept.sandbox_id, **self._connection_kwargs()
@@ -793,7 +793,7 @@ class E2BSandboxBackend(BaseSandboxBackend):
             create_kwargs["metadata"] = metadata
 
         self.logger.info(
-            f"LangBot Box backend start_session: backend=e2b "
+            f"DSimbot Box backend start_session: backend=e2b "
             f"session_id={spec.session_id} "
             f"template={create_kwargs.get('template', 'default')} "
             f"network={spec.network.value} "
@@ -1838,7 +1838,7 @@ if candidate != manifest or 'sha256:'+hashlib.sha256(body).hexdigest() != expect
     async def stop_session(self, session: BoxSessionInfo):
         """Pause a retained workspace or kill a disposable sandbox."""
         self.logger.info(
-            f"LangBot Box backend stop_session: backend=e2b "
+            f"DSimbot Box backend stop_session: backend=e2b "
             f"session_id={session.session_id} sandbox_id={session.backend_session_id}"
         )
 

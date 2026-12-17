@@ -16,9 +16,9 @@ spec:
   categories:
     - china
   help_links:
-    zh: https://langbot.app/docs/zh/usage/platforms/wxoa
-    en: https://langbot.app/docs/en/usage/platforms/wxoa
-    ja: https://langbot.app/docs/ja/usage/platforms/wxoa
+    zh: ''
+    en: ''
+    ja: ''
   config:
     - name: webhook_url
       label:
@@ -38,9 +38,9 @@ spec:
         zh_Hans: IP 白名单
         zh_Hant: IP 白名單
       description:
-        en_US: Add these outbound IPs of the LangBot server to the IP whitelist in the "Basic Configuration" of the WeChat Official Account platform
-        zh_Hans: 请将这些 LangBot 服务器的出网 IP 添加到微信公众平台「基本配置」中的 IP 白名单
-        zh_Hant: 請將這些 LangBot 伺服器的出網 IP 加入微信公眾平台「基本配置」中的 IP 白名單
+        en_US: Add these outbound IPs of the DSimbot server to the IP whitelist in the "Basic Configuration" of the WeChat Official Account platform
+        zh_Hans: 请将这些 DSimbot 服务器的出网 IP 添加到微信公众平台「基本配置」中的 IP 白名单
+        zh_Hant: 請將這些 DSimbot 伺服器的出網 IP 加入微信公眾平台「基本配置」中的 IP 白名單
       type: array[string]
       required: false
       default: []

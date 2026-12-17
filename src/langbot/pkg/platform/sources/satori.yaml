@@ -22,9 +22,9 @@ spec:
   categories:
     - protocol
   help_links:
-    zh: https://langbot.app/docs/zh/usage/platforms/readme
-    en: https://langbot.app/docs/en/usage/platforms/readme
-    ja: https://langbot.app/docs/ja/usage/platforms/readme
+    zh: ''
+    en: ''
+    ja: ''
   config:
     - name: platform
       label:

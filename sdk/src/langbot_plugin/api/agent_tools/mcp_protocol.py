@@ -1,4 +1,4 @@
-"""Shared MCP JSON-RPC handling for LangBot Agent tool surfaces."""
+"""Shared MCP JSON-RPC handling for DSimbot Agent tool surfaces."""
 
 from __future__ import annotations
 

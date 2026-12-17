@@ -478,7 +478,7 @@ function UpdatesSection({
   return (
     <Section title={u.title}>
       <VersionRow
-        name="LangBot Desktop"
+        name="DSimbot Desktop"
         current={info.app.current}
         latest={info.app.latest}
         available={info.app.available}
@@ -496,7 +496,7 @@ function UpdatesSection({
         }
       />
       <VersionRow
-        name="LangBot"
+        name="DSimbot"
         current={info.core.current}
         latest={info.core.latest}
         available={info.core.available}

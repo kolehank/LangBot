@@ -25,7 +25,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
-import langbotIcon from '@/app/assets/langbot-logo.webp';
+import langbotIcon from '@/app/assets/dsimbot-logo.webp';
 import { consumeSpaceBindReturnPath } from '@/app/infra/space-bind-return';
 
 type SpaceOAuthLoginResult = {
@@ -375,7 +375,7 @@ function SpaceOAuthCallbackContent() {
         <CardHeader className="text-center">
           <img
             src={langbotIcon}
-            alt="LangBot"
+            alt="DSimbot"
             className="w-16 h-16 mb-4 mx-auto"
           />
           <CardTitle className="text-xl">

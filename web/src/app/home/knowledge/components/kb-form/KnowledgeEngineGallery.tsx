@@ -32,8 +32,7 @@ import {
 } from './knowledge-engine-marketplace';
 import { EngineCapabilityBadges, EngineIcon } from './EngineSummary';
 
-const KNOWLEDGE_ENGINE_MARKETPLACE_URL =
-  'https://space.langbot.app/market?type=plugin&component=KnowledgeEngine';
+const KNOWLEDGE_ENGINE_MARKETPLACE_URL = '';
 
 function installErrorMessage(
   error: unknown,
@@ -332,15 +331,6 @@ export default function KnowledgeEngineGallery({
               </span>
             )}
           </div>
-          <a
-            href={KNOWLEDGE_ENGINE_MARKETPLACE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
-          >
-            {t('knowledge.viewMarketplace')}
-            <ExternalLink className="size-3" aria-hidden="true" />
-          </a>
         </div>
         {catalogLoading && marketplaceOptions.length === 0 ? (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">

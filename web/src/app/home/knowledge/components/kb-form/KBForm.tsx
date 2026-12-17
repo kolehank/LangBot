@@ -69,8 +69,7 @@ import GuidedTour, {
   GuidedTourStep,
 } from '@/app/home/components/guided-tour/GuidedTour';
 
-const KNOWLEDGE_ENGINE_MARKETPLACE_URL =
-  'https://space.langbot.app/market?type=plugin&component=KnowledgeEngine';
+const KNOWLEDGE_ENGINE_MARKETPLACE_URL = '';
 
 const LANGRAG_CHUNK_SETTINGS = [
   'chunk_size',
@@ -646,10 +645,6 @@ export default function KBForm({
           : '[data-guide="knowledge-engine"] [role="radiogroup"]',
         title: t('guidedTour.knowledge.engine.title'),
         description: t('guidedTour.knowledge.engine.description'),
-        action: {
-          href: KNOWLEDGE_ENGINE_MARKETPLACE_URL,
-          label: t('guidedTour.knowledge.engine.action'),
-        },
       },
     ];
 

@@ -22,7 +22,7 @@ class BaseEventModel(WorkspaceExecutionScope):
         exclude=True,
         default=None,
     )
-    """Only stored in LangBot process"""
+    """Only stored in DSimbot process"""
 
     class Config:
         arbitrary_types_allowed = True

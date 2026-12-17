@@ -1,6 +1,6 @@
 """AgentRunState - scoped state snapshot for Runner.
 
-State is managed by LangBot host, readable/writable by runner,
+State is managed by DSimbot host, readable/writable by runner,
 isolated by scope, and durable across runs.
 """
 

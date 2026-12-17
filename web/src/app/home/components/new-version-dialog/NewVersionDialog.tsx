@@ -196,7 +196,7 @@ export default function NewVersionDialog({
       : current;
   const showUpdateHeader = hasUpdate || useFallback;
 
-  const updateDocsUrl = `https://langbot.app/docs/${locale}/deploy/update`;
+  const updateDocsUrl = '';
 
   return (
     <Dialog
@@ -286,6 +286,7 @@ export default function NewVersionDialog({
         <Separator />
 
         <DialogFooter className="shrink-0 px-6 py-4 sm:items-center sm:justify-between">
+          {changelogPageUrl(locale) && (
           <a
             href={changelogPageUrl(locale)}
             target="_blank"
@@ -295,6 +296,7 @@ export default function NewVersionDialog({
             {t('version.viewFullChangelog')}
             <ExternalLink className="size-3.5" />
           </a>
+          )}
           <div className="flex flex-col-reverse gap-2 sm:flex-row">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               {t('common.close')}

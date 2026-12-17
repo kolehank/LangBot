@@ -10,7 +10,7 @@ import { formatBytes } from './useDesktop';
 export function downloadPage(): string {
   const language = getLanguage();
   const locale = language.startsWith('zh') ? 'zh' : language === 'ja' ? 'ja' : 'en';
-  return `https://langbot.app/${locale}/desktop`;
+  return '';
 }
 
 export interface UpdatesInfo {

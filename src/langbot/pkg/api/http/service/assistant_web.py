@@ -5,8 +5,8 @@ address is the way such instructions could carry Workspace content elsewhere, so
 an address is only read when it was written down before: by the user, by a search,
 or by a page already read. A public GitHub repository the user named may be read
 file by file, because what is asked for goes to GitHub alone; users often name one
-as just `owner/repo`. LangBot's own documentation and repositories may always be
-read: nothing sent there leaves LangBot's hands.
+as just `owner/repo`. DSimbot's own documentation and repositories may always be
+read: nothing sent there leaves DSimbot's hands.
 """
 
 from __future__ import annotations
@@ -19,9 +19,9 @@ _URL = re.compile(r'https?://[^\s<>"\'`\]）】」，。；、]+', re.I)
 _REPOSITORY = re.compile(r'(?:https?://)?(?:www\.)?github\.com/([\w.-]{1,100})/([\w.-]{1,100})', re.I)
 # `owner/repo` written on its own, not as part of an address or a longer path.
 _BARE_REPOSITORY = re.compile(r'(?<![\w.:/@-])([A-Za-z0-9][A-Za-z0-9-]{0,38})/([A-Za-z0-9_.-]{1,100})(?![\w/-])')
-# LangBot's own pages and repositories.
-_OWN_HOSTS = {'langbot.app', 'docs.langbot.app'}
-_OWN_OWNERS = {'langbot-app'}
+# DSimbot's own pages and repositories.
+_OWN_HOSTS: set[str] = set()
+_OWN_OWNERS: set[str] = set()
 _GITHUB = {
     'github.com': re.compile(r'^/([^/]+)/([^/]+)(?:/(?:tree|blob|raw)/.*)?/?$'),
     'raw.githubusercontent.com': re.compile(r'^/([^/]+)/([^/]+)/.+$'),

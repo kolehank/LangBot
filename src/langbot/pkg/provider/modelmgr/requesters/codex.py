@@ -140,7 +140,7 @@ class CodexRequester(requester.ProviderAPIRequester):
         return {
             'Authorization': 'Bearer ' + tokens['access_token'],
             'ChatGPT-Account-ID': tokens['account_id'],
-            'User-Agent': 'LangBot/' + langbot.__version__,
+            'User-Agent': 'DSimbot/' + langbot.__version__,
             'originator': 'langbot',
             'OpenAI-Beta': 'responses=experimental',
             'Accept': 'text/event-stream' if stream else 'application/json',
@@ -149,7 +149,7 @@ class CodexRequester(requester.ProviderAPIRequester):
     @staticmethod
     def _http_error(status):
         if status == 401:
-            # Upstream authentication is not LangBot authentication: HTTP401 would
+            # Upstream authentication is not DSimbot authentication: HTTP401 would
             # make the browser discard its own valid user session.
             return CodexProviderError(LOGIN_REQUIRED, 400, 'codex_reauthentication_required')
         if status == 429:

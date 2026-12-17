@@ -114,7 +114,7 @@ function localizeUploadError(
     return t('plugins.spaceUpload.errors.sessionExpired');
   }
 
-  if (/connect a LangBot Space account/i.test(raw)) {
+  if (/connect a DSimbot Space account/i.test(raw)) {
     return t('plugins.spaceUpload.errors.notConnected');
   }
 
@@ -170,7 +170,7 @@ function parseUploadError(error: unknown): UploadErrorState {
       slug: mismatchMatch[2],
     };
   }
-  if (/connect a LangBot Space account/i.test(raw)) {
+  if (/connect a DSimbot Space account/i.test(raw)) {
     return { type: 'notConnected' };
   }
   if (/failed certification precheck|failed to inspect/i.test(raw)) {
@@ -666,7 +666,7 @@ export default function PluginSpaceUploadDialog({
                             className="gap-1.5"
                           >
                             <a
-                              href={`${config?.cloud_service_url || 'https://space.langbot.app'}/creator`}
+                              href={`${config?.cloud_service_url || ''}/creator`}
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -684,7 +684,7 @@ export default function PluginSpaceUploadDialog({
                             className="gap-1.5"
                           >
                             <a
-                              href={`${config?.cloud_service_url || 'https://space.langbot.app'}/profile?tab=creator`}
+                              href={`${config?.cloud_service_url || ''}/profile?tab=creator`}
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -955,7 +955,7 @@ export default function PluginSpaceUploadDialog({
                             asChild
                           >
                             <a
-                              href={`${config?.cloud_service_url || 'https://space.langbot.app'}/profile?tab=creator`}
+                              href={`${config?.cloud_service_url || ''}/profile?tab=creator`}
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -1161,7 +1161,7 @@ export default function PluginSpaceUploadDialog({
                           onClick={() => {
                             const spaceBase =
                               config?.cloud_service_url ||
-                              'https://space.langbot.app';
+                              '';
                             window.open(
                               `${spaceBase}/market`,
                               '_blank',
@@ -1243,7 +1243,7 @@ export default function PluginSpaceUploadDialog({
                               asChild
                             >
                               <a
-                                href={`${config?.cloud_service_url || 'https://space.langbot.app'}/market`}
+                                href={`${config?.cloud_service_url || ''}/market`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                               >

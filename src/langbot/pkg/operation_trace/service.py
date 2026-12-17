@@ -385,7 +385,7 @@ ACTION_RULE_TABLE: typing.Final[tuple[ActionRule, ...]] = (
         resource_type='plugin',
     ),
     # Building a debug plugin package and/or syncing it to GitHub and publishing
-    # it to LangBot Space.
+    # it to DSimbot Space.
     ActionRule(
         action='plugin_publish',
         category='extension',
@@ -630,7 +630,7 @@ _ROUTE_RULES: typing.Final[tuple[tuple[tuple[str, ...], str, str | None, str | N
     # opaque resource delete. Must precede the ``/config`` rule below, whose
     # fragment also matches ``config-files``.
     (('/plugins/', '/config-files'), 'plugin_view', 'plugin_config', 'plugin_config', 'plugin_view'),
-    # The debug-plugin "upload to LangBot Space" surface: building/syncing is a
+    # The debug-plugin "upload to DSimbot Space" surface: building/syncing is a
     # plugin change, never an opaque view. Must precede the bare plugin rules.
     (
         ('/plugins/', '/space-upload'),
@@ -640,8 +640,8 @@ _ROUTE_RULES: typing.Final[tuple[tuple[tuple[str, ...], str, str | None, str | N
         'plugin_view',
     ),
     (('/plugins/', '/config'), 'plugin_view', 'plugin_config', None, 'plugin_view'),
-    # LANG-439: sharing Skills / MCP servers / prompts to LangBot Space, and
-    # (un)favoriting library prompts with the bound LangBot Account.
+    # LANG-439: sharing Skills / MCP servers / prompts to DSimbot Space, and
+    # (un)favoriting library prompts with the bound DSimbot Account.
     (('/space-share/',), 'view', 'content_publish', 'content_publish', 'view'),
     (('/plugins/', '/page-api'), 'page_view', 'page_view', None, 'page_view'),
     (('/plugins/', '/upgrade'), 'plugin_view', 'plugin_upgrade', None, 'plugin_view'),
@@ -1131,7 +1131,7 @@ def _utcnow() -> datetime.datetime:
 def _integrity_secret() -> bytes:
     """Derive the per-instance HMAC key without adding configuration.
 
-    The instance id is generated and persisted by LangBot itself; salting it
+    The instance id is generated and persisted by DSimbot itself; salting it
     with a domain separator keeps this key independent from other uses.
     """
 

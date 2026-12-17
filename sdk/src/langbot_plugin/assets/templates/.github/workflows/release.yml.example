@@ -70,7 +70,7 @@ jobs:
             ## ${{ steps.meta.outputs.artifact }}
 
             ### Installation
-            Download `${{ steps.meta.outputs.artifact }}.lbpkg` and install via LangBot plugin marketplace.
+            Download `${{ steps.meta.outputs.artifact }}.lbpkg` and install via DSimbot plugin marketplace.
           files: dist/${{ steps.meta.outputs.artifact }}.lbpkg
           draft: false
           prerelease: false

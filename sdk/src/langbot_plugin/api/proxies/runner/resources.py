@@ -635,7 +635,7 @@ class AgentRunResourceAPIMixin:
     # ================= Version API (no authorization needed, delegated) =================
 
     async def get_langbot_version(self) -> str:
-        """Get the LangBot version (no authorization needed)."""
+        """Get the DSimbot version (no authorization needed)."""
         return await self._api.get_langbot_version()
 
     # ================= Rerank API (Runner-specific, not in LangBotAPIProxy) =================

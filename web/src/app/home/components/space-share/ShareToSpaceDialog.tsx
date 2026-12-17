@@ -266,7 +266,9 @@ export default function ShareToSpaceDialog({
     }
   };
 
-  const reviewURL = `${ctx?.space_web_url || 'https://space.langbot.app'}/profile?tab=myContent`;
+  const reviewURL = ctx?.space_web_url
+    ? `${ctx.space_web_url}/profile?tab=myContent`
+    : '';
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

@@ -59,9 +59,9 @@ const thTH = {
     dedicated: {
       title: 'สภาพแวดล้อมเฉพาะ',
       description:
-        'ต้องการสภาพแวดล้อมของตัวเอง? สมัครสภาพแวดล้อมเฉพาะได้ที่ LangBot Space',
+        'ต้องการสภาพแวดล้อมของตัวเอง? สมัครสภาพแวดล้อมเฉพาะได้ที่ DSimbot Space',
       isolated:
-        'อินสแตนซ์ LangBot ของคุณเอง ฐานข้อมูลและพื้นที่เก็บข้อมูลแยกจากพื้นที่ทำงานอื่น',
+        'อินสแตนซ์ DSimbot ของคุณเอง ฐานข้อมูลและพื้นที่เก็บข้อมูลแยกจากพื้นที่ทำงานอื่น',
       publicUrl: 'มี URL สาธารณะของตัวเอง ประมวลผลข้อความตลอด 24 ชั่วโมง',
       business: 'เหมาะกับงานจริงและการใช้งานระยะยาว',
       cta: 'ดูแผนสภาพแวดล้อมเฉพาะ',
@@ -132,7 +132,7 @@ const thTH = {
     credits: '{{count}} เครดิตต่อเดือน',
     creditsLabel: 'เครดิต',
     creditsHelp:
-      'มอบให้ทุกเดือนของการสมัคร รวมถึงแผนรายปี เครดิตใช้กับ LangBot Models การค้นหาเว็บ และแซนด์บ็อกซ์บนคลาวด์ของแพลตฟอร์ม เมื่อหมดแล้วเติมได้ที่ LangBot Space หรือเปลี่ยนไปใช้ผู้ให้บริการโมเดลของคุณเอง',
+      'มอบให้ทุกเดือนของการสมัคร รวมถึงแผนรายปี เครดิตใช้กับ DSimbot Models การค้นหาเว็บ และแซนด์บ็อกซ์บนคลาวด์ของแพลตฟอร์ม เมื่อหมดแล้วเติมได้ที่ DSimbot Space หรือเปลี่ยนไปใช้ผู้ให้บริการโมเดลของคุณเอง',
     platforms: 'รองรับแพลตฟอร์มหลัก',
     excludedPlatforms: 'ไม่รองรับ: {{platforms}}',
     allPlatforms: 'ทุกแพลตฟอร์มที่พร้อมใช้งาน',
@@ -148,10 +148,10 @@ const thTH = {
   workspaceSandbox: {
     boxDisabled: 'ปิดใช้งาน Box อยู่',
     enableHint:
-      'หากต้องการใช้ Box โปรดขอให้ผู้ดูแลอินสแตนซ์ตั้งค่า box.enabled เป็น true ใน data/config.yaml แล้วเริ่ม LangBot ใหม่',
+      'หากต้องการใช้ Box โปรดขอให้ผู้ดูแลอินสแตนซ์ตั้งค่า box.enabled เป็น true ใน data/config.yaml แล้วเริ่ม DSimbot ใหม่',
     noneDetected: 'ไม่พบสภาพแวดล้อมการทำงาน',
     runtimeHint:
-      'เปิดใช้งาน Box แล้ว โปรดตรวจสอบว่า Box Runtime กำลังทำงานและเชื่อมต่อกับ LangBot แล้วลองอีกครั้ง',
+      'เปิดใช้งาน Box แล้ว โปรดตรวจสอบว่า Box Runtime กำลังทำงานและเชื่อมต่อกับ DSimbot แล้วลองอีกครั้ง',
     cloudHint: 'โปรดลองอีกครั้งในภายหลังหรือติดต่อผู้ดูแลแพลตฟอร์ม',
     available: 'พร้อมใช้งาน',
     activeBadge: 'กำลังใช้งาน',
@@ -169,7 +169,7 @@ const thTH = {
       e2b: 'แซนด์บ็อกซ์ระยะไกลบนคลาวด์',
       nsjail: 'แยกเคอร์เนลน้ำหนักเบา',
       opensandbox: 'แซนด์บ็อกซ์คอนเทนเนอร์ระยะไกล',
-      platform: 'โฮสต์โดย LangBot คิดค่าบริการรายวินาทีจากเครดิตของเวิร์กสเปซ',
+      platform: 'โฮสต์โดย DSimbot คิดค่าบริการรายวินาทีจากเครดิตของเวิร์กสเปซ',
       e2bWorkspace: 'ใช้บัญชี E2B ของคุณเอง ไม่ใช้เครดิตของแพลตฟอร์ม',
     },
     limitGroups: {
@@ -387,7 +387,7 @@ const thTH = {
       'บทสนทนาของผู้ช่วยแต่ละครั้งจะถูกเก็บไว้พร้อมทุกขั้นตอน ได้แก่ การเรียกโมเดล การเรียกเครื่องมือ เวลา และความคิดเห็นตอบกลับ เพื่อให้ตรวจสอบและปรับปรุงผู้ช่วยได้',
     localOnly:
       'บันทึกจะอยู่ในฐานข้อมูลของอินสแตนซ์นี้และจะไม่ถูกอัปโหลด การวัดผลผลิตภัณฑ์นับเฉพาะจำนวนการใช้งานโดยไม่มีเนื้อหา',
-    cloudUse: 'LangBot Cloud อาจใช้บันทึกเหล่านี้เพื่อปรับปรุงผู้ช่วย',
+    cloudUse: 'DSimbot Cloud อาจใช้บันทึกเหล่านี้เพื่อปรับปรุงผู้ช่วย',
     keep: 'เก็บไว้',
     forever: 'จนกว่าจะลบ',
     days: '{{count}} วัน',
@@ -424,11 +424,11 @@ const thTH = {
       title: 'ค้นหาเว็บ',
       description: 'บริการที่ผู้ช่วย Agent และเวิร์กโฟลว์ใช้ค้นหาเว็บ',
       provider: 'บริการค้นหา',
-      space: 'LangBot Space',
+      space: 'DSimbot Space',
       deepseek: 'DeepSeek',
-      spaceHelp: 'ต้องใช้บัญชี LangBot และหักเครดิตทุกครั้งที่ค้นหา',
+      spaceHelp: 'ต้องใช้บัญชี DSimbot และหักเครดิตทุกครั้งที่ค้นหา',
       deepseekHelp:
-        'ใช้ API key ของ DeepSeek ของเวิร์กสเปซเอง ไม่หักเครดิต LangBot',
+        'ใช้ API key ของ DeepSeek ของเวิร์กสเปซเอง ไม่หักเครดิต DSimbot',
       apiKey: 'API key',
       apiKeyHelp: 'API key จากแพลตฟอร์ม DeepSeek',
       apiKeySaved: 'มี key ที่บันทึกไว้แล้ว การกรอก key ใหม่จะแทนที่ key เดิม',
@@ -446,15 +446,15 @@ const thTH = {
         'บริการที่การแปลงข้อความของบอต เวิร์กโฟลว์ และปลั๊กอินใช้แปลงข้อความหรือ HTML เป็นรูปภาพ',
       provider: 'บริการเรนเดอร์',
       auto: 'อัตโนมัติ',
-      space: 'LangBot Space',
+      space: 'DSimbot Space',
       custom: 'โฮสต์เอง',
       off: 'ปิด',
       autoHelp:
-        'ใช้เรนเดอร์เรอร์ของอินสแตนซ์ถ้ามีการตั้งค่าไว้ ไม่เช่นนั้นใช้ Space เมื่อเข้าสู่ระบบบัญชี LangBot',
+        'ใช้เรนเดอร์เรอร์ของอินสแตนซ์ถ้ามีการตั้งค่าไว้ ไม่เช่นนั้นใช้ Space เมื่อเข้าสู่ระบบบัญชี DSimbot',
       spaceHelp:
-        'เรนเดอร์ผ่านเกตเวย์ LangBot Models หัก 0.01 เครดิตต่อรูป และต้องใช้บัญชี LangBot',
+        'เรนเดอร์ผ่านเกตเวย์ DSimbot Models หัก 0.01 เครดิตต่อรูป และต้องใช้บัญชี DSimbot',
       customHelp:
-        'ใช้ langbot-renderer ที่คุณติดตั้งเอง เช่น ที่เริ่มด้วย docker compose --profile all',
+        'ใช้ renderer ที่คุณติดตั้งเอง เช่น ที่เริ่มด้วย docker compose --profile all',
       offHelp:
         'ไม่ใช้บริการเรนเดอร์ ข้อความเป็นรูปภาพจะใช้การวาดในตัว และใช้การเรนเดอร์ HTML ไม่ได้',
       url: 'URL บริการ',
@@ -472,8 +472,8 @@ const thTH = {
       testFailed: 'ทดสอบไม่สำเร็จ',
       errors: {
         needsAccount:
-          'เข้าสู่ระบบบัญชี LangBot ในหน้าบัญชีก่อน จึงจะเรนเดอร์ด้วย Space ได้',
-        noCredits: 'เครดิตในบัญชี LangBot ไม่พอ',
+          'เข้าสู่ระบบบัญชี DSimbot ในหน้าบัญชีก่อน จึงจะเรนเดอร์ด้วย Space ได้',
+        noCredits: 'เครดิตในบัญชี DSimbot ไม่พอ',
         unavailable:
           'บริการเรนเดอร์ใช้งานไม่ได้ในขณะนี้ ตรวจสอบ URL หรือลองใหม่ภายหลัง',
         unauthorized: 'บริการเรนเดอร์ปฏิเสธโทเค็นการเข้าถึง',
@@ -513,9 +513,9 @@ const thTH = {
     ignored: 'ละเว้นแล้ว',
   },
   githubStarPrompt: {
-    title: 'LangBot ประมวลผลให้คุณไปแล้ว {{total}} เหตุการณ์',
+    title: 'DSimbot ประมวลผลให้คุณไปแล้ว {{total}} เหตุการณ์',
     description:
-      'หาก LangBot มีประโยชน์กับคุณ กด Star บน GitHub เพื่อช่วยให้คนอื่นได้รู้จักมากขึ้น',
+      'หาก DSimbot มีประโยชน์กับคุณ กด Star บน GitHub เพื่อช่วยให้คนอื่นได้รู้จักมากขึ้น',
     later: 'ไว้ทีหลัง',
     star: 'ติดดาว',
     close: 'ปิด',
@@ -641,7 +641,7 @@ const thTH = {
       added: 'ใหม่',
       changed: 'แก้ไข',
       removed: 'ลบ',
-      operations: 'ใช้การทำงานของ LangBot: {{names}}',
+      operations: 'ใช้การทำงานของ DSimbot: {{names}}',
       revising: 'พบจุดที่ต้องแก้ กำลังปรับ',
     },
     args: {
@@ -670,8 +670,8 @@ const thTH = {
     stopped:
       'หยุดแล้ว เครื่องมืออาจดำเนินการไปแล้ว โปรดตรวจสอบทรัพยากรก่อนลองอีกครั้ง',
     setupRequired:
-      'เข้าสู่ระบบด้วยบัญชี LangBot หรือตั้งค่าโมเดลเพื่อเริ่มใช้ผู้ช่วยพื้นที่ทำงาน',
-    loginAccount: 'เข้าสู่ระบบ LangBot Account',
+      'เข้าสู่ระบบด้วยบัญชี DSimbot หรือตั้งค่าโมเดลเพื่อเริ่มใช้ผู้ช่วยพื้นที่ทำงาน',
+    loginAccount: 'เข้าสู่ระบบ DSimbot Account',
     configureModels: 'ตั้งค่าโมเดล',
     providerCheckFailed: 'ไม่สามารถตรวจสอบผู้ให้บริการโมเดลได้ โปรดลองอีกครั้ง',
     retrySetup: 'ลองอีกครั้ง',
@@ -770,10 +770,10 @@ const thTH = {
     modelQuotaExceeded:
       'โควตาของโมเดลที่เลือกไม่เพียงพอ เติมเครดิตหรือเปลี่ยนโมเดลแล้วลองอีกครั้ง',
     quotaTitle: 'เครดิตไม่เพียงพอ',
-    quotaLangBotModels:
-      'เครดิต LangBot Models หมดก่อนคำขอนี้จะเสร็จ เติมเครดิตเพื่อทำต่อ หรือเปลี่ยนไปใช้โมเดลของคุณเอง',
-    quotaLangBotModelsMember:
-      'เครดิต LangBot Models หมดก่อนคำขอนี้จะเสร็จ เครดิตเรียกเก็บจากบัญชี LangBot ของเจ้าของเวิร์กสเปซ โปรดขอให้เจ้าของเติมเครดิต หรือเปลี่ยนไปใช้โมเดลอื่น',
+    quotaDSimbotModels:
+      'เครดิต DSimbot Models หมดก่อนคำขอนี้จะเสร็จ เติมเครดิตเพื่อทำต่อ หรือเปลี่ยนไปใช้โมเดลของคุณเอง',
+    quotaDSimbotModelsMember:
+      'เครดิต DSimbot Models หมดก่อนคำขอนี้จะเสร็จ เครดิตเรียกเก็บจากบัญชี DSimbot ของเจ้าของเวิร์กสเปซ โปรดขอให้เจ้าของเติมเครดิต หรือเปลี่ยนไปใช้โมเดลอื่น',
     quotaOwnModel:
       'ผู้ให้บริการของโมเดลที่เลือกแจ้งว่าโควตาไม่เพียงพอ โปรดตรวจสอบยอดคงเหลือกับผู้ให้บริการ หรือเปลี่ยนไปใช้โมเดลอื่น',
     quotaTopUp: 'เติมเครดิต',
@@ -810,7 +810,7 @@ const thTH = {
       bots: {
         title: 'เชื่อมต่อแพลตฟอร์มแชท',
         description:
-          'เชื่อมต่อ LangBot กับแพลตฟอร์มแชทและจัดการการเชื่อมต่อบอท',
+          'เชื่อมต่อ DSimbot กับแพลตฟอร์มแชทและจัดการการเชื่อมต่อบอท',
       },
       pipelines: {
         title: 'ตั้งค่าตัวประมวลผล',
@@ -835,12 +835,12 @@ const thTH = {
       models: {
         title: 'ตั้งค่าโมเดล',
         description:
-          'ตั้งค่าผู้ให้บริการและเลือกโมเดลภาษา เอ็มเบดดิง และโมเดลอื่นที่ LangBot ใช้',
+          'ตั้งค่าผู้ให้บริการและเลือกโมเดลภาษา เอ็มเบดดิง และโมเดลอื่นที่ DSimbot ใช้',
       },
       'api-integration': {
         title: 'ตั้งค่าการเข้าถึง API',
         description:
-          'สร้างคีย์ API และตั้งค่าการเข้าถึงบริการ LangBot และ MCP จากภายนอก',
+          'สร้างคีย์ API และตั้งค่าการเข้าถึงบริการ DSimbot และ MCP จากภายนอก',
       },
     },
   },
@@ -1008,7 +1008,7 @@ const thTH = {
       events: {
         title: 'ตั้งค่าเหตุการณ์และเครื่องมือ',
         description:
-          'เปิดแท็บเหตุการณ์และเครื่องมือเพื่อเลือกเหตุการณ์ที่ Agent รับได้ และเครื่องมือของแพลตฟอร์มหรือ LangBot ที่อนุญาตให้ใช้',
+          'เปิดแท็บเหตุการณ์และเครื่องมือเพื่อเลือกเหตุการณ์ที่ Agent รับได้ และเครื่องมือของแพลตฟอร์มหรือ DSimbot ที่อนุญาตให้ใช้',
       },
     },
     knowledge: {
@@ -1215,7 +1215,7 @@ const thTH = {
     },
     catchUp: 'รันย้อนหลังที่พลาด',
     catchUpHint:
-      'หาก LangBot ออฟไลน์ในเวลาที่กำหนด ให้รันหนึ่งครั้งเมื่อกลับมา',
+      'หาก DSimbot ออฟไลน์ในเวลาที่กำหนด ให้รันหนึ่งครั้งเมื่อกลับมา',
     catchUpOn: 'รันหนึ่งครั้งเมื่อกลับมาออนไลน์',
     catchUpOff: 'ข้าม',
     when: {
@@ -1317,10 +1317,10 @@ const thTH = {
       workspace_concurrency_limit: 'มีตารางเวลารันพร้อมกันมากเกินไป',
       task_concurrency_limit: 'การรันครั้งก่อนยังทำงานอยู่',
       circuit_open: 'ข้ามระหว่างพักการทำงานหลังล้มเหลวซ้ำ ๆ',
-      misfire_grace_exceeded: 'LangBot ไม่ได้ทำงานในเวลาที่กำหนด',
+      misfire_grace_exceeded: 'DSimbot ไม่ได้ทำงานในเวลาที่กำหนด',
       user_cancelled: 'หยุดโดยสมาชิก',
-      host_lease_expired: 'LangBot รีสตาร์ทขณะกำลังรัน',
-      host_shutdown: 'LangBot ปิดตัวลงขณะกำลังรัน',
+      host_lease_expired: 'DSimbot รีสตาร์ทขณะกำลังรัน',
+      host_shutdown: 'DSimbot ปิดตัวลงขณะกำลังรัน',
       timeout: 'ใช้เวลานานกว่าที่กำหนด',
       executor_error: 'เกิดข้อผิดพลาดที่ไม่คาดคิด',
       executor_unavailable: 'การดำเนินการประเภทนี้ไม่พร้อมใช้งานบนอินสแตนซ์นี้',
@@ -1411,13 +1411,13 @@ const thTH = {
     integration: 'การเชื่อมต่อ',
     email: 'อีเมล',
     password: 'รหัสผ่าน',
-    welcome: 'ยินดีต้อนรับกลับสู่ LangBot 👋',
+    welcome: 'ยินดีต้อนรับกลับสู่ DSimbot 👋',
     continueToLogin: 'เข้าสู่ระบบเพื่อดำเนินการต่อ',
     loginSuccess: 'เข้าสู่ระบบสำเร็จ',
     loginFailed: 'เข้าสู่ระบบล้มเหลว กรุณาตรวจสอบอีเมลและรหัสผ่าน',
     loginLoadError: 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์',
     loginLoadErrorDesc:
-      'ไม่สามารถเชื่อมต่อกับแบ็กเอนด์ LangBot ได้ กรุณาตรวจสอบว่าบริการกำลังทำงานอยู่แล้วลองใหม่อีกครั้ง',
+      'ไม่สามารถเชื่อมต่อกับแบ็กเอนด์ DSimbot ได้ กรุณาตรวจสอบว่าบริการกำลังทำงานอยู่แล้วลองใหม่อีกครั้ง',
     retry: 'ลองใหม่',
     showSecret: 'แสดงข้อมูลลับ',
     hideSecret: 'ซ่อนข้อมูลลับ',
@@ -1475,11 +1475,11 @@ const thTH = {
     and: 'และ',
     dataCollectionPolicy: 'นโยบายการเก็บรวบรวมข้อมูล',
     dataCollectionPolicyUrl:
-      'https://langbot.app/docs/en/insight/data-collection-policy',
+      '',
     loading: 'กำลังโหลด...',
     fieldRequired: 'ช่องนี้จำเป็นต้องกรอก',
     or: 'หรือ',
-    loginWithSpace: 'เข้าสู่ระบบด้วยบัญชี LangBot',
+    loginWithSpace: 'เข้าสู่ระบบด้วยบัญชี DSimbot',
     spaceLoginRecommended:
       'แนะนำ: ใช้ API โมเดลที่เสถียรอย่างเป็นทางการและบริการคลาวด์',
     loginLocal: 'เข้าสู่ระบบด้วยบัญชีท้องถิ่น',
@@ -1499,29 +1499,29 @@ const thTH = {
     useTotpCode: 'ใช้รหัสจากแอปยืนยันตัวตน',
     totpInvalidCode: 'รหัสไม่ถูกต้องหรือถูกใช้แล้ว กรุณาลองใหม่',
     totpVerifyFailed: 'การยืนยันสองขั้นตอนล้มเหลว กรุณาลองใหม่',
-    spaceLoginTitle: 'เข้าสู่ระบบด้วยบัญชี LangBot',
+    spaceLoginTitle: 'เข้าสู่ระบบด้วยบัญชี DSimbot',
     spaceLoginDescription:
       'สแกน QR code หรือเข้าชมลิงก์ด้านล่างเพื่อยืนยันสิทธิ์',
     spaceLoginUserCode: 'รหัสของคุณ',
     spaceLoginExpires: 'รหัสจะหมดอายุใน {{seconds}} วินาที',
     spaceLoginWaiting: 'กำลังรอการยืนยันสิทธิ์...',
     spaceLoginSuccess: 'ยืนยันสิทธิ์สำเร็จ',
-    spaceLoginFailed: 'เข้าสู่ระบบด้วยบัญชี LangBot ล้มเหลว',
+    spaceLoginFailed: 'เข้าสู่ระบบด้วยบัญชี DSimbot ล้มเหลว',
     spaceLoginExpired: 'รหัสยืนยันหมดอายุแล้ว กรุณาลองใหม่',
     spaceLoginCancel: 'ยกเลิก',
     spaceLoginVisitLink: 'เข้าชมลิงก์',
-    spaceLoginProcessing: 'กำลังเข้าสู่ระบบด้วยบัญชี LangBot',
+    spaceLoginProcessing: 'กำลังเข้าสู่ระบบด้วยบัญชี DSimbot',
     spaceLoginProcessingDescription: 'กรุณารอสักครู่ขณะดำเนินการเข้าสู่ระบบ...',
-    spaceLoginSuccessDescription: 'กำลังเปลี่ยนเส้นทางไปยัง LangBot...',
-    desktopHandoffTitle: 'ลงชื่อเข้าใช้ LangBot Desktop แล้ว',
-    desktopHandoffDescription: 'ปิดหน้านี้แล้วกลับไปที่ LangBot Desktop ได้เลย',
-    desktopLauncherOpening: 'กำลังเปิด LangBot...',
+    spaceLoginSuccessDescription: 'กำลังเปลี่ยนเส้นทางไปยัง DSimbot...',
+    desktopHandoffTitle: 'ลงชื่อเข้าใช้ DSimbot Desktop แล้ว',
+    desktopHandoffDescription: 'ปิดหน้านี้แล้วกลับไปที่ DSimbot Desktop ได้เลย',
+    desktopLauncherOpening: 'กำลังเปิด DSimbot...',
     spaceLoginError: 'เข้าสู่ระบบล้มเหลว',
     spaceLoginNoCode: 'ไม่พบรหัสยืนยันสิทธิ์',
     backToLogin: 'กลับไปหน้าเข้าสู่ระบบ',
     backToHome: 'กลับไปหน้าแรก',
     spaceAccountCannotChangePassword:
-      'บัญชี LangBot ไม่สามารถเปลี่ยนรหัสผ่านได้ที่นี่',
+      'บัญชี DSimbot ไม่สามารถเปลี่ยนรหัสผ่านได้ที่นี่',
     theme: 'ธีม',
     changePassword: 'เปลี่ยนรหัสผ่าน',
     currentPassword: 'รหัสผ่านปัจจุบัน',
@@ -1554,10 +1554,10 @@ const thTH = {
     apiKeyCopied: 'คัดลอกคีย์ API ไปยังคลิปบอร์ดแล้ว',
     noApiKeys: 'ยังไม่มีคีย์ API ที่กำหนดค่า',
     apiKeyHint:
-      'คีย์ API ช่วยให้ระบบภายนอกสามารถเข้าถึง API บริการของ LangBot ได้',
+      'คีย์ API ช่วยให้ระบบภายนอกสามารถเข้าถึง API บริการของ DSimbot ได้',
     mcpTab: 'MCP',
     mcpHint:
-      'LangBot เปิดเซิร์ฟเวอร์ MCP (Model Context Protocol) เพื่อให้ AI Agent จัดการอินสแตนซ์นี้ได้ โดยใช้ API key ชุดเดียวกับ Service API',
+      'DSimbot เปิดเซิร์ฟเวอร์ MCP (Model Context Protocol) เพื่อให้ AI Agent จัดการอินสแตนซ์นี้ได้ โดยใช้ API key ชุดเดียวกับ Service API',
     mcpEndpoint: 'MCP Endpoint',
     mcpAuthTitle: 'การยืนยันตัวตน',
     mcpAuthDesc:
@@ -1565,14 +1565,14 @@ const thTH = {
     mcpGlobalKeyNote:
       'คุณยังตั้ง API key ส่วนกลางใน config.yaml (api.global_api_key) เพื่อใช้โดยไม่ต้องเข้าสู่ระบบได้',
     mcpClientConfigTitle: 'ตัวอย่างการตั้งค่าไคลเอนต์ MCP',
-    cliTitle: 'LangBot CLI',
+    cliTitle: 'DSimbot CLI',
     cliHint:
       'ใช้เครื่องมือบรรทัดคำสั่ง lbctl กับ API Key เพื่อจัดการบอท ไปป์ไลน์ Agent โมเดล และฐานความรู้จากเทอร์มินัล และเหมาะกับเอเจนต์ AI อย่าง Claude Code และ Codex',
-    cliDownload: 'ดาวน์โหลด LangBot CLI',
+    cliDownload: 'ดาวน์โหลด DSimbot CLI',
     cliQuickStartTitle: 'เริ่มต้นอย่างรวดเร็ว',
     cliQuickStartDesc:
       'หลังติดตั้ง lbctl ให้ใส่ API Key จากด้านบนในตัวแปรสภาพแวดล้อมเพื่อเชื่อมต่อกับอินสแตนซ์นี้:',
-    cliCreatedKeyHint: 'คุณสามารถใช้คีย์นี้กับ LangBot CLI (lbctl) ได้ด้วย',
+    cliCreatedKeyHint: 'คุณสามารถใช้คีย์นี้กับ DSimbot CLI (lbctl) ได้ด้วย',
     webhooks: 'Webhooks',
     createWebhook: 'สร้าง Webhook',
     webhookName: 'ชื่อ Webhook',
@@ -1586,7 +1586,7 @@ const thTH = {
     webhookUrlRequired: 'กรุณากรอก URL ของ Webhook',
     noWebhooks: 'ยังไม่มี Webhook ที่กำหนดค่า',
     webhookHint:
-      'Webhooks ช่วยให้ LangBot สามารถส่งเหตุการณ์ข้อความส่วนตัวและกลุ่มไปยังระบบภายนอกได้',
+      'Webhooks ช่วยให้ DSimbot สามารถส่งเหตุการณ์ข้อความส่วนตัวและกลุ่มไปยังระบบภายนอกได้',
     actions: 'การดำเนินการ',
     apiKeyCreatedMessage:
       'กรุณาคัดลอกคีย์ API นี้ หากปุ่มไม่ทำงาน กรุณาคัดลอกด้วยตนเอง',
@@ -1714,9 +1714,9 @@ const thTH = {
     llmModels: 'โมเดล LLM',
     localProvider: 'ท้องถิ่น',
     localProviderDescription: 'โมเดลที่กำหนดค่าและจัดการในเครื่อง',
-    spaceProviderDescription: 'โมเดลที่ซิงค์จากบัญชี LangBot ของคุณ',
+    spaceProviderDescription: 'โมเดลที่ซิงค์จากบัญชี DSimbot ของคุณ',
     spaceDisabledForLocalAccount:
-      'เข้าสู่ระบบด้วยบัญชี LangBot เพื่อใช้โมเดลคลาวด์',
+      'เข้าสู่ระบบด้วยบัญชี DSimbot เพื่อใช้โมเดลคลาวด์',
     syncModels: 'ซิงค์',
     syncSuccess:
       'ซิงค์เสร็จสมบูรณ์: สร้าง {{created}} รายการ, อัปเดต {{updated}} รายการ',
@@ -1749,14 +1749,14 @@ const thTH = {
     requester: 'ประเภทผู้ให้บริการ',
     selectRequester: 'เลือกประเภทผู้ให้บริการ',
     searchProviders: 'ค้นหาผู้ให้บริการ...',
-    langbotModelsDescription: 'โมเดลคลาวด์ขับเคลื่อนโดย LangBot Space',
+    langbotModelsDescription: 'โมเดลคลาวด์ขับเคลื่อนโดย DSimbot Space',
     credits: 'เครดิต',
-    loginWithSpace: 'เข้าสู่ระบบด้วยบัญชี LangBot',
-    loginToUseModels: 'เข้าสู่ระบบด้วยบัญชี LangBot เพื่อใช้โมเดลคลาวด์',
+    loginWithSpace: 'เข้าสู่ระบบด้วยบัญชี DSimbot',
+    loginToUseModels: 'เข้าสู่ระบบด้วยบัญชี DSimbot เพื่อใช้โมเดลคลาวด์',
     ownerMustBindSpace:
-      'เจ้าของพื้นที่ทำงานต้องเชื่อมต่อบัญชี LangBot เพื่อใช้ LangBot Models',
+      'เจ้าของพื้นที่ทำงานต้องเชื่อมต่อบัญชี DSimbot เพื่อใช้ DSimbot Models',
     usesOwnerSpaceBilling:
-      'ใช้การเรียกเก็บเงินและเครดิตของบัญชี LangBot ของเจ้าของพื้นที่ทำงาน',
+      'ใช้การเรียกเก็บเงินและเครดิตของบัญชี DSimbot ของเจ้าของพื้นที่ทำงาน',
     noModels: 'ยังไม่มีโมเดลที่กำหนดค่า',
     availability: {
       available: 'พร้อมใช้งานในการตรวจสอบล่าสุด',
@@ -1772,9 +1772,9 @@ const thTH = {
       output: 'เอาต์พุต: {{credits}} เครดิต',
       unavailable: 'ไม่พบราคา โมเดลอาจถูกนำออกแล้ว',
     },
-    langbotModels: 'โมเดล LangBot',
+    langbotModels: 'โมเดล DSimbot',
     spaceTrialTooltip:
-      'เครดิตทดลองใช้ฟรีพร้อมแล้ว! เข้าสู่ระบบด้วยบัญชี LangBot เพื่อใช้โมเดลบนคลาวด์โดยไม่ต้องตั้งค่า เครดิตยังใช้กับการค้นหาเว็บได้ด้วย',
+      'เครดิตทดลองใช้ฟรีพร้อมแล้ว! เข้าสู่ระบบด้วยบัญชี DSimbot เพื่อใช้โมเดลบนคลาวด์โดยไม่ต้องตั้งค่า เครดิตยังใช้กับการค้นหาเว็บได้ด้วย',
     unlockModels: 'เข้าสู่ระบบเพื่อใช้งาน',
     editProvider: 'แก้ไขผู้ให้บริการ',
     addProvider: 'เพิ่มผู้ให้บริการ',
@@ -2093,7 +2093,7 @@ const thTH = {
       title: 'คำสั่งระบบ',
       entry: 'คำสั่งระบบ · {{enabled}}/{{total}}',
       description:
-        'คำสั่งที่มีมาใน LangBot จับคู่ด้วยคำนำหน้าเหมือนคำสั่งของปลั๊กอิน ตั้งค่าเปิด/ปิดและผู้ที่ใช้ได้ของแต่ละคำสั่งที่นี่',
+        'คำสั่งที่มีมาใน DSimbot จับคู่ด้วยคำนำหน้าเหมือนคำสั่งของปลั๊กอิน ตั้งค่าเปิด/ปิดและผู้ที่ใช้ได้ของแต่ละคำสั่งที่นี่',
       readOnly: 'คำสั่งระบบมีผลทั้งบอท แก้ไขได้ใน "ค่าเริ่มต้นของบอท"',
       admins: 'ผู้ดูแล',
       noAdmins:
@@ -2126,7 +2126,7 @@ const thTH = {
       openSettings: 'เปิดการตั้งค่าปลั๊กอิน',
       devDocsHint: 'อยากพัฒนาปลั๊กอินคำสั่งหรือฮุกเอง? ดู',
       devDocs: 'เอกสารการพัฒนาปลั๊กอิน',
-      devDocsUrl: 'https://langbot.app/docs/en/plugin/dev/tutor',
+      devDocsUrl: '',
       tabDescription:
         'ตั้งค่าคำสั่งและปลั๊กอินที่นี่: คำสั่งทำงานเมื่อผู้ใช้ส่งคำนำหน้าตามด้วยชื่อคำสั่ง ปลั๊กอินให้คำสั่งและฮุกเหตุการณ์แชท',
       routeMode: 'ปลั๊กอินของเส้นทางนี้',
@@ -2192,7 +2192,7 @@ const thTH = {
           'ส่ง {{example}} ในกลุ่มได้เลยโดยไม่ต้อง @ บอท รายการอนุญาต/บล็อก การจำกัดอัตรา และสิทธิ์คำสั่งยังมีผลตามเดิม',
         prefixHint:
           'คำสั่งระบบและคำสั่งปลั๊กอินใช้คำนำหน้าเหล่านี้ เช่น {{example}}',
-        systemHint: 'คำสั่งที่มีมาใน LangBot เช่น /help, /new และ /stop',
+        systemHint: 'คำสั่งที่มีมาใน DSimbot เช่น /help, /new และ /stop',
         pluginTitle: 'คำสั่งปลั๊กอิน',
         pluginNone: 'ปลั๊กอินที่เพิ่มไว้ไม่มีคำสั่ง',
         pluginHint:
@@ -2272,7 +2272,7 @@ const thTH = {
     },
     pluginSubscriptions: {
       docs: 'เอกสารพัฒนาตัวประมวลผลปลั๊กอิน',
-      docsUrl: 'https://langbot.app/docs/en/plugin/dev/components/runner',
+      docsUrl: '',
       incompleteEvents:
         'บอตนี้รองรับเพียงบางเหตุการณ์ที่ตัวประมวลผลติดตาม ({{events}}) ตัวประมวลผลอาจทำงานได้ไม่ครบถ้วน',
       description:
@@ -2298,7 +2298,7 @@ const thTH = {
     errorReference: 'หมายเลขข้อผิดพลาด: {{id}}',
     title: 'บอท',
     description:
-      'สร้างและจัดการ Bot ซึ่งเป็นจุดเชื่อมต่อของ LangBot กับแพลตฟอร์มต่างๆ',
+      'สร้างและจัดการ Bot ซึ่งเป็นจุดเชื่อมต่อของ DSimbot กับแพลตฟอร์มต่างๆ',
     createBot: 'สร้าง Bot',
     selectFromSidebar: 'เลือก Bot จากแถบด้านข้าง',
     editBot: 'แก้ไข Bot',
@@ -2312,10 +2312,10 @@ const thTH = {
     connectionModeDescription: 'เลือกวิธีเชื่อมต่อที่อะแดปเตอร์รองรับ',
     connectionWebhook: 'Webhook',
     connectionWebhookDescription:
-      'แพลตฟอร์มส่งเหตุการณ์ไปยัง URL ที่ LangBot สร้าง',
+      'แพลตฟอร์มส่งเหตุการณ์ไปยัง URL ที่ DSimbot สร้าง',
     connectionPersistent: 'การเชื่อมต่อถาวร',
     connectionPersistentDescription:
-      'LangBot เปิดการเชื่อมต่อซ็อกเก็ตหรือสตรีมขาออกค้างไว้',
+      'DSimbot เปิดการเชื่อมต่อซ็อกเก็ตหรือสตรีมขาออกค้างไว้',
     noAdaptersForConnectionMode:
       'ไม่มีอะแดปเตอร์ที่ติดตั้งรองรับวิธีเชื่อมต่อนี้',
     defaultDescription: 'Bot หนึ่งตัว',
@@ -2337,7 +2337,7 @@ const thTH = {
     legacyAdapterBadge: 'เก่า',
     communityMaintainedBadge: 'ชุมชน',
     communityMaintainedHint:
-      'ดูแลโดยชุมชน ไม่ได้ดูแลโดยทีม LangBot และไม่อยู่ในการทดสอบอย่างเป็นทางการ',
+      'ดูแลโดยชุมชน ไม่ได้ดูแลโดยทีม DSimbot และไม่อยู่ในการทดสอบอย่างเป็นทางการ',
     legacyAdaptersHint:
       'อะแดปเตอร์รุ่นเก่าเน้นรับส่งข้อความ และคงไว้เพื่อรองรับการตั้งค่าบอทเดิม\nรุ่นใหม่เชื่อมต่อแพลตฟอร์มเดียวกันผ่านเหตุการณ์ ทั้งข้อความ คำขอเป็นเพื่อนหรือการเปลี่ยนแปลงกลุ่มที่รองรับ แล้วส่งให้ตัวประมวลผล\nแนะนำรุ่นใหม่สำหรับบอทใหม่ บอทเดิมยังใช้รุ่นเก่าได้ เมื่อเปลี่ยนให้ตรวจการเชื่อมต่อและเส้นทางเหตุการณ์ ไม่ใช่การอัปเกรดบัญชีแพลตฟอร์ม',
     adapterConfig: 'การกำหนดค่าอะแดปเตอร์',
@@ -2390,7 +2390,7 @@ const thTH = {
       commands: 'คำสั่งปลั๊กอิน',
       processors: 'ตัวประมวลผลปลั๊กอิน',
       rulesDescription:
-        'เส้นทางจะส่งเหตุการณ์ไปยังตัวประมวลผลของ LangBot ที่คุณตั้งค่าไว้ (Agent, แชท) เพื่อประมวลผลด้วย AI เหตุการณ์ที่คำสั่งปลั๊กอินไม่ได้จัดการจะถูกจับคู่ตามลำดับ และเส้นทางแรกที่ตรงกันจะจัดการ หากต้องการใช้เฉพาะปลั๊กอินโดยไม่ใช้ AI ให้ลบหรือปิดเส้นทาง',
+        'เส้นทางจะส่งเหตุการณ์ไปยังตัวประมวลผลของ DSimbot ที่คุณตั้งค่าไว้ (Agent, แชท) เพื่อประมวลผลด้วย AI เหตุการณ์ที่คำสั่งปลั๊กอินไม่ได้จัดการจะถูกจับคู่ตามลำดับ และเส้นทางแรกที่ตรงกันจะจัดการ หากต้องการใช้เฉพาะปลั๊กอินโดยไม่ใช้ AI ให้ลบหรือปิดเส้นทาง',
       commandsDisabled: 'ปิดคำสั่งปลั๊กอินอยู่ ข้อความจะส่งไปยังเส้นทางโดยตรง',
     },
     eventRoutingDescription:
@@ -2517,7 +2517,7 @@ const thTH = {
     dryRunEventType: 'ประเภทเหตุการณ์',
     dryRunSampleReady: 'เหตุการณ์ตัวอย่างพร้อมแล้ว',
     dryRunSampleDescription:
-      'LangBot เตรียมข้อมูลตัวอย่างสำหรับ {{event}} แล้ว โดยทั่วไปใช้ทดสอบได้ทันที',
+      'DSimbot เตรียมข้อมูลตัวอย่างสำหรับ {{event}} แล้ว โดยทั่วไปใช้ทดสอบได้ทันที',
     dryRunEditPayload: 'ข้อมูลทดสอบ',
     dryRunHidePayload: 'ซ่อนข้อมูล',
     dryRunPayload: 'ข้อมูลทดสอบ (JSON)',
@@ -2700,8 +2700,8 @@ const thTH = {
     webhookUrlHintEither:
       'ใช้ URL ใดก็ได้จากสอง URL ด้านบนในการกำหนดค่าแพลตฟอร์มของคุณ',
     webhookSaasHint:
-      'Webhook ต้องใช้โดเมนที่เข้าถึงได้จากภายนอก LangBot Cloud มี endpoint สาธารณะพร้อมใช้งานสำหรับ Bot ของคุณ',
-    webhookSaasLink: 'เรียนรู้เพิ่มเติมเกี่ยวกับ LangBot Cloud',
+      'Webhook ต้องใช้โดเมนที่เข้าถึงได้จากภายนอก DSimbot Cloud มี endpoint สาธารณะพร้อมใช้งานสำหรับ Bot ของคุณ',
+    webhookSaasLink: 'เรียนรู้เพิ่มเติมเกี่ยวกับ DSimbot Cloud',
     adapterCategory: {
       popular: 'ยอดนิยม',
       china: 'จีน',
@@ -3117,12 +3117,12 @@ const thTH = {
     mcpTools: 'MCP',
     pluginTools: 'ปลั๊กอิน',
     skillTools: 'ทักษะ',
-    langbotBuiltIn: 'LangBot',
+    langbotBuiltIn: 'DSimbot',
     apiToolDetails: 'รายละเอียด',
     apiToolHideDetails: 'ซ่อน',
     apiToolsNoResults: 'ไม่พบ API หรือเครื่องมือที่ตรงกัน',
     apiToolsCatalogUnavailable:
-      'เซิร์ฟเวอร์ LangBot ไม่ส่งรายการเครื่องมือ API กลับมา ตรวจว่าอัปเดตและเริ่มใหม่แล้ว ไม่ได้หมายความว่าแพลตฟอร์มไม่มีเครื่องมือ',
+      'เซิร์ฟเวอร์ DSimbot ไม่ส่งรายการเครื่องมือ API กลับมา ตรวจว่าอัปเดตและเริ่มใหม่แล้ว ไม่ได้หมายความว่าแพลตฟอร์มไม่มีเครื่องมือ',
     hostToolsCatalogUnavailable: 'รายการเครื่องมือไม่พร้อมใช้งานชั่วคราว',
     apiToolRisk: {
       read: 'อ่านอย่างเดียว',
@@ -3369,7 +3369,7 @@ const thTH = {
         'บิลด์ปลั๊กอินที่กำลังดีบัก {{author}}/{{name}} แล้วเผยแพร่ไปยังตลาดปลั๊กอิน',
       loadFailed: 'โหลดข้อมูลการอัปโหลดปลั๊กอินไม่สำเร็จ',
       spaceNotConnected:
-        'Workspace นี้ยังไม่ได้ผูกกับบัญชี LangBot กรุณาผูกก่อนอัปโหลด',
+        'Workspace นี้ยังไม่ได้ผูกกับบัญชี DSimbot กรุณาผูกก่อนอัปโหลด',
       label: 'ชื่อ',
       version: 'เวอร์ชัน',
       pluginDescription: 'คำอธิบาย',
@@ -3422,10 +3422,10 @@ const thTH = {
       startUpload: 'เริ่มอัปโหลด',
       uploadingTitle: 'กำลังอัปโหลดไปยังตลาดส่วนขยาย...',
       uploadingDesc:
-        'กำลังแพ็กไฟล์ปลั๊กอินในเครื่อง ตรวจสอบ manifest และซิงค์ไปยัง LangBot Space...',
+        'กำลังแพ็กไฟล์ปลั๊กอินในเครื่อง ตรวจสอบ manifest และซิงค์ไปยัง DSimbot Space...',
       uploadSuccessTitle: 'อัปโหลดปลั๊กอินสำเร็จ!',
       uploadSuccessDesc:
-        'ปลั๊กอิน {{author}}/{{name}} (v{{version}}) ถูกส่งไปยัง LangBot Space แล้ว',
+        'ปลั๊กอิน {{author}}/{{name}} (v{{version}}) ถูกส่งไปยัง DSimbot Space แล้ว',
       reviewNoticeTitle: 'แจ้งเตือนการตรวจสอบ',
       reviewNoticeDesc:
         'ปลั๊กอินเข้าสู่คิวการตรวจสอบแล้ว เมื่อได้รับอนุมัติจะเผยแพร่ในตลาดส่วนขยาย',
@@ -3451,9 +3451,9 @@ const thTH = {
         'บันทึกการเปลี่ยนแปลงจะแสดงในประวัติเวอร์ชันของตลาดส่วนขยาย',
       reviewSummaryTitle: 'ตรวจสอบก่อนเผยแพร่',
       reviewTargetMarket: 'ตลาดเป้าหมาย',
-      reviewTargetMarketValue: 'ตลาดส่วนขยาย (LangBot Space)',
+      reviewTargetMarketValue: 'ตลาดส่วนขยาย (DSimbot Space)',
       reviewAccountStatus: 'สถานะบัญชี',
-      reviewAccountConnected: 'เชื่อมต่อกับบัญชี LangBot แล้ว',
+      reviewAccountConnected: 'เชื่อมต่อกับบัญชี DSimbot แล้ว',
       reviewAccountNotConnected:
         'ยังไม่ได้เชื่อมต่อบัญชี (การอัปโหลดจะล้มเหลว)',
       spaceNotConnectedTitle: 'ยังไม่ได้ผูกบัญชีตลาดส่วนขยาย',
@@ -3462,16 +3462,16 @@ const thTH = {
       prerequisitesTitle: 'ข้อกำหนดเบื้องต้นสำหรับการเผยแพร่',
       prerequisitesDescription:
         'ก่อนเผยแพร่ปลั๊กอินไปยังตลาดส่วนขยาย โปรดตรวจสอบว่าคุณมีคุณสมบัติตรงตามข้อกำหนดต่อไปนี้',
-      req1Title: 'ข้อกำหนดที่ 1: ผูกบัญชี LangBot Space',
+      req1Title: 'ข้อกำหนดที่ 1: ผูกบัญชี DSimbot Space',
       req1Desc:
-        'อินสแตนซ์ LangBot ในเครื่องต้องเข้าสู่ระบบหรือผูกกับ LangBot Space',
+        'อินสแตนซ์ DSimbot ในเครื่องต้องเข้าสู่ระบบหรือผูกกับ DSimbot Space',
       reqBound: 'ผูกบัญชีแล้ว',
       reqCompleted: 'พร้อมใช้งาน',
       req2Title: 'ข้อกำหนดที่ 2: สร้างตัวตนผู้สร้างใน Space',
       req2Desc:
-        'บัญชี LangBot ต้องมีตัวตนผู้สร้างและชื่อระบุตัวตนต้องตรงกับชื่อผู้เขียนปลั๊กอิน',
-      req2WaitSpace: 'โปรดทำข้อกำหนดที่ 1 (ผูกบัญชี LangBot) ให้เสร็จก่อน',
-      req2NoCreator: 'บัญชี LangBot นี้ยังไม่ได้สร้างตัวตนผู้สร้าง',
+        'บัญชี DSimbot ต้องมีตัวตนผู้สร้างและชื่อระบุตัวตนต้องตรงกับชื่อผู้เขียนปลั๊กอิน',
+      req2WaitSpace: 'โปรดทำข้อกำหนดที่ 1 (ผูกบัญชี DSimbot) ให้เสร็จก่อน',
+      req2NoCreator: 'บัญชี DSimbot นี้ยังไม่ได้สร้างตัวตนผู้สร้าง',
       req2Mismatch: 'ชื่อระบุตัวตนผู้สร้างไม่ตรงกัน',
       req2MismatchDetail:
         'ชื่อผู้สร้าง Space ของคุณคือ @{{creator}} แต่ชื่อผู้เขียนปลั๊กอินคือ {{author}}',
@@ -3490,7 +3490,7 @@ const thTH = {
       banners: {
         guideTitle: 'คำแนะนำการดำเนินการ:',
         disabledTooltip: 'โปรดทำตามคำแนะนำในแบนเนอร์ด้านบนก่อนอัปโหลด',
-        bindButton: 'เชื่อมต่อบัญชี LangBot',
+        bindButton: 'เชื่อมต่อบัญชี DSimbot',
         reauthButton: 'ยืนยันตัวตนบัญชีใหม่',
         createCreatorButton: 'สร้างโปรไฟล์ผู้สร้าง',
         manageCreatorButton: 'จัดการโปรไฟล์ผู้สร้าง',
@@ -3500,14 +3500,14 @@ const thTH = {
         readyToUpload: {
           title: 'พร้อมสำหรับการเผยแพร่',
           description:
-            'บัญชี LangBot และโปรไฟล์ผู้สร้างพร้อมแล้ว โปรดตรวจสอบรายละเอียดด้านล่างและยืนยันการอัปโหลด',
+            'บัญชี DSimbot และโปรไฟล์ผู้สร้างพร้อมแล้ว โปรดตรวจสอบรายละเอียดด้านล่างและยืนยันการอัปโหลด',
         },
         notConnected: {
-          title: 'ยังไม่ได้เชื่อมต่อบัญชี LangBot',
+          title: 'ยังไม่ได้เชื่อมต่อบัญชี DSimbot',
           description:
-            'อินสแตนซ์นี้ยังไม่ได้เชื่อมต่อกับ LangBot Space จำเป็นต้องมีบัญชี LangBot เพื่อเผยแพร่ปลั๊กอิน',
+            'อินสแตนซ์นี้ยังไม่ได้เชื่อมต่อกับ DSimbot Space จำเป็นต้องมีบัญชี DSimbot เพื่อเผยแพร่ปลั๊กอิน',
           guide:
-            'โปรดคลิก "เชื่อมต่อบัญชี LangBot" ด้านล่างเพื่อเข้าสู่ระบบ เมื่อเชื่อมต่อแล้วจะสามารถเผยแพร่ปลั๊กอินได้',
+            'โปรดคลิก "เชื่อมต่อบัญชี DSimbot" ด้านล่างเพื่อเข้าสู่ระบบ เมื่อเชื่อมต่อแล้วจะสามารถเผยแพร่ปลั๊กอินได้',
         },
         noCreator: {
           title: 'ยังไม่ได้สร้างโปรไฟล์ผู้สร้างบน Space',
@@ -3521,7 +3521,7 @@ const thTH = {
           description:
             'ผู้เขียนที่ระบุใน manifest คือ "{{author}}" แต่รหัสผู้สร้างของคุณคือ "@{{creator}}" ทั้งสองต้องตรงกันทุกประการ',
           guide:
-            'วิธีแก้ไข:\n1. แก้ไข metadata.author ใน manifest.yaml เป็น "{{creator}}"\n2. หรือเปลี่ยนไปใช้บัญชี LangBot ที่ตรงกับ "{{author}}"',
+            'วิธีแก้ไข:\n1. แก้ไข metadata.author ใน manifest.yaml เป็น "{{creator}}"\n2. หรือเปลี่ยนไปใช้บัญชี DSimbot ที่ตรงกับ "{{author}}"',
         },
         pendingReview: {
           title: 'มีเวอร์ชันที่อยู่ระหว่างรอการตรวจสอบแล้ว',
@@ -3558,7 +3558,7 @@ const thTH = {
         pendingReview:
           'คุณมีปลั๊กอินที่อยู่ระหว่างการตรวจสอบแล้ว โปรดรอให้การตรวจสอบเสร็จสิ้น',
         sessionExpired: 'เซสชัน Space หมดอายุแล้ว โปรดเข้าสู่ระบบใหม่อีกครั้ง',
-        notConnected: 'โปรดเชื่อมต่อบัญชี LangBot Space ก่อนอัปโหลดปลั๊กอิน',
+        notConnected: 'โปรดเชื่อมต่อบัญชี DSimbot Space ก่อนอัปโหลดปลั๊กอิน',
         packageFailed:
           'สร้างแพ็กเกจปลั๊กอินไม่สำเร็จ โปรดตรวจสอบโค้ดและโครงสร้างไฟล์',
         inspectFailed: 'การตรวจสอบไฟล์กำกับปลั๊กอินล้มเหลว: {{detail}}',
@@ -3790,7 +3790,7 @@ const thTH = {
     markAsReadFailed: 'ทำเครื่องหมายว่าอ่านแล้วล้มเหลว',
     filterByComponent: 'ส่วนประกอบปลั๊กอิน',
     filterByComponentHint:
-      'ประเภทความสามารถที่ปลั๊กอินมีให้ เช่น เครื่องมือ (Tool) คำสั่ง (Command) ฮุกเหตุการณ์แชท (EventListener) เป็นต้น ใช้เพื่อขยายความสามารถต่าง ๆ ของ LangBot กรองตามส่วนประกอบเพื่อแสดงเฉพาะปลั๊กอินที่มีความสามารถนั้น',
+      'ประเภทความสามารถที่ปลั๊กอินมีให้ เช่น เครื่องมือ (Tool) คำสั่ง (Command) ฮุกเหตุการณ์แชท (EventListener) เป็นต้น ใช้เพื่อขยายความสามารถต่าง ๆ ของ DSimbot กรองตามส่วนประกอบเพื่อแสดงเฉพาะปลั๊กอินที่มีความสามารถนั้น',
     allComponents: 'ส่วนประกอบทั้งหมด',
     componentName: {
       Tool: 'เครื่องมือ',
@@ -4468,17 +4468,17 @@ const thTH = {
     },
   },
   register: {
-    title: 'เริ่มต้น LangBot 👋',
-    description: 'นี่เป็นครั้งแรกที่คุณเริ่มใช้งาน LangBot',
+    title: 'เริ่มต้น DSimbot 👋',
+    description: 'นี่เป็นครั้งแรกที่คุณเริ่มใช้งาน DSimbot',
     adminAccountNote: 'บัญชีที่คุณใช้ที่นี่จะถูกตั้งเป็นบัญชีผู้ดูแลระบบ',
     register: 'ลงทะเบียน',
-    initWithSpace: 'เริ่มต้นด้วยบัญชี LangBot',
+    initWithSpace: 'เริ่มต้นด้วยบัญชี DSimbot',
     spaceRecommended:
       'แนะนำ: ใช้ API โมเดลทางการ การค้นหาเว็บ และบริการคลาวด์อื่น ๆ',
     spaceInfoTip1:
       'Space ให้บริการยืนยันตัวตนแบบรวมโดยไม่อัปโหลดข้อมูลสำคัญใดๆ ของคุณ',
     spaceInfoTip2:
-      'เข้าสู่ระบบด้วยบัญชี LangBot เพื่อใช้เครดิตกับ LangBot Models และการค้นหาเว็บ พร้อมเครดิตฟรีสำหรับเริ่มต้น',
+      'เข้าสู่ระบบด้วยบัญชี DSimbot เพื่อใช้เครดิตกับ DSimbot Models และการค้นหาเว็บ พร้อมเครดิตฟรีสำหรับเริ่มต้น',
     spaceInfoTip3:
       'วิธีการเข้าสู่ระบบของคุณไม่มีผลต่อฟีเจอร์อื่นๆ คุณสามารถกำหนดค่าและใช้โมเดลจากแหล่งอื่นได้ตลอดเวลา',
     registerLocal: 'ลงทะเบียนบัญชีท้องถิ่น',
@@ -4562,20 +4562,20 @@ const thTH = {
     passwordNotSet: 'ยังไม่ได้ตั้งค่า',
     passwordSetDescription:
       'ตั้งรหัสผ่านแล้ว คุณสามารถเข้าสู่ระบบด้วยอีเมลและรหัสผ่าน',
-    spaceStatus: 'บัญชี LangBot',
+    spaceStatus: 'บัญชี DSimbot',
     spaceBound: 'ผูกแล้ว',
     spaceNotBound: 'ยังไม่ผูก',
     spaceBoundDescription:
-      'ผูกบัญชี LangBot แล้ว ใช้ API โมเดลทางการ การค้นหาเว็บ และบริการคลาวด์อื่น ๆ ได้',
-    bindSpace: 'ผูกบัญชี LangBot',
+      'ผูกบัญชี DSimbot แล้ว ใช้ API โมเดลทางการ การค้นหาเว็บ และบริการคลาวด์อื่น ๆ ได้',
+    bindSpace: 'ผูกบัญชี DSimbot',
     bindSpaceDescription: 'ผูกเพื่อใช้ API โมเดลอย่างเป็นทางการและบริการคลาวด์',
     bindSpaceButton: 'ผูก',
     bindSpaceConfirmTitle: 'ยืนยันการผูก',
     bindSpaceConfirmDescription:
-      'คุณกำลังจะผูกอินสแตนซ์ท้องถิ่นกับบัญชี LangBot',
+      'คุณกำลังจะผูกอินสแตนซ์ท้องถิ่นกับบัญชี DSimbot',
     bindSpaceWarning:
-      'หลังจากผูกแล้ว อีเมลเข้าสู่ระบบของคุณจะเปลี่ยนจาก {{localEmail}} เป็นอีเมลบัญชี LangBot',
-    bindSpaceSuccess: 'ผูกบัญชี LangBot สำเร็จ',
+      'หลังจากผูกแล้ว อีเมลเข้าสู่ระบบของคุณจะเปลี่ยนจาก {{localEmail}} เป็นอีเมลบัญชี DSimbot',
+    bindSpaceSuccess: 'ผูกบัญชี DSimbot สำเร็จ',
     passkeySectionTitle: 'พาสคีย์ (Passkey)',
     passkeySectionDesc:
       'เข้าสู่ระบบอย่างปลอดภัยโดยไม่ต้องใช้รหัสผ่านด้วยไบโอเมตริกซ์หรือคีย์ความปลอดภัย',
@@ -4649,22 +4649,22 @@ const thTH = {
       'รหัสแต่ละรหัสใช้ได้ครั้งเดียว หากคุณทำแอปยืนยันตัวตนและรหัสเหล่านี้หาย คุณจะไม่สามารถเข้าสู่ระบบได้',
     totpSavedCodes: 'ฉันบันทึกรหัสเหล่านี้แล้ว',
     regenerateRecoveryCodes: 'สร้างรหัสกู้คืนใหม่',
-    bindSpaceFailed: 'ผูกบัญชี LangBot ล้มเหลว',
+    bindSpaceFailed: 'ผูกบัญชี DSimbot ล้มเหลว',
     bindSpaceInvalidState: 'คำขอผูกไม่ถูกต้อง กรุณาลองใหม่จากการตั้งค่าบัญชี',
     setPasswordHint: 'ตั้งรหัสผ่านเพื่อเข้าสู่ระบบด้วยอีเมลและรหัสผ่าน',
     spaceEmailMismatch:
-      'อีเมลเข้าสู่ระบบด้วยบัญชี LangBot ไม่ตรงกับอีเมลบัญชีท้องถิ่น',
+      'อีเมลเข้าสู่ระบบด้วยบัญชี DSimbot ไม่ตรงกับอีเมลบัญชีท้องถิ่น',
     space_account_not_registeredTitle: 'บัญชียังไม่ได้ลงทะเบียน',
     space_account_not_registered:
-      'ไม่มีบัญชีในเครื่องที่ลงทะเบียนด้วยอีเมลบัญชี LangBot นี้ โปรดขอคำเชิญจากเจ้าของพื้นที่ทำงาน',
+      'ไม่มีบัญชีในเครื่องที่ลงทะเบียนด้วยอีเมลบัญชี DSimbot นี้ โปรดขอคำเชิญจากเจ้าของพื้นที่ทำงาน',
     space_dedicated_member_requiredTitle:
       'คุณยังไม่ได้เป็นสมาชิกของอินสแตนซ์นี้',
     space_dedicated_member_required:
-      'บัญชี LangBot ของคุณยังไม่ได้รับเชิญเข้าอินสแตนซ์นี้ โปรดให้เจ้าของเชิญคุณจากหน้า Cloud ใน LangBot Space แล้วตอบรับคำเชิญและลองอีกครั้ง',
-    space_account_binding_requiredTitle: 'ต้องเชื่อมต่อบัญชี LangBot',
+      'บัญชี DSimbot ของคุณยังไม่ได้รับเชิญเข้าอินสแตนซ์นี้ โปรดให้เจ้าของเชิญคุณจากหน้า Cloud ใน DSimbot Space แล้วตอบรับคำเชิญและลองอีกครั้ง',
+    space_account_binding_requiredTitle: 'ต้องเชื่อมต่อบัญชี DSimbot',
     space_account_binding_required:
-      'บัญชีในเครื่องนี้ต้องเชื่อมต่อบัญชี LangBot จากการตั้งค่าบัญชีก่อนใช้การเข้าสู่ระบบด้วยบัญชี LangBot',
-    typeSpace: 'บัญชี LangBot',
+      'บัญชีในเครื่องนี้ต้องเชื่อมต่อบัญชี DSimbot จากการตั้งค่าบัญชีก่อนใช้การเข้าสู่ระบบด้วยบัญชี DSimbot',
+    typeSpace: 'บัญชี DSimbot',
     typeLocal: 'บัญชีในเครื่อง',
     signInTitle: 'เข้าสู่ระบบ',
     bound: 'ผูกแล้ว',
@@ -4699,12 +4699,12 @@ const thTH = {
   },
   workspace: {
     dedicatedSpaceMembersHint:
-      'สมาชิกที่เข้าสู่ระบบด้วยบัญชี LangBot ให้เชิญจากหน้า Cloud ใน LangBot Space คำเชิญด้านล่างจะสร้างบัญชีรหัสผ่านแยกต่างหากในอินสแตนซ์นี้',
-    manageOnSpace: 'จัดการใน LangBot Space',
+      'สมาชิกที่เข้าสู่ระบบด้วยบัญชี DSimbot ให้เชิญจากหน้า Cloud ใน DSimbot Space คำเชิญด้านล่างจะสร้างบัญชีรหัสผ่านแยกต่างหากในอินสแตนซ์นี้',
+    manageOnSpace: 'จัดการใน DSimbot Space',
     title: 'พื้นที่ทำงาน',
     description: 'จัดการสมาชิก บทบาท และลิงก์คำเชิญ',
     selectTitle: 'เลือกพื้นที่ทำงาน',
-    selectDescription: 'เลือกที่ที่คุณต้องการดำเนินการต่อใน LangBot',
+    selectDescription: 'เลือกที่ที่คุณต้องการดำเนินการต่อใน DSimbot',
     selectionLoadFailed: 'โหลดพื้นที่ทำงานของคุณไม่ได้ โปรดลองอีกครั้ง',
     switchWorkspace: 'สลับพื้นที่ทำงาน',
     settings: 'การตั้งค่าพื้นที่ทำงาน',
@@ -4713,7 +4713,7 @@ const thTH = {
     upgradePlan: 'เปลี่ยนหรืออัปเกรดแผน',
     ossSingletonDescription:
       'อินสแตนซ์แบบโฮสต์เองนี้มีหนึ่งพื้นที่ทำงานและมีผู้ใช้ได้หลายคน',
-    cloudManagedDescription: 'พื้นที่ทำงานนี้โฮสต์โดย LangBot Cloud',
+    cloudManagedDescription: 'พื้นที่ทำงานนี้โฮสต์โดย DSimbot Cloud',
     loadFailed: 'โหลดข้อมูลพื้นที่ทำงานไม่สำเร็จ',
     members: 'สมาชิก',
     you: 'You',
@@ -4855,7 +4855,7 @@ const thTH = {
         bodyNotKept: 'ไม่ใช่เนื้อหาข้อความ เก็บเฉพาะขนาด ({{size}})',
         noBody: 'ไม่มีเนื้อหา',
         redactionHint:
-          'LangBot ไม่เก็บข้อมูลรับรองใด ๆ: ส่วนหัวการยืนยันตัวตน ลายเซ็น คุกกี้ และค่าคิวรีทั้งหมดจะถูกทิ้ง',
+          'DSimbot ไม่เก็บข้อมูลรับรองใด ๆ: ส่วนหัวการยืนยันตัวตน ลายเซ็น คุกกี้ และค่าคิวรีทั้งหมดจะถูกทิ้ง',
         sends: 'ข้อความที่ปลั๊กอินส่ง',
         noSends: 'ปลั๊กอินไม่ได้ส่งข้อความขณะจัดการคำขอนี้',
         proactiveHint:
@@ -5499,7 +5499,7 @@ const thTH = {
       not_applicable: 'ไม่เกี่ยวข้อง',
     },
     sourceLabels: {
-      local_process: 'วัดโดยโพรเซส LangBot',
+      local_process: 'วัดโดยโพรเซส DSimbot',
       runtime_rpc: 'วัดโดยโพรเซสรันไทม์ผ่าน RPC ที่ยืนยันตัวตนแล้ว',
     },
     scopeLabels: {
@@ -5507,7 +5507,7 @@ const thTH = {
       sandbox_sessions: 'เซสชันแซนด์บ็อกซ์',
     },
     processNames: {
-      langbot: 'โพรเซสหลัก LangBot',
+      langbot: 'โพรเซสหลัก DSimbot',
       plugin_runtime: 'รันไทม์ปลั๊กอิน',
       box_runtime: 'รันไทม์ Box',
     },
@@ -5690,7 +5690,7 @@ const thTH = {
         'เปิดใช้งาน Bot แล้ว โปรดส่งข้อความจากแพลตฟอร์มแชตเพื่อดำเนินการต่อ',
       messageReceived: 'Bot ได้รับข้อความแล้ว คุณสามารถไปยังขั้นตอนถัดไปได้',
       messageReceivedLocalAccountWarning:
-        'การเชื่อมต่อฝั่ง Bot ได้รับการกำหนดค่าอย่างถูกต้องและได้รับข้อความแล้ว เนื่องจากคุณไม่ได้เข้าสู่ระบบด้วยบัญชี LangBot การเรียกใช้โมเดลอาจล้มเหลว โปรดไปยังขั้นตอนถัดไปเพื่อเพิ่มโมเดลของคุณเอง',
+        'การเชื่อมต่อฝั่ง Bot ได้รับการกำหนดค่าอย่างถูกต้องและได้รับข้อความแล้ว เนื่องจากคุณไม่ได้เข้าสู่ระบบด้วยบัญชี DSimbot การเรียกใช้โมเดลอาจล้มเหลว โปรดไปยังขั้นตอนถัดไปเพื่อเพิ่มโมเดลของคุณเอง',
       pageBotPreviewFailed:
         'โหลดแชททดสอบไม่สำเร็จ โปรดบันทึกการตั้งค่าอีกครั้งเพื่อลองใหม่',
       pageBotTestPrompt:
@@ -5926,8 +5926,8 @@ const thTH = {
   },
   cloud_banner: {
     message:
-      'คุณกำลังใช้งาน LangBot Cloud ซึ่งเป็นบริการแบบมีการจัดการ หากต้องการทรัพยากรเฉพาะและโควตาที่สูงขึ้น โปรดพิจารณาใช้',
-    dedicated_link: 'LangBot Cloud (สภาพแวดล้อมเฉพาะ)',
+      'คุณกำลังใช้งาน DSimbot Cloud ซึ่งเป็นบริการแบบมีการจัดการ หากต้องการทรัพยากรเฉพาะและโควตาที่สูงขึ้น โปรดพิจารณาใช้',
+    dedicated_link: 'DSimbot Cloud (สภาพแวดล้อมเฉพาะ)',
     cta_dedicated: 'ดูแพ็กเกจสภาพแวดล้อมเฉพาะ',
     or: 'หรือ',
     self_hosted_link: 'เวอร์ชันโอเพนซอร์สที่โฮสต์เอง',
@@ -5937,7 +5937,7 @@ const thTH = {
   workflows: {
     market: {
       title: 'ตลาดเทมเพลต',
-      hint: 'เวิร์กโฟลว์สำเร็จรูปที่แชร์บน LangBot Space เลือกแล้วใช้ได้เลย',
+      hint: 'เวิร์กโฟลว์สำเร็จรูปที่แชร์บน DSimbot Space เลือกแล้วใช้ได้เลย',
       browse: 'ดูทั้งหมด',
       search: 'ค้นหาเทมเพลตเวิร์กโฟลว์',
       allTriggers: 'ทั้งหมด',
@@ -5948,7 +5948,7 @@ const thTH = {
       steps: '{{count}} ขั้นตอน',
       requirementsTitle: 'ต้องใช้:',
       settingsTitle: 'การตั้งค่าที่ปรับได้:',
-      openInSpace: 'ดูบน LangBot Space',
+      openInSpace: 'ดูบน DSimbot Space',
       applied: 'ใช้เทมเพลต “{{name}}” แล้ว ตรวจสอบแล้วบันทึกเพื่อใช้งาน',
       unfilled:
         'ยังมี {{count}} ขั้นตอนที่ต้องเลือกเอง (เช่น บอท หรือฐานความรู้)',
@@ -6021,7 +6021,7 @@ const thTH = {
       agent: 'Agent',
       call: 'เรียกตัวประมวลผล',
       tool: 'ใช้เครื่องมือ',
-      operation: 'ใช้ LangBot',
+      operation: 'ใช้ DSimbot',
       ask: 'ถามผู้ใช้',
       loop: 'วนซ้ำ',
       delay: 'รอ',
@@ -6501,7 +6501,7 @@ const thTH = {
       },
       inputText: 'ข้อความที่จะแปลง',
       inputHtml: 'HTML ที่จะเรนเดอร์',
-      hint: 'ใช้ image จากผลลัพธ์เป็นรูปในขั้นตอนตอบกลับ ถ้าเรนเดอร์ไม่สำเร็จ text จะเป็นข้อความเดิมเพื่อให้ตอบกลับได้ตามปกติ ผ่าน LangBot Space หัก 0.01 เครดิตต่อรูป',
+      hint: 'ใช้ image จากผลลัพธ์เป็นรูปในขั้นตอนตอบกลับ ถ้าเรนเดอร์ไม่สำเร็จ text จะเป็นข้อความเดิมเพื่อให้ตอบกลับได้ตามปกติ ผ่าน DSimbot Space หัก 0.01 เครดิตต่อรูป',
       width: 'ความกว้าง',
       widthHint: 'ความกว้างหน้า (พิกเซล CSS) ค่าเริ่มต้น 800',
     },
@@ -6591,8 +6591,8 @@ const thTH = {
         more: 'API แพลตฟอร์มเพิ่มเติม',
         specific: 'เฉพาะแพลตฟอร์ม',
       },
-      providedByLangBot:
-        'LangBot เป็นผู้ให้บริการ บอททุกตัวจึงใช้ได้ เมื่อถึงเวลาเตือน บอทจะส่งข้อความก่อน จึงอยู่ภายใต้กฎข้อความเชิงรุกของแต่ละแพลตฟอร์ม',
+      providedByDSimbot:
+        'DSimbot เป็นผู้ให้บริการ บอททุกตัวจึงใช้ได้ เมื่อถึงเวลาเตือน บอทจะส่งข้อความก่อน จึงอยู่ภายใต้กฎข้อความเชิงรุกของแต่ละแพลตฟอร์ม',
     },
     triggers: {
       intro: 'รันเมื่อเกิดเหตุการณ์ใดก็ได้ เพิ่มได้หลายแบบ',
@@ -6991,7 +6991,7 @@ const thTH = {
       timeoutHint: 'ถ้าไม่ตอบจะไปสาขา "อื่น ๆ"',
       minutes: '{{count}} นาที',
       hours: '{{count}} ชั่วโมง',
-      note: 'ถ้าไม่มีปุ่มจะถามเป็นข้อความ การรีสตาร์ต LangBot จะยกเลิกการรอ การทดสอบจะแสดงปุ่มหรือฟอร์มที่นี่และรอคำตอบของคุณ',
+      note: 'ถ้าไม่มีปุ่มจะถามเป็นข้อความ การรีสตาร์ต DSimbot จะยกเลิกการรอ การทดสอบจะแสดงปุ่มหรือฟอร์มที่นี่และรอคำตอบของคุณ',
     },
     ai: {
       title: 'ให้ AI สร้าง',
@@ -7030,7 +7030,7 @@ const thTH = {
         minutes: 'นาที',
         hours: 'ชั่วโมง',
       },
-      hint: 'สูงสุด 24 ชั่วโมง การทดลองรันจะไม่รอจริง หาก LangBot รีสตาร์ท การรันที่กำลังรออยู่จะหายไป สำหรับงานที่ต้องทำภายหลังหรือทำซ้ำ ให้ใช้การเริ่มตามกำหนดเวลาแทน',
+      hint: 'สูงสุด 24 ชั่วโมง การทดลองรันจะไม่รอจริง หาก DSimbot รีสตาร์ท การรันที่กำลังรออยู่จะหายไป สำหรับงานที่ต้องทำภายหลังหรือทำซ้ำ ให้ใช้การเริ่มตามกำหนดเวลาแทน',
       summary: 'รอ {{amount}} {{unit}}',
     },
     table: {
@@ -7145,7 +7145,7 @@ const thTH = {
     description:
       'กำหนดการดำเนินการของ API รวมของพื้นที่ทำงานที่ตัวประมวลผลนี้เรียกใช้ได้ การเลือกคือการอนุญาต',
     scopeHint:
-      'อนุญาตให้ตัวประมวลผลนี้เรียกใช้การดำเนินการของ API รวมของพื้นที่ทำงาน LangBot ในนามของตัวเอง',
+      'อนุญาตให้ตัวประมวลผลนี้เรียกใช้การดำเนินการของ API รวมของพื้นที่ทำงาน DSimbot ในนามของตัวเอง',
     searchPlaceholder: 'ค้นหาตามชื่อ ID หรือคำอธิบาย...',
     selectAll: 'เลือกทั้งหมด',
     deselectAll: 'ยกเลิกทั้งหมด',
@@ -7174,10 +7174,10 @@ const thTH = {
   alerts: {
     enableHint: 'เปิดการแจ้งเตือน',
     cta: {
-      title: 'เข้าสู่ระบบด้วยบัญชี LangBot เพื่อส่งอีเมลแจ้งเตือนฟรี',
+      title: 'เข้าสู่ระบบด้วยบัญชี DSimbot เพื่อส่งอีเมลแจ้งเตือนฟรี',
       pointFree: 'ส่งฟรีอย่างเป็นทางการ 20 ฉบับต่อวัน',
       pointNoSetup: 'ไม่ต้องตั้งค่า SMTP หรือ Resend',
-      pointPrivate: 'ส่งไปยังอีเมลบัญชี LangBot ของคุณเท่านั้น',
+      pointPrivate: 'ส่งไปยังอีเมลบัญชี DSimbot ของคุณเท่านั้น',
       selfHosted: 'ต้องการใช้เซิร์ฟเวอร์อีเมลของคุณเอง?',
       selfHostedLink: 'ตั้งค่า SMTP หรือ Resend ใน config.yaml →',
     },
@@ -7204,23 +7204,23 @@ const thTH = {
     extraRecipientsCloud: 'ผู้รับเพิ่มเติม (สูงสุด 10)',
     extraRecipients: 'ผู้รับเพิ่มเติม (เฉพาะบริการอีเมลของคุณ สูงสุด 10)',
     spaceRecipientsHint:
-      'LangBot Space ส่งเฉพาะผู้ดูแลที่เข้าสู่ระบบด้วย LangBot Space ไปยังอีเมล Space ของตนเอง โควตาฟรี: 20 ฉบับต่อวัน 200 ฉบับต่อเดือนต่อบัญชี',
+      'DSimbot Space ส่งเฉพาะผู้ดูแลที่เข้าสู่ระบบด้วย DSimbot Space ไปยังอีเมล Space ของตนเอง โควตาฟรี: 20 ฉบับต่อวัน 200 ฉบับต่อเดือนต่อบัญชี',
     channel: {
       auto: 'อัตโนมัติ',
       autoDescription:
-        'ใช้บริการอีเมลของคุณเมื่อตั้งค่าไว้ ไม่เช่นนั้นใช้ LangBot Space',
+        'ใช้บริการอีเมลของคุณเมื่อตั้งค่าไว้ ไม่เช่นนั้นใช้ DSimbot Space',
       autoDescriptionNoSpace: 'ใช้บริการอีเมลของคุณเมื่อตั้งค่าแล้ว',
-      autoDescriptionCloud: 'ส่งโดย LangBot Cloud',
-      cloud: 'LangBot Cloud',
+      autoDescriptionCloud: 'ส่งโดย DSimbot Cloud',
+      cloud: 'DSimbot Cloud',
       cloudConfigured: 'บริการอีเมลทางการ',
       cloudMissing: 'บริการอีเมลของ Cloud ไม่พร้อมใช้งานชั่วคราว',
       instance: 'บริการอีเมลของคุณ',
       instanceConfigured: 'ตั้งค่า {{provider}} ใน config.yaml แล้ว',
       instanceMissing:
         'ยังไม่ได้ตั้งค่า กำหนดส่วน email (SMTP หรือ Resend) ใน config.yaml',
-      space: 'LangBot Space (ทางการ)',
+      space: 'DSimbot Space (ทางการ)',
       spaceAvailable: 'ส่งฟรีอย่างเป็นทางการไปยัง {{accounts}}',
-      spaceMissing: 'เข้าสู่ระบบด้วยบัญชี LangBot Space เพื่อใช้งาน',
+      spaceMissing: 'เข้าสู่ระบบด้วยบัญชี DSimbot Space เพื่อใช้งาน',
       off: 'ปิด',
       offDescription: 'แสดงที่นี่และส่ง webhook เท่านั้น',
       none: 'ไม่ส่ง (ไม่มีช่องทาง)',
@@ -7271,7 +7271,7 @@ const thTH = {
     },
     via: {
       email: 'อีเมล',
-      space: 'LangBot Space',
+      space: 'DSimbot Space',
       webhook: 'Webhook',
     },
     status: {
@@ -7289,13 +7289,13 @@ const thTH = {
     open: 'คลังพรอมต์',
     title: 'คลังพรอมต์',
     description:
-      'ค้นหาพรอมต์ที่ผ่านการตรวจบน LangBot Space แล้วบันทึกการตั้งค่าหลังนำไปใช้',
+      'ค้นหาพรอมต์ที่ผ่านการตรวจบน DSimbot Space แล้วบันทึกการตั้งค่าหลังนำไปใช้',
     kindMessaging: 'บทสนทนา',
     kindAgent: 'Agent',
     searchPlaceholder: 'ค้นหาชื่อ คำอธิบาย แท็ก หรือข้อความ',
     tabAll: 'ทั้งหมด',
     tabFavorites: 'รายการโปรด',
-    favoritesNeedAccount: 'ผูก LangBot Account เพื่อใช้รายการโปรด',
+    favoritesNeedAccount: 'ผูก DSimbot Account เพื่อใช้รายการโปรด',
     otherKindHint:
       'กำลังดูพรอมต์ {{kind}} ซึ่งเขียนสำหรับการใช้งานอื่น ตรวจสอบก่อนนำไปใช้',
     noFavorites: 'ยังไม่มีรายการโปรด',
@@ -7314,7 +7314,7 @@ const thTH = {
   },
   usePrompt: {
     title: 'ใช้พรอมต์',
-    fromSpace: 'จาก LangBot Space',
+    fromSpace: 'จาก DSimbot Space',
     showContent: 'ดูพรอมต์',
     hideContent: 'ซ่อนพรอมต์',
     applyTo: 'นำไปใช้กับ',
@@ -7352,7 +7352,7 @@ const thTH = {
     loadFailed: 'โหลดพรอมต์ไม่สำเร็จ',
     invalidLink: 'ลิงก์ไม่ถูกต้อง',
     invalidLinkHint:
-      'ลิงก์นี้ไม่มีข้อมูลพรอมต์ โปรดกลับไปที่ LangBot Space แล้วคลิก "ใช้" อีกครั้ง',
+      'ลิงก์นี้ไม่มีข้อมูลพรอมต์ โปรดกลับไปที่ DSimbot Space แล้วคลิก "ใช้" อีกครั้ง',
     noPermission: 'ไม่มีสิทธิ์แก้ไข',
     noPermissionHint:
       'คุณดูได้อย่างเดียวใน Workspace นี้ โปรดติดต่อผู้ดูแล หรือสลับไปยัง Workspace ที่คุณจัดการได้',
@@ -7368,7 +7368,7 @@ const thTH = {
     iconInvalid: 'โปรดเลือกภาพ PNG, JPEG, WebP หรือ GIF ขนาดไม่เกิน 2 MB',
     workflowTitle: 'แชร์เวิร์กโฟลว์ไปยังตลาดเทมเพลต',
     workflowDescription:
-      'เผยแพร่ไปยังตลาดเทมเพลตของ LangBot Space เพื่อให้ผู้อื่นใช้ได้ในคลิกเดียว ค่าการตั้งค่าลับ ความลับของ Webhook และโมเดล บอท ฐานความรู้ของเวิร์กสเปซนี้จะไม่ถูกอัปโหลด',
+      'เผยแพร่ไปยังตลาดเทมเพลตของ DSimbot Space เพื่อให้ผู้อื่นใช้ได้ในคลิกเดียว ค่าการตั้งค่าลับ ความลับของ Webhook และโมเดล บอท ฐานความรู้ของเวิร์กสเปซนี้จะไม่ถูกอัปโหลด',
     workflowSaveFirst:
       'มีการแก้ไขที่ยังไม่บันทึก กรุณาบันทึกก่อน เพราะจะแชร์เวอร์ชันที่บันทึกไว้',
     workflowCleared:
@@ -7379,7 +7379,7 @@ const thTH = {
     pickExisting: 'เลือกรายการที่จะอัปเดต',
     unlisted: 'ซ่อนอยู่',
     identifierHint: 'ตัวพิมพ์เล็ก ตัวเลข - หรือ _ แก้ไขไม่ได้หลังเผยแพร่',
-    bindAccount: 'ผูกบัญชี LangBot',
+    bindAccount: 'ผูกบัญชี DSimbot',
     autoTranslateNotice:
       'เขียนเพียงภาษาเดียวก็พอ เราจะแปลเป็นภาษาอื่นให้อัตโนมัติหลังอัปโหลด',
     shareShort: 'แชร์',
@@ -7389,15 +7389,15 @@ const thTH = {
     submitFailed: 'ส่งไม่สำเร็จ',
     submittedTitle: 'ส่งตรวจสอบแล้ว',
     submittedAgentReview:
-      '{{id}} กำลังตรวจอัตโนมัติ และจะแสดงบน LangBot Space เมื่ออนุมัติ',
+      '{{id}} กำลังตรวจอัตโนมัติ และจะแสดงบน DSimbot Space เมื่ออนุมัติ',
     submittedManualReview: '{{id}} รอการตรวจโดยเจ้าหน้าที่',
-    viewProgress: 'ดูความคืบหน้าบน LangBot Space',
-    needAccountTitle: 'ต้องใช้ LangBot Account',
+    viewProgress: 'ดูความคืบหน้าบน DSimbot Space',
+    needAccountTitle: 'ต้องใช้ DSimbot Account',
     needAccount:
-      'ผูกบัญชี LangBot เพื่อส่งผลงาน ผลงานจะเผยแพร่ในนามโปรไฟล์ผู้สร้างของบัญชีนั้นบน LangBot Space',
+      'ผูกบัญชี DSimbot เพื่อส่งผลงาน ผลงานจะเผยแพร่ในนามโปรไฟล์ผู้สร้างของบัญชีนั้นบน DSimbot Space',
     needCreatorTitle: 'ยังไม่มีโปรไฟล์ครีเอเตอร์',
     needCreator:
-      'ตั้งค่าโปรไฟล์ผู้สร้างบน LangBot Space เพื่อส่งผลงาน ทำเพียงครั้งเดียว',
+      'ตั้งค่าโปรไฟล์ผู้สร้างบน DSimbot Space เพื่อส่งผลงาน ทำเพียงครั้งเดียว',
     openCreator: 'ตั้งค่าโปรไฟล์ผู้สร้าง',
     acknowledgeWarnings: 'ยืนยันว่าข้อมูลนี้เปิดเผยได้',
     displayName: 'ชื่อที่แสดง',
@@ -7405,17 +7405,17 @@ const thTH = {
     descriptionLabel: 'คำอธิบาย',
     changelog: 'บันทึกการเปลี่ยนแปลง',
     reviewNotice:
-      'ผลงานจะถูกตรวจก่อนเผยแพร่บน LangBot Space การแชร์ชื่อเดิมอีกครั้งจะเป็นเวอร์ชันใหม่',
+      'ผลงานจะถูกตรวจก่อนเผยแพร่บน DSimbot Space การแชร์ชื่อเดิมอีกครั้งจะเป็นเวอร์ชันใหม่',
     submit: 'ส่งตรวจสอบ',
-    promptTitle: 'แชร์พรอมต์ไปยัง LangBot Space',
+    promptTitle: 'แชร์พรอมต์ไปยัง DSimbot Space',
     promptDescriptionMessaging: 'เผยแพร่เป็นพรอมต์บทสนทนาสำหรับการตั้งค่าแชท',
     promptDescriptionAgent: 'เผยแพร่เป็นพรอมต์ Agent สำหรับการตั้งค่า Agent',
     detectedVariables: 'ตัวแปรที่พบ:',
-    skillTitle: 'แชร์ Skill ไปยัง LangBot Space',
+    skillTitle: 'แชร์ Skill ไปยัง DSimbot Space',
     skillDescription:
       'อัปโหลดแพ็กเกจ Skill ปัจจุบัน การตรวจจะดูสคริปต์และการเรียกภายนอก',
     packageFiles: 'ไฟล์ที่จะส่ง',
-    mcpTitle: 'แชร์เซิร์ฟเวอร์ MCP ไปยัง LangBot Space',
+    mcpTitle: 'แชร์เซิร์ฟเวอร์ MCP ไปยัง DSimbot Space',
     mcpDescription:
       'รองรับเฉพาะ MCP ระยะไกล ข้อมูลรับรองจะไม่ถูกอัปโหลด แต่ถูกแทนด้วยตัวแทนค่า',
     mcpPublishedConfig: 'การตั้งค่าที่จะเผยแพร่',
@@ -7438,7 +7438,7 @@ const thTH = {
       google_api_key: 'คีย์ Google API',
       private_key: 'คีย์ส่วนตัว',
       jwt: 'โทเคน JWT',
-      langbot_key: 'คีย์ LangBot',
+      langbot_key: 'คีย์ DSimbot',
       email: 'อีเมล',
       phone: 'เบอร์โทร',
       private_url: 'URL ภายใน',

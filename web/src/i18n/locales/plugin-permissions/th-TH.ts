@@ -53,8 +53,8 @@ export default {
   },
   capability: {
     langbot_info: {
-      label: 'เวอร์ชัน LangBot',
-      description: 'อ่านเวอร์ชัน LangBot',
+      label: 'เวอร์ชัน DSimbot',
+      description: 'อ่านเวอร์ชัน DSimbot',
     },
     bot_read: { label: 'อ่านบอท', description: 'แสดงรายการบอทและรายละเอียด' },
     agent_context: {

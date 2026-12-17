@@ -41,13 +41,10 @@ def test_text_card_keeps_brand_when_content_updates():
     assert by_id['langbot-brand']['justify'] == 'spaceBetween'
     assert by_id['langbot-generated']['text'] == 'AI-generated'
     assert by_id['langbot-generated']['variant'] == 'caption'
-    assert by_id['langbot-brand-link']['text'] == 'LangBot'
+    assert by_id['langbot-brand-link']['text'] == 'DSimbot'
     assert by_id['langbot-brand-link']['variant'] == 'caption'
-    assert by_id['langbot-brand-link']['icon']['url'] == 'https://langbot.app/logo-blue.png'
-    assert by_id['langbot-brand-link']['onLinkClick']['functionCall'] == {
-        'call': 'openUrl',
-        'args': {'url': 'https://langbot.app?utm_source=dingtalk&utm_medium=bot_card&utm_campaign=langbot'},
-    }
+    assert 'icon' not in by_id['langbot-brand-link']
+    assert 'onLinkClick' not in by_id['langbot-brand-link']
     assert update_text_card_messages('surface-id', 'done')[0]['updateDataModel']['path'] == '/content'
 
 

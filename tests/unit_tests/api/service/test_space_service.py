@@ -124,7 +124,7 @@ class TestSpaceServiceGetOAuthAuthorizeUrl:
         assert params['state'] == ['random_state']
 
     def test_get_oauth_authorize_url_default_config(self):
-        """Uses default OAuth URL when config not set."""
+        """Default OAuth URL is closed (empty) when config not set."""
         # Setup
         ap = SimpleNamespace()
         ap.instance_config = SimpleNamespace()
@@ -135,8 +135,8 @@ class TestSpaceServiceGetOAuthAuthorizeUrl:
         # Execute
         result = service.get_oauth_authorize_url('http://localhost/callback')
 
-        # Verify - uses default URL
-        assert 'https://space.langbot.app/auth/authorize' in result
+        # Verify - hosted service defaults are closed
+        assert 'space.langbot.app' not in result
 
 
 class TestSpaceServiceGetUserByEmail:
@@ -449,7 +449,7 @@ class TestSpaceServiceRefreshToken:
         # Setup
         ap = SimpleNamespace()
         ap.instance_config = SimpleNamespace()
-        ap.instance_config.data = {}
+        ap.instance_config.data = {'space': {'url': 'https://space.langbot.app'}}
 
         service = SpaceService(ap)
 
@@ -637,7 +637,7 @@ class TestSpaceServiceGetUserInfoRaw:
         # Setup
         ap = SimpleNamespace()
         ap.instance_config = SimpleNamespace()
-        ap.instance_config.data = {}
+        ap.instance_config.data = {'space': {'url': 'https://space.langbot.app'}}
 
         service = SpaceService(ap)
 
@@ -842,7 +842,7 @@ class TestSpaceServiceGetModelSelection:
         'response_shape', ['direct', 'models-envelope', 'availability-wrapper', 'legacy-flat-wrapper']
     )
     async def test_preserves_selection_order_and_category_query(self, response_shape):
-        ap = SimpleNamespace(instance_config=SimpleNamespace(data={}))
+        ap = SimpleNamespace(instance_config=SimpleNamespace(data={'space': {'url': 'https://space.langbot.app'}}))
         service = SpaceService(ap)
         models = [
             {
@@ -910,7 +910,7 @@ class TestSpaceServiceGetModelSelection:
         )
 
     async def test_selection_without_category_fetches_all_model_statuses(self):
-        ap = SimpleNamespace(instance_config=SimpleNamespace(data={}))
+        ap = SimpleNamespace(instance_config=SimpleNamespace(data={'space': {'url': 'https://space.langbot.app'}}))
         service = SpaceService(ap)
         payload = {
             'code': 0,
@@ -1054,7 +1054,7 @@ class TestSpaceServiceCreditsCache:
 
 @pytest.mark.parametrize('status', [200, 503])
 async def test_assistant_recommendation_uses_dedicated_endpoint_without_fallback(status):
-    service = SpaceService(SimpleNamespace(instance_config=SimpleNamespace(data={})))
+    service = SpaceService(SimpleNamespace(instance_config=SimpleNamespace(data={'space': {'url': 'https://space.langbot.app'}})))
     service.get_model_selection = AsyncMock()
     service._resolve_recommended_model = AsyncMock(return_value={'uuid': 'local', 'name': 'deepseek-v4-flash'})
     response = MagicMock(status=status)

@@ -266,7 +266,7 @@ class RuntimeApplication:
             )
 
         # Bind listeners before waiting for the immutable Runtime handshake.
-        # Otherwise LangBot has no transport on which to send SET_RUNTIME_CONFIG.
+        # Otherwise DSimbot has no transport on which to send SET_RUNTIME_CONFIG.
         for coroutine in server_coroutines:
             task = asyncio.create_task(coroutine)
             self._server_tasks.add(task)
@@ -277,7 +277,7 @@ class RuntimeApplication:
                 if exc is not None:
                     raise exc
 
-        # The transport tasks must start first so LangBot can deliver the
+        # The transport tasks must start first so DSimbot can deliver the
         # immutable Runtime handshake. Legacy plugin inspection and launch are
         # gated by the resulting profile inside this concurrent workload.
         workload_task = asyncio.create_task(self._start_legacy_plugin_workloads())

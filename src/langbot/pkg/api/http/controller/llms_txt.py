@@ -1,4 +1,4 @@
-"""Instance-level ``/llms.txt`` for agents that reach a running LangBot.
+"""Instance-level ``/llms.txt`` for agents that reach a running DSimbot.
 
 The file is a thin, generated index. Facts that change with the code (version,
 deployment mode, agent-facing endpoints) are rendered from the running process,
@@ -17,9 +17,9 @@ from __future__ import annotations
 import typing
 from urllib.parse import urlsplit
 
-DOCS_BASE = 'https://langbot.app/docs'
-PRODUCT_LLMS_TXT = 'https://langbot.app/llms.txt'
-CLI_REPO = 'https://github.com/langbot-app/langbot-cli'
+DOCS_BASE = ''
+PRODUCT_LLMS_TXT = ''
+CLI_REPO = ''
 DOC_LANGUAGES = ('en', 'zh', 'ja')
 
 _LOOPBACK_HOSTS = {'127.0.0.1', 'localhost', '0.0.0.0', '::1'}
@@ -81,6 +81,9 @@ def configured_origin(instance_config: typing.Any) -> str:
 
 
 def render(*, version: str, edition: str, cloud: bool, origin: str) -> str:
+    from ....utils import branding
+
+    brand = branding.BRAND_NAME
     base = origin.rstrip('/')
     if base:
         base_line = f'Base URL: {base}'
@@ -91,13 +94,13 @@ def render(*, version: str, edition: str, cloud: bool, origin: str) -> str:
         )
 
     if cloud:
-        kind = 'LangBot Cloud, the managed multi-tenant service'
+        kind = f'{brand} Cloud, the managed multi-tenant service'
         key_step = (
             'Ask the user to sign in at the base URL, open the target Workspace and create an API key under '
             '**API Integration** with only the scopes the task needs. Keys are bound to one Workspace.'
         )
     else:
-        kind = f'a self-hosted LangBot ({edition} edition)'
+        kind = f'a self-hosted {brand} ({edition} edition)'
         key_step = (
             'Ask the user to create an API key in the WebUI (**API Integration** in the sidebar) with only the scopes '
             'the task needs. For automated setups the instance owner may instead set `api.global_api_key` in '
@@ -105,11 +108,10 @@ def render(*, version: str, edition: str, cloud: bool, origin: str) -> str:
         )
 
     lines = [
-        '# LangBot instance',
+        f'# {brand} instance',
         '',
-        f'> This is {kind}, running LangBot {version}. LangBot is the open-source platform for AI agents that '
-        'work in your chats. This file says how an agent reaches and operates this instance; product overview, '
-        'deployment and how-to guides are in the online documentation linked below.',
+        f'> This is {kind}, running {brand} {version}. {brand} is the platform for AI agents that '
+        'work in your chats. This file says how an agent reaches and operates this instance.',
         '',
         base_line,
         '',
@@ -117,10 +119,8 @@ def render(*, version: str, edition: str, cloud: bool, origin: str) -> str:
         '',
         f'1. Get an API key. {key_step} Pass it through an environment variable or secure input; never print it '
         'or paste it into chat.',
-        f'2. Prefer the LangBot CLI (`lbctl`) bound to the base URL: install it with '
-        '`curl -fsSL https://langbot.app/install.sh | bash -s -- --lbctl-only` '
-        '(Windows: `irm https://download.langbot.app/install.ps1 | iex`), then run `lbctl whoami` to confirm the '
-        f'Workspace and `lbctl capabilities` before changing anything. Current syntax: {CLI_REPO}.',
+        '2. Prefer the CLI (`lbctl`) bound to the base URL, then run `lbctl whoami` to confirm the '
+        'Workspace and `lbctl capabilities` before changing anything.',
         '3. Call the Service API directly when the CLI does not cover a task. Send the key as `X-API-Key: <key>` '
         'or `Authorization: Bearer <key>`.',
         '4. Or connect over MCP (streamable HTTP) with the same API key.',
@@ -132,26 +132,11 @@ def render(*, version: str, edition: str, cloud: bool, origin: str) -> str:
     ]
     for endpoint in AGENT_ENDPOINTS:
         lines.append(f'- `{endpoint.method} {base}{endpoint.path}` ({endpoint.auth}): {endpoint.summary}')
-    lines.append(f'- `{base}{MCP_PATH}` (API key): LangBot MCP server for bots, processors, workflows and monitoring.')
+    lines.append(f'- `{base}{MCP_PATH}` (API key): {brand} MCP server for bots, processors, workflows and monitoring.')
     lines += [
         '',
         'Operation names, fields and permissions come from the live catalog above, so they always match this '
         f'version. The documented Service API reference may be newer than {version}.',
-        '',
-        '## Documentation',
-        '',
-        f'- Agent entry, deployment choices and verification workflow: {PRODUCT_LLMS_TXT}',
-    ]
-    for language in DOC_LANGUAGES:
-        lines.append(
-            f'- {language}: [index]({DOCS_BASE}/{language}/llms.txt), '
-            f'[full text]({DOCS_BASE}/{language}/llms-full.txt), '
-            f'[Service API OpenAPI]({DOCS_BASE}/openapi/service-api-{language}.json)'
-        )
-    lines += [
-        f'- MCP server guide: {DOCS_BASE}/en/deploy/mcp-server.md',
-        '',
-        "Replace `/en/` with `/zh/` or `/ja/` in guide URLs to match the user's language.",
         '',
     ]
     return '\n'.join(lines)

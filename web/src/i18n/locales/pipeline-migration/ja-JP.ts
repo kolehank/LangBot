@@ -50,7 +50,7 @@ export default {
   details: '移行の詳細',
   notices: {
     customRunner:
-      '旧形式のカスタム Runner は、プラグイン Runner として書き直してからバインドしてください。プラグイン開発ドキュメント：https://langbot.app/docs/ja/plugin/dev/tutor',
+      '旧形式のカスタム Runner は、プラグイン Runner として書き直してからバインドしてください。プラグイン開発ドキュメント：',
     fieldDropped:
       '認識できない旧フィールドやセクションは有効な設定から削除され、元の値は移行バックアップに保存されます。',
     valueRepaired:

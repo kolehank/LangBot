@@ -16,7 +16,7 @@ import {
   writeStarPromptState,
 } from './star-prompt-state';
 
-const REPO_URL = 'https://github.com/langbot-app/LangBot';
+const REPO_URL = '';
 const FIRST_CHECK_DELAY_MS = 8_000;
 const RECHECK_INTERVAL_MS = 15 * 60_000;
 const SNOOZE_MS = 7 * 24 * 60 * 60_000;

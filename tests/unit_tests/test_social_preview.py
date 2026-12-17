@@ -10,16 +10,14 @@ spec.loader.exec_module(module)
 
 
 class SocialPreviewTest(unittest.TestCase):
-    def test_cloud_has_crawler_visible_image(self):
+    def test_cloud_preview_injection_is_disabled(self):
         html = (ROOT / 'web/index.html').read_text()
-        result = module.cloud_preview_html(html, 'cloud.langbot.app')
-        self.assertIn(module.CLOUD_IMAGE, result)
-        self.assertIn('summary_large_image', result)
-        self.assertEqual(result.count('property="og:image"'), 1)
-        self.assertTrue((ROOT / 'web/public/social/cloud-v3.png').is_file())
+        self.assertEqual(module.CLOUD_IMAGE, '')
+        for host in ['cloud.langbot.app', 'localhost:5300', 'example.com']:
+            self.assertEqual(module.cloud_preview_html(html, host), html)
 
     def test_self_hosted_is_unchanged(self):
-        html = '<head><title>LangBot</title></head>'
+        html = '<head><title>DSimbot</title></head>'
         for host in ['localhost:5300', 'example.com', 'cloud.langbot.app.evil.com']:
             self.assertEqual(module.cloud_preview_html(html, host), html)
 

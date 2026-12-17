@@ -144,7 +144,7 @@ def _unauthorized_response() -> web.Response:
 class BoxGenerationFence:
     """Monotonic placement-generation authority shared by RPC and relays.
 
-    The authenticated LangBot host advances this fence by making a tenant RPC.
+    The authenticated DSimbot host advances this fence by making a tenant RPC.
     Advancing immediately invalidates older relay waiters and removes every
     session owned by an older placement.  Durable Workspace data is unaffected
     because its namespace intentionally excludes the generation.
@@ -533,8 +533,8 @@ class BoxServerHandler(Handler):
         """Accept tenant envelopes only from the authenticated host instance.
 
         A Box control connection intentionally serves multiple Workspaces, so
-        it is bound to the trusted LangBot instance rather than one Workspace.
-        Workspace fencing remains a LangBot Host responsibility and each
+        it is bound to the trusted DSimbot instance rather than one Workspace.
+        Workspace fencing remains a DSimbot Host responsibility and each
         tenant action must carry its explicit generation.
         """
 
@@ -1144,7 +1144,7 @@ class BoxServerHandler(Handler):
 # Server-driven WebSocket keepalive interval (seconds) for the managed-process
 # stdio relay. The Box runtime is lightly loaded and answers pings reliably;
 # emitting pings from the server keeps a long-idle relay alive even when the
-# LangBot client's event loop stalls briefly (which would otherwise trip the
+# DSimbot client's event loop stalls briefly (which would otherwise trip the
 # mcp websocket client's 20s ping/pong timeout and drop the connection).
 _MANAGED_PROCESS_WS_HEARTBEAT_SEC = 30.0
 

@@ -1,6 +1,6 @@
 import { Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import langbotIcon from '@/app/assets/langbot-logo.webp';
+import langbotIcon from '@/app/assets/dsimbot-logo.webp';
 import { cn } from '@/lib/utils';
 
 /**

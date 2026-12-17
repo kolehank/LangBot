@@ -1,4 +1,4 @@
-"""LangBot entry point for package execution"""
+"""DSimbot entry point for package execution"""
 
 import asyncio
 import argparse
@@ -9,19 +9,20 @@ from langbot.pkg.utils import paths
 
 # ASCII art banner
 asciiart = r"""
- _                   ___      _   
-| |   __ _ _ _  __ _| _ ) ___| |_ 
-| |__/ _` | ' \/ _` | _ \/ _ \  _|
-|____\__,_|_||_\__, |___/\___/\__|
-               |___/              
+ ____  ____ ___ _         _     _
+|  _ \/ ___|_ _| |__  ___| |__ | |_
+| | | \___ \| || '_ \/ _ \ '_ \| __|
+| |_| |___) | || |_) | (_) | |_) | |_
+|____/|____/___|_.__/ \___/|_.__/ \__|
 
-⭐️ Open Source 开源地址: https://github.com/langbot-app/LangBot
-📖 Documentation 文档地址: https://langbot.app/docs
+DSimbot
 """
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description='LangBot')
+    from langbot.pkg.utils import branding
+
+    parser = argparse.ArgumentParser(description=branding.BRAND_NAME)
     parser.add_argument(
         '--standalone-runtime',
         action='store_true',
@@ -47,7 +48,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 async def main_entry(loop: asyncio.AbstractEventLoop):
-    """Main entry point for LangBot"""
+    """Main entry point for DSimbot"""
     args = _build_parser().parse_args()
 
     if args.standalone_runtime:
@@ -76,13 +77,13 @@ async def main_entry(loop: asyncio.AbstractEventLoop):
         missing_deps = await deps.check_deps()
 
         if missing_deps:
-            print('以下依赖包未安装，LangBot 无法启动：')
-            print('These dependencies are missing, LangBot cannot start:')
+            print('以下依赖包未安装，DSimbot 无法启动：')
+            print('These dependencies are missing, DSimbot cannot start:')
             for dep in missing_deps:
                 print('-', deps.required_deps[dep])
-            print('请重新安装 LangBot（推荐使用 lbctl 管理部署），不要在运行中的环境里手动补装。')
+            print('请重新安装 DSimbot（推荐使用 lbctl 管理部署），不要在运行中的环境里手动补装。')
             print(
-                'Please reinstall LangBot (lbctl-managed deployments are recommended) instead of patching this environment.'
+                'Please reinstall DSimbot (lbctl-managed deployments are recommended) instead of patching this environment.'
             )
             sys.exit(1)
 

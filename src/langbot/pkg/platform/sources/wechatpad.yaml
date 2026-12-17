@@ -15,9 +15,9 @@ spec:
   categories:
     - china
   help_links:
-    zh: https://langbot.app/docs/zh/usage/platforms/wechat/wechatpad
-    en: https://langbot.app/docs/en/usage/platforms/readme
-    ja: https://langbot.app/docs/ja/usage/platforms/readme
+    zh: ''
+    en: ''
+    ja: ''
   config:
     - name: wechatpad_url
       label:

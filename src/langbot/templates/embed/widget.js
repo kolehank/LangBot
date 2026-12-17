@@ -31,7 +31,7 @@
       botVerificationNetworkError: "Bot verification network error",
       botVerificationError: "Bot verification error",
       poweredBy:
-        'Powered by <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Powered by DSimbot',
     },
     zh_Hans: {
       welcomeMessage: "发送消息开始对话",
@@ -48,7 +48,7 @@
       botVerificationNetworkError: "机器人验证网络错误",
       botVerificationError: "机器人验证错误",
       poweredBy:
-        '由 <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a> 提供支持',
+        'Powered by DSimbot',
     },
     zh_Hant: {
       welcomeMessage: "傳送訊息開始對話",
@@ -65,7 +65,7 @@
       botVerificationNetworkError: "機器人驗證網路錯誤",
       botVerificationError: "機器人驗證錯誤",
       poweredBy:
-        '由 <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a> 提供支持',
+        'Powered by DSimbot',
     },
     ja_JP: {
       welcomeMessage: "メッセージを送信して会話を始めましょう",
@@ -82,7 +82,7 @@
       botVerificationNetworkError: "ボット認証のネットワークエラー",
       botVerificationError: "ボット認証エラー",
       poweredBy:
-        '<a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a> で動作',
+        'Powered by DSimbot',
     },
     es_ES: {
       welcomeMessage: "Envía un mensaje para iniciar la conversación",
@@ -99,7 +99,7 @@
       botVerificationNetworkError: "Error de red en verificación del bot",
       botVerificationError: "Error de verificación del bot",
       poweredBy:
-        'Desarrollado con <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Powered by DSimbot',
     },
     ru_RU: {
       welcomeMessage: "Отправьте сообщение, чтобы начать разговор",
@@ -116,7 +116,7 @@
       botVerificationNetworkError: "Ошибка сети при проверке бота",
       botVerificationError: "Ошибка проверки бота",
       poweredBy:
-        'Работает на <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Powered by DSimbot',
     },
     pt_BR: {
       welcomeMessage: "Envie uma mensagem para iniciar a conversa",
@@ -133,7 +133,7 @@
       botVerificationNetworkError: "Erro de rede na verificação do bot",
       botVerificationError: "Erro na verificação do bot",
       poweredBy:
-        'Desenvolvido com <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Powered by DSimbot',
     },
     th_TH: {
       welcomeMessage: "ส่งข้อความเพื่อเริ่มการสนทนา",
@@ -150,7 +150,7 @@
       botVerificationNetworkError: "เกิดข้อผิดพลาดเครือข่ายในการยืนยันบอท",
       botVerificationError: "เกิดข้อผิดพลาดในการยืนยันบอท",
       poweredBy:
-        'ขับเคลื่อนโดย <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Powered by DSimbot',
     },
     vi_VN: {
       welcomeMessage: "Gửi tin nhắn để bắt đầu cuộc trò chuyện",
@@ -167,7 +167,7 @@
       botVerificationNetworkError: "Lỗi mạng khi xác minh bot",
       botVerificationError: "Lỗi xác minh bot",
       poweredBy:
-        'Được hỗ trợ bởi <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Powered by DSimbot',
     },
   };
 
@@ -182,7 +182,7 @@
     botUuid: "__LANGBOT_BOT_UUID__",
     baseUrl: "__LANGBOT_BASE_URL__",
     sessionType: "person",
-    title: scriptTitle || "LangBot",
+    title: scriptTitle || "DSimbot",
     logoUrl: "__LANGBOT_BASE_URL__" + "/api/v1/embed/logo",
     maxReconnectAttempts: 5,
     reconnectDelay: 3000,
@@ -1053,7 +1053,7 @@
     var logo = document.createElement("img");
     logo.className = "lb-welcome-logo";
     logo.src = CONFIG.logoUrl;
-    logo.alt = "LangBot";
+    logo.alt = "DSimbot";
 
     var text = document.createElement("div");
     text.textContent = t("welcomeMessage");
@@ -1468,7 +1468,7 @@
     inputArea.appendChild(input);
     inputArea.appendChild(sendBtn);
 
-    // Footer: Powered by LangBot (above input area)
+    // Footer: Powered by DSimbot (above input area)
     var footer = document.createElement("div");
     footer.className = "lb-footer";
     footer.innerHTML = t("poweredBy");

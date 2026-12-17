@@ -20,7 +20,7 @@ from langbot_plugin.runtime.plugin.mgr import PluginInstallSource
 LANGRAG_PLUGIN_AUTHOR = 'langbot-team'
 LANGRAG_PLUGIN_NAME = 'LangRAG'
 LANGRAG_PLUGIN_ID = f'{LANGRAG_PLUGIN_AUTHOR}/{LANGRAG_PLUGIN_NAME}'
-DEFAULT_SPACE_URL = 'https://space.langbot.app'
+DEFAULT_SPACE_URL = ''
 
 # Old Retriever plugin_name -> New Connector plugin_name
 EXTERNAL_PLUGIN_NAME_MAPPING = {

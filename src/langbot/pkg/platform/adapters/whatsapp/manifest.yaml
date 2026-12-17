@@ -21,9 +21,9 @@ spec:
     - popular
     - global
   help_links:
-    zh: https://langbot.app/docs/zh/usage/platforms/whatsapp
-    en: https://langbot.app/docs/en/usage/platforms/whatsapp
-    ja: https://langbot.app/docs/ja/usage/platforms/whatsapp
+    zh: ''
+    en: ''
+    ja: ''
   config:
     - name: webhook_url
       label:

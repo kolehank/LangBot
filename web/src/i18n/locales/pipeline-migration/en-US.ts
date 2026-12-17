@@ -49,7 +49,7 @@ export default {
   details: 'Migration details',
   notices: {
     customRunner:
-      'Legacy custom runners must be rewritten as plugin runners before they can be bound. See the plugin docs: https://langbot.app/docs/en/plugin/dev/tutor',
+      'Legacy custom runners must be rewritten as plugin runners before they can be bound. See the plugin docs: ',
     fieldDropped:
       'Unrecognized legacy fields or sections were removed from the active config; the original values are kept in the migration backup.',
     valueRepaired:

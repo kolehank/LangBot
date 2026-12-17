@@ -1,4 +1,4 @@
-"""Programmatic Alembic runner for LangBot.
+"""Programmatic Alembic runner for DSimbot.
 
 Usage from async code:
     from langbot.pkg.persistence.alembic_runner import run_alembic_upgrade

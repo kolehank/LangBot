@@ -620,7 +620,7 @@ class Application:
                 dedicated_members = self.user_service._space_dedicated_members()
             if dedicated_members is not None:
                 # Dedicated Cloud instances re-check Space-managed members so a
-                # removal on LangBot Space takes effect without a new login.
+                # removal on DSimbot Space takes effect without a new login.
                 maintenance_intervals['dedicated_members'] = 600.0
 
             if maintenance_intervals:
@@ -789,7 +789,7 @@ class Application:
                                     removed_members = await dedicated_members.sync_all()
                                     if removed_members:
                                         self.logger.info(
-                                            f'Removed {removed_members} member(s) no longer invited on LangBot Space'
+                                            f'Removed {removed_members} member(s) no longer invited on DSimbot Space'
                                         )
                                 except asyncio.CancelledError:
                                     raise
@@ -975,9 +975,11 @@ class Application:
         frontend_path = paths.get_frontend_path()
 
         if not os.path.exists(frontend_path):
-            self.logger.warning('WebUI 文件缺失，请根据文档部署：https://langbot.app/docs/zh')
+            from ..utils import branding
+
+            self.logger.warning(f'WebUI 文件缺失，请根据文档部署（{branding.BRAND_NAME}）')
             self.logger.warning(
-                'WebUI files are missing, please deploy according to the documentation: https://langbot.app/docs/en'
+                f'WebUI files are missing, please deploy according to the documentation ({branding.BRAND_NAME}).'
             )
             return
 

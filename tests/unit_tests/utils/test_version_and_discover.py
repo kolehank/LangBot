@@ -41,7 +41,11 @@ async def test_startup_ignores_older_or_invalid_releases(monkeypatch, release, i
 
 @pytest.mark.asyncio
 async def test_version_release_lookup_fails_closed_and_reports_new_release(monkeypatch):
-    app = SimpleNamespace(proxy_mgr=SimpleNamespace(get_forward_proxies=Mock(return_value={})), logger=Mock())
+    app = SimpleNamespace(
+        proxy_mgr=SimpleNamespace(get_forward_proxies=Mock(return_value={})),
+        logger=Mock(),
+        instance_config=SimpleNamespace(data={'space': {'url': 'https://space.example'}}),
+    )
     manager = version.VersionManager(app)
     response = Mock()
     response.raise_for_status = Mock()
@@ -63,7 +67,11 @@ async def test_version_release_lookup_fails_closed_and_reports_new_release(monke
 
 @pytest.mark.asyncio
 async def test_version_handles_unexpected_payload_and_reports_check_errors(monkeypatch):
-    app = SimpleNamespace(proxy_mgr=SimpleNamespace(get_forward_proxies=Mock(return_value={})), logger=Mock())
+    app = SimpleNamespace(
+        proxy_mgr=SimpleNamespace(get_forward_proxies=Mock(return_value={})),
+        logger=Mock(),
+        instance_config=SimpleNamespace(data={'space': {'url': 'https://space.example'}}),
+    )
     manager = version.VersionManager(app)
     response = Mock()
     response.raise_for_status = Mock()

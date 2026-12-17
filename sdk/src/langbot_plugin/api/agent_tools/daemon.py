@@ -449,7 +449,7 @@ class AgentRuntimeDaemonHub:
 
         if tools is None:
             payload: typing.Any = jsonrpc_error(
-                None, -32000, "LangBot assets are unavailable for this run"
+                None, -32000, "DSimbot assets are unavailable for this run"
             )
         else:
             try:

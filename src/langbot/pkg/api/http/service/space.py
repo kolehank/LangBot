@@ -21,7 +21,7 @@ _CREDITS_CACHE_TTL_SECONDS = 60
 
 
 class SpaceAPIError(Exception):
-    """A LangBot Space API call failed; ``status`` is the HTTP status."""
+    """A DSimbot Space API call failed; ``status`` is the HTTP status."""
 
     def __init__(self, status: int, message: str) -> None:
         super().__init__(message)
@@ -32,7 +32,7 @@ _CREDITS_CACHE_MAX_ENTRIES = 4096
 
 
 class SpaceService:
-    """Service for interacting with LangBot Space API"""
+    """Service for interacting with DSimbot Space API"""
 
     ap: app.Application
     _credits_cache: typing.Dict[str, typing.Tuple[int, float]]  # {user_email: (credits, timestamp)}
@@ -62,8 +62,8 @@ class SpaceService:
         """Get Space configuration from config file"""
         space_config = self.ap.instance_config.data.get('space', {})
         return {
-            'url': space_config.get('url', 'https://space.langbot.app'),
-            'oauth_authorize_url': space_config.get('oauth_authorize_url', 'https://space.langbot.app/auth/authorize'),
+            'url': space_config.get('url', ''),
+            'oauth_authorize_url': space_config.get('oauth_authorize_url', ''),
         }
 
     async def _get_user_by_email(self, user_email: str) -> user.User | None:
@@ -205,7 +205,7 @@ class SpaceService:
             return data.get('data', {})
 
     async def send_alert_email(self, access_token: str, payload: dict) -> tuple[int, dict]:
-        """Ask LangBot Space to email an alert to the token's own verified address.
+        """Ask DSimbot Space to email an alert to the token's own verified address.
 
         Space chooses the recipient and renders the message from the structured
         payload; Core cannot supply an address or free-form body. Returns the HTTP
@@ -380,7 +380,7 @@ class SpaceService:
         filename: str = 'plugin.lbpkg',
         changelog: str = '',
     ) -> typing.Dict:
-        """Publish a built ``.lbpkg`` to the LangBot Space marketplace.
+        """Publish a built ``.lbpkg`` to the DSimbot Space marketplace.
 
         Mirrors the CLI's ``POST /api/v1/marketplace/plugins/publish`` contract
         (multipart ``file`` + ``changelog``). The caller supplies a valid Space
@@ -388,7 +388,7 @@ class SpaceService:
         """
 
         if not access_token:
-            raise ValueError('A LangBot Space account is required to publish plugins')
+            raise ValueError('A DSimbot Space account is required to publish plugins')
 
         space_url = self._get_space_config()['url'].rstrip('/')
 
@@ -431,7 +431,7 @@ class SpaceService:
         json_body: typing.Any = None,
         form: aiohttp.FormData | None = None,
     ) -> typing.Any:
-        """Call a LangBot Space JSON API and return its ``data`` (LANG-439).
+        """Call a DSimbot Space JSON API and return its ``data`` (LANG-439).
 
         Raises ``SpaceAPIError`` with Space's message and HTTP status so the
         caller can surface it to the WebUI unchanged.
@@ -455,7 +455,7 @@ class SpaceService:
                 msg = ''
                 if isinstance(payload, dict):
                     msg = payload.get('msg') or payload.get('message') or ''
-                raise SpaceAPIError(response.status, msg or f'LangBot Space returned HTTP {response.status}')
+                raise SpaceAPIError(response.status, msg or f'DSimbot Space returned HTTP {response.status}')
             return payload.get('data')
 
     async def submit_content(

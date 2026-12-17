@@ -216,7 +216,7 @@ class VectorDBManager:
             expected_generation=execution_context.placement_generation,
         )
         if binding.instance_uuid != execution_context.instance_uuid:
-            raise WorkspaceRequiredError('ExecutionContext belongs to another LangBot instance')
+            raise WorkspaceRequiredError('ExecutionContext belongs to another DSimbot instance')
 
     async def _resolve_physical_collection_name(
         self,

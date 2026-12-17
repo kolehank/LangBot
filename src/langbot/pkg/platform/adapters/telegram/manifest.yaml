@@ -16,9 +16,9 @@ spec:
     - popular
     - global
   help_links:
-    zh: https://langbot.app/docs/zh/usage/platforms/telegram
-    en: https://langbot.app/docs/en/usage/platforms/telegram
-    ja: https://langbot.app/docs/ja/usage/platforms/telegram
+    zh: ''
+    en: ''
+    ja: ''
   config:
     - name: token
       label:

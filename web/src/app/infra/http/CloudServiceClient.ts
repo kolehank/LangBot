@@ -1,4 +1,4 @@
-import { BaseHttpClient } from './BaseHttpClient';
+import { BaseHttpClient, type RequestConfig } from './BaseHttpClient';
 import {
   ApiRespMarketplacePluginDetail,
   ApiRespMarketplacePlugins,
@@ -25,6 +25,14 @@ export class CloudServiceClient extends BaseHttpClient {
     // cloud service 不需要 token 认证
     super(baseURL, true);
     this.getLangBotVersion = getLangBotVersion;
+  }
+
+  /** External services are closed unless a base URL is configured. */
+  public async request<T = unknown>(config: RequestConfig): Promise<T> {
+    if (!this.baseURL) {
+      throw new Error('External service is disabled on this instance');
+    }
+    return super.request<T>(config);
   }
 
   /**

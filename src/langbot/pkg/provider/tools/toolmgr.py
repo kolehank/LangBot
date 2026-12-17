@@ -218,11 +218,11 @@ class ToolManager:
 
         sandbox_available = await self._workspace_sandbox_available(context)
         if sandbox_available:
-            append_tools('builtin', 'LangBot', await self.native_tool_loader.get_tools())
+            append_tools('builtin', 'DSimbot', await self.native_tool_loader.get_tools())
         if include_skill_authoring:
             append_tools(
                 'skill',
-                'LangBot',
+                'DSimbot',
                 await self.skill_tool_loader.get_tools(sandbox_available=sandbox_available),
             )
         catalog.extend(await self.plugin_tool_loader.get_tool_catalog(bound_plugins))

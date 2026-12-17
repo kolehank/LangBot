@@ -5,6 +5,7 @@ import sqlalchemy
 
 from .. import group
 from .....utils import constants
+from .....utils import branding
 from .....cloud.banner import resolve_cloud_banner
 from .....entity.persistence.metadata import WorkspaceMetadata
 from ...authz import Permission
@@ -252,19 +253,19 @@ class SystemRouterGroup(group.RouterGroup):
                     # self-hosted copy of config.yaml can never surface it.
                     'cloud_banner': resolve_cloud_banner(self.ap),
                     'enable_marketplace': self.ap.instance_config.data.get('plugin', {}).get(
-                        'enable_marketplace', True
+                        'enable_marketplace', False
                     ),
                     'cloud_service_url': (
                         self.ap.instance_config.data.get('space', {}).get(
                             'web_url',
-                            self.ap.instance_config.data.get('space', {}).get('url', 'https://space.langbot.app'),
+                            self.ap.instance_config.data.get('space', {}).get('url', ''),
                         )
                     ),
                     'allow_modify_login_info': self.ap.instance_config.data.get('system', {}).get(
                         'allow_modify_login_info', True
                     ),
                     'disable_models_service': self.ap.instance_config.data.get('space', {}).get(
-                        'disable_models_service', False
+                        'disable_models_service', True
                     ),
                     # Exposed independently of Box status so the WebUI cannot
                     # infer stdio permission from sandbox availability.
@@ -400,7 +401,7 @@ class SystemRouterGroup(group.RouterGroup):
             try:
                 models = await self.ap.space_service.get_model_selection()
             except Exception as exc:
-                self.ap.logger.warning(f'Failed to load LangBot Models availability: {exc}')
+                self.ap.logger.warning(f'Failed to load DSimbot Models availability: {exc}')
                 return self.http_status(503, -1, 'Model availability is unavailable')
             return self.success(data={'models': [model.model_dump(mode='json') for model in models]})
 

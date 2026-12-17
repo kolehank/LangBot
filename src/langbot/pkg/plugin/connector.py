@@ -1656,7 +1656,7 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
         """Resolve the debug port for a Core-managed Runtime subprocess.
 
         Docker/standalone deployments keep listening on their own configured
-        ports; this helper only affects the stdio launch path, where LangBot
+        ports; this helper only affects the stdio launch path, where DSimbot
         starts Runtime itself. The debug port follows
         ``plugin.display_plugin_debug_url`` so a second Core instance can avoid
         ``Address already in use`` on the default 5401 without editing CLI
@@ -1954,7 +1954,7 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
         """Install an MCP server from marketplace data.
 
         Marketplace MCP records carry the runtime-ready ``mode`` and
-        ``extra_args`` directly (the same shape LangBot stores in
+        ``extra_args`` directly (the same shape DSimbot stores in
         ``mcp_servers``), so they are used as-is rather than reconstructed.
         For ``stdio`` this preserves ``command``/``args``/``env``/``box``;
         for ``http``/``sse`` it preserves ``url``/``headers``/``timeout``/
@@ -2389,7 +2389,7 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
                     headers={
                         'Accept': 'application/vnd.github+json',
                         'X-GitHub-Api-Version': '2022-11-28',
-                        'User-Agent': 'LangBot-Plugin-Installer',
+                        'User-Agent': 'DSimbot-Plugin-Installer',
                     },
                 )
                 if response.status_code in _HTTP_REDIRECT_STATUSES:
@@ -2493,7 +2493,7 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
             parsed = urlparse(current_url)
             request_headers = {
                 'Accept-Encoding': 'identity',
-                'User-Agent': 'LangBot-Plugin-Installer',
+                'User-Agent': 'DSimbot-Plugin-Installer',
             }
             if (parsed.hostname or '').lower() == 'api.github.com':
                 request_headers.update(
@@ -2601,7 +2601,9 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
     ) -> tuple[bytes | None, str | None]:
         """Return a plugin package, or install an MCP/skill and return none."""
 
-        space_url = self.ap.instance_config.data.get('space', {}).get('url', 'https://space.langbot.app').rstrip('/')
+        space_url = self.ap.instance_config.data.get('space', {}).get('url', '').rstrip('/')
+        if not space_url:
+            raise ValueError('The plugin marketplace is unavailable on this instance')
         async with httpx.AsyncClient(
             trust_env=True,
             timeout=15,
@@ -3762,7 +3764,7 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
         """
         execution_context, setting = await self._setting_for_plugin(author, plugin_name)
         if setting.install_source not in (PluginInstallSource.LOCAL.value, PluginInstallSource.GITHUB.value):
-            raise ValueError('Only locally installed or GitHub-installed plugins can be shared to LangBot Space')
+            raise ValueError('Only locally installed or GitHub-installed plugins can be shared to DSimbot Space')
         package = await self._load_artifact_package(execution_context, setting.artifact_digest)
         if package is None:
             raise ValueError('The installed plugin package is missing; reinstall the plugin and try again')

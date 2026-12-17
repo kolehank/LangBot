@@ -26,7 +26,7 @@ from pydantic import BaseModel
 #                 "ja_JP": ""
 #             },
 #             "icon": "plugins/langbot-team/GoogleSearch/resources/icon.svg",
-#             "repository": "https://github.com/langbot-app/langbot-plugin-demo",
+#             "repository": "https://example.com/example-plugin",
 #             "tags": null,
 #             "install_count": 4,
 #             "latest_version": "0.1.0",

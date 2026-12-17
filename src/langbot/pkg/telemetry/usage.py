@@ -181,7 +181,7 @@ METRIC_ENUMS = {
         'by': ('agent', 'command', 'webui', 'api', 'assistant'),
     },
 }
-# Ids LangBot defines itself; callers check them against their catalog.
+# Ids DSimbot defines itself; callers check them against their catalog.
 CODES = {'detail', 'tool', 'operation', 'skill'}
 CODE = re.compile(r'[a-z][a-z0-9_.-]{0,63}')
 MCP_DOMAINS = (

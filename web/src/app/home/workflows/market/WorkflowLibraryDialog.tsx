@@ -28,12 +28,12 @@ let spaceWebUrl: Promise<string> | null = null;
 
 /** The LangBot Space web address this instance talks to. */
 export function useSpaceWebUrl(): string {
-  const [url, setUrl] = useState('https://space.langbot.app');
+  const [url, setUrl] = useState('');
   useEffect(() => {
     spaceWebUrl ??= backendClient
       .getSpaceShareContext()
-      .then((ctx) => ctx.space_web_url || 'https://space.langbot.app')
-      .catch(() => 'https://space.langbot.app');
+      .then((ctx) => ctx.space_web_url || '')
+      .catch(() => '');
     let alive = true;
     void spaceWebUrl.then((value) => alive && setUrl(value.replace(/\/$/, '')));
     return () => {

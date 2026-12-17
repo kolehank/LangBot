@@ -941,7 +941,7 @@ class LiteLLMRequester(requester.ProviderAPIRequester):
         model_name: str | None = None,
         pdf_input_declared: bool = False,
     ) -> list[dict]:
-        """Convert LangBot messages to LiteLLM/OpenAI format."""
+        """Convert DSimbot messages to LiteLLM/OpenAI format."""
         req_messages = []
         for m in messages:
             msg_dict = m.dict(exclude_none=True)
@@ -1373,7 +1373,7 @@ class LiteLLMRequester(requester.ProviderAPIRequester):
             'insufficient_quota',
             'quota_exceeded',
             'billing_hard_limit_reached',
-            # New API / One API (LangBot Models gateway)
+            # New API / One API (DSimbot Models gateway)
             'insufficient_user_quota',
             'pre_consume_token_quota_failed',
             'token_quota_exhausted',
@@ -1596,10 +1596,8 @@ class LiteLLMRequester(requester.ProviderAPIRequester):
         headers = dict(args.get('extra_headers') or {})
         existing = {key.lower() for key in headers}
         if policy.attribution and is_openrouter:
-            if 'http-referer' not in existing:
-                headers['HTTP-Referer'] = 'https://langbot.app'
             if not {'x-title', 'x-openrouter-title'} & existing:
-                headers['X-OpenRouter-Title'] = 'LangBot'
+                headers['X-OpenRouter-Title'] = 'DSimbot'
         conversation_header = policy.conversation_header or ('x-session-id' if is_openrouter else None)
         if state and state.conversation_id and conversation_header and conversation_header not in existing:
             headers[conversation_header] = state.conversation_id
@@ -1614,7 +1612,7 @@ class LiteLLMRequester(requester.ProviderAPIRequester):
                     session = state.prepared.setdefault('opencode_session', fallback) if state else fallback
                 headers['x-opencode-session'] = session
             if 'user-agent' not in existing:
-                headers['User-Agent'] = 'LangBot/' + langbot.__version__
+                headers['User-Agent'] = 'DSimbot/' + langbot.__version__
         if headers:
             args['extra_headers'] = headers
 
@@ -1761,7 +1759,7 @@ class LiteLLMRequester(requester.ProviderAPIRequester):
             if tools:
                 args['tools'] = tools
                 args.setdefault('tool_choice', 'auto')
-                # LangBot owns tool discovery and execution. LiteLLM 1.92+
+                # DSimbot owns tool discovery and execution. LiteLLM 1.92+
                 # otherwise probes its optional MCP gateway for every tool call
                 # and imports proxy-only dependencies such as FastAPI.
                 args['_skip_mcp_handler'] = True

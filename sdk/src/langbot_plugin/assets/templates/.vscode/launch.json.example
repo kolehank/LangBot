@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "LangBot Plugin Debug",
+      "name": "DSimbot Plugin Debug",
       "type": "debugpy",
       "request": "launch",
       "program": "{{ lbp_path }}",

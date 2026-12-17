@@ -69,13 +69,9 @@ def build_card(content: str = '', *, streaming: bool = False, finished: bool = T
                     'elements': [
                         {
                             'tag': 'markdown',
-                            'content': '[LangBot](https://langbot.app?utm_source=feishu&utm_medium=bot_card&utm_campaign=langbot)',
+                            'content': 'DSimbot',
                             'text_size': 'notation',
                             'text_align': 'right',
-                            'icon': {
-                                'tag': 'custom_icon',
-                                'img_key': 'img_v3_02p3_05c65d5d-9bad-440a-a2fb-c89571bfd5bg',
-                            },
                         }
                     ],
                 },

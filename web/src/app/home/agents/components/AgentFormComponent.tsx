@@ -695,10 +695,6 @@ function AgentFormComponent(
         target: '[data-guide="runner-selector"]',
         title: t('guidedTour.runner.select.title'),
         description: t('guidedTour.runner.select.description'),
-        action: {
-          href: 'https://space.langbot.app/market?type=plugin&component=Runner&runner_usage=agent',
-          label: t('guidedTour.runner.select.action'),
-        },
       },
     ];
 

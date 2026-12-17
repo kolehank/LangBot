@@ -384,7 +384,7 @@ class PersistenceManager:
         """Persist the runtime instance identifier before tenant migrations run."""
         runtime_instance_uuid = constants.instance_id.strip()
         if not runtime_instance_uuid:
-            raise RuntimeError('LangBot instance UUID is empty before persistence initialization')
+            raise RuntimeError('DSimbot instance UUID is empty before persistence initialization')
 
         result = await self.execute_async(
             sqlalchemy.select(metadata.Metadata.value).where(metadata.Metadata.key == 'instance_uuid')
@@ -399,7 +399,7 @@ class PersistenceManager:
 
         if persisted_instance_uuid != runtime_instance_uuid:
             raise RuntimeError(
-                'LangBot instance UUID does not match the value bound to this database: '
+                'DSimbot instance UUID does not match the value bound to this database: '
                 f'{runtime_instance_uuid!r} != {persisted_instance_uuid!r}'
             )
 
@@ -417,7 +417,7 @@ class PersistenceManager:
 
         runtime_instance_uuid = constants.instance_id.strip()
         if not runtime_instance_uuid:
-            raise RuntimeError('LangBot instance UUID is empty before Cloud persistence validation')
+            raise RuntimeError('DSimbot instance UUID is empty before Cloud persistence validation')
         async with engine.connect() as conn:
             persisted_instance_uuid = await conn.scalar(
                 sqlalchemy.select(metadata.Metadata.value).where(metadata.Metadata.key == 'instance_uuid')
@@ -426,7 +426,7 @@ class PersistenceManager:
             raise RuntimeError("Cloud runtime database is missing metadata['instance_uuid']")
         if persisted_instance_uuid != runtime_instance_uuid:
             raise RuntimeError(
-                'LangBot instance UUID does not match the value bound to this database: '
+                'DSimbot instance UUID does not match the value bound to this database: '
                 f'{runtime_instance_uuid!r} != {persisted_instance_uuid!r}'
             )
 
@@ -1653,8 +1653,10 @@ class PersistenceManager:
             return
 
         space_models_gateway_api_url = self.ap.instance_config.data.get('space', {}).get(
-            'models_gateway_api_url', 'https://api.langbot.cloud/v1'
+            'models_gateway_api_url', ''
         )
+        if not space_models_gateway_api_url:
+            return
 
         workspace_result = await self.execute_async(
             sqlalchemy.select(persistence_workspace.Workspace.uuid).where(
@@ -1665,7 +1667,7 @@ class PersistenceManager:
         workspace_uuids = workspace_result.scalars().all()
         if len(workspace_uuids) != 1:
             raise RuntimeError(
-                f'The fixed LangBot Models provider requires exactly one local Workspace; found {len(workspace_uuids)}'
+                f'The fixed DSimbot Models provider requires exactly one local Workspace; found {len(workspace_uuids)}'
             )
         workspace_uuid = workspace_uuids[0]
 
@@ -1685,7 +1687,7 @@ class PersistenceManager:
             space_chat_completions_model_provider = {
                 'uuid': '00000000-0000-0000-0000-000000000000',
                 'workspace_uuid': workspace_uuid,
-                'name': 'LangBot Models',
+                'name': 'DSimbot Models',
                 'requester': 'space-chat-completions',
                 'base_url': space_models_gateway_api_url,
                 'api_keys': [],

@@ -8,7 +8,7 @@ import {
 } from '@/app/infra/http';
 import { Card, CardContent } from '@/components/ui/card';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
-import langbotIcon from '@/app/assets/langbot-logo.webp';
+import langbotIcon from '@/app/assets/dsimbot-logo.webp';
 
 /**
  * Entry point of the LangBot Desktop window. The launcher signs in with the

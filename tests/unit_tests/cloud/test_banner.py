@@ -37,8 +37,8 @@ def test_cloud_banner_resolves_configured_copy():
     # Defaults remain available for the inline links.
     assert banner['show_links'] is True
     assert banner['dismissible'] is True
-    assert banner['dedicated_url'] == 'https://space.langbot.app/cloud?environment=dedicated'
-    assert banner['repository_url'] == 'https://github.com/langbot-app/LangBot'
+    assert banner['dedicated_url'] == ''
+    assert banner['repository_url'] == ''
 
 
 def test_cloud_banner_is_cloud_only():
@@ -84,7 +84,7 @@ def test_cloud_banner_normalizes_level_and_links():
     assert banner['show_links'] is False
     assert banner['dismissible'] is False
     # A non-web URL never reaches the rendered link.
-    assert banner['dedicated_url'] == 'https://space.langbot.app/cloud?environment=dedicated'
+    assert banner['dedicated_url'] == ''
     assert banner['repository_url'] == 'https://example.com/repo'
 
 

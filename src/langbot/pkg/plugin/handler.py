@@ -1461,7 +1461,7 @@ class RuntimeConnectionHandler(handler.Handler):
             if _is_host_reserved_query_var(key):
                 self.ap.logger.warning(f'Plugin attempted to write Host-reserved Query variable {key!r}')
                 return handler.ActionResponse.error(
-                    message=f'Query variable {key!r} is reserved for LangBot Host',
+                    message=f'Query variable {key!r} is reserved for DSimbot Host',
                 )
             query.variables[key] = value
 
@@ -3322,7 +3322,7 @@ class RuntimeConnectionHandler(handler.Handler):
         """Notify the plugin runtime about a best-effort plugin diagnostic.
 
         This intentionally uses the raw protocol string instead of a SDK enum so
-        LangBot can keep running with older langbot-plugin versions.
+        DSimbot can keep running with older langbot-plugin versions.
         """
         return await self.call_action(
             _langbot_to_runtime_action('PLUGIN_DIAGNOSTIC', 'plugin_diagnostic'),
@@ -3739,7 +3739,7 @@ class RuntimeConnectionHandler(handler.Handler):
             timeout=300,
         )
 
-    # ================= RAG Capability Callers (LangBot -> Runtime) =================
+    # ================= RAG Capability Callers (DSimbot -> Runtime) =================
 
     async def rag_ingest_document(
         self, plugin_author: str, plugin_name: str, context_data: dict[str, Any]
@@ -3799,7 +3799,7 @@ class RuntimeConnectionHandler(handler.Handler):
         result = await self.call_action(LangBotToRuntimeAction.LIST_KNOWLEDGE_ENGINES, {}, timeout=60)
         return result.get('engines', [])
 
-    # ================= Parser Capability Callers (LangBot -> Runtime) =================
+    # ================= Parser Capability Callers (DSimbot -> Runtime) =================
 
     async def list_parsers(self) -> list[dict[str, Any]]:
         """List all available parsers from plugins."""

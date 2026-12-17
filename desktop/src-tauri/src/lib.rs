@@ -1,4 +1,4 @@
-//! LangBot Desktop: a tray app that installs and runs a local LangBot through
+//! DSimbot Desktop: a tray app that installs and runs a local DSimbot through
 //! the bundled `lbctl` sidecar. All install/start/stop/upgrade logic lives in
 //! lbctl's native driver; this shell only drives it and shows the state.
 
@@ -20,9 +20,8 @@ use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent}
 use tauri::{AppHandle, Emitter, Manager, RunEvent, State, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 use tauri_plugin_opener::OpenerExt;
 
-/// Cloud CTA target. UTM tags let Space attribute sign-ups to the desktop app.
-pub const CLOUD_URL: &str =
-    "https://cloud.langbot.app/?utm_source=langbot_desktop&utm_medium=app&utm_campaign=desktop_beta";
+/// Cloud CTA is closed in this white-label build.
+pub const CLOUD_URL: &str = "";
 
 /// Core's first start (migrations + cold bytecode) took ~140 s on a fast
 /// server, so allow a generous window before calling a start a failure.
@@ -35,7 +34,7 @@ struct AppState {
     /// Set when a start was issued; the UI shows "starting" until healthy.
     starting_since: Mutex<Option<Instant>>,
     last_error: Mutex<Option<String>>,
-    /// Set once LangBot has been stopped as part of quitting, so the final
+    /// Set once DSimbot has been stopped as part of quitting, so the final
     /// `RunEvent::Exit` does not stop it a second time.
     stopped_for_exit: AtomicBool,
     /// Version the launcher was updated from, when this launch follows a
@@ -83,7 +82,7 @@ fn compute_status(app: &AppHandle, state: &AppState) -> Status {
             Some(_) => {
                 *since = None;
                 *state.last_error.lock().unwrap() = Some(
-                    "LangBot did not become healthy in time. Open the logs folder to see why.".into(),
+                    "DSimbot did not become healthy in time. Open the logs folder to see why.".into(),
                 );
                 "stopped".to_string()
             }
@@ -245,7 +244,7 @@ struct SaveResult {
 }
 
 /// Applies config.yaml changes through `lbctl sysconfig set`, stores the
-/// launcher environment variables, then restarts LangBot when asked and it
+/// launcher environment variables, then restarts DSimbot when asked and it
 /// is running. Holds the busy slot so no lifecycle operation interleaves.
 #[tauri::command]
 async fn save_settings(
@@ -267,7 +266,7 @@ async fn save_settings(
         .map(|c| settings::sysconfig_arg(&c.value).map(|v| (c.key.clone(), v)))
         .collect::<Result<_, _>>()?;
     if instance::read_record(&instance::dir()).is_none() {
-        return Err("LangBot is not installed".into());
+        return Err("DSimbot is not installed".into());
     }
     let state = app.state::<AppState>();
     {
@@ -311,13 +310,13 @@ async fn save_settings(
     result
 }
 
-/// The last update check's results (launcher and LangBot).
+/// The last update check's results (launcher and DSimbot).
 #[tauri::command]
 fn get_updates(app: AppHandle) -> updates::Info {
     updates::snapshot(&app)
 }
 
-/// Checks for a newer launcher and a newer LangBot release now.
+/// Checks for a newer launcher and a newer DSimbot release now.
 #[tauri::command]
 async fn check_updates(app: AppHandle, source: Option<String>) -> updates::Info {
     updates::check(&app, source.as_deref().unwrap_or("panel")).await
@@ -347,7 +346,7 @@ fn updated_from(state: State<'_, AppState>) -> Option<String> {
 fn open_config_file(app: AppHandle) -> Result<(), String> {
     let path = settings::config_path();
     if !path.is_file() {
-        return Err("config.yaml does not exist yet; start LangBot once first".into());
+        return Err("config.yaml does not exist yet; start DSimbot once first".into());
     }
     let text = path.to_string_lossy().into_owned();
     if app.opener().open_path(text.clone(), None::<&str>).is_ok() {
@@ -359,10 +358,10 @@ fn open_config_file(app: AppHandle) -> Result<(), String> {
 fn endpoint() -> Result<String, String> {
     instance::read_installed(&instance::dir())
         .map(|r| r.endpoint)
-        .ok_or_else(|| "LangBot is not installed".to_string())
+        .ok_or_else(|| "DSimbot is not installed".to_string())
 }
 
-/// Opens the LangBot web UI in its own app window. The window loads a remote
+/// Opens the DSimbot web UI in its own app window. The window loads a remote
 /// (localhost) URL and is not listed in any capability, so it has no IPC.
 ///
 /// Must stay `async`: sync commands run on the main thread, and on Windows
@@ -396,13 +395,13 @@ fn show_dashboard(app: &AppHandle, source: Option<String>) -> Result<(), String>
                 .unwrap_or_else(|_| url.clone())
         };
         if let Err(message) = build_dashboard(&app, &url, &signed_in) {
-            eprintln!("failed to open the LangBot window: {message}");
+            eprintln!("failed to open the DSimbot window: {message}");
         }
     });
     Ok(())
 }
 
-/// Builds the LangBot window for the local WebUI at `base`, first loading
+/// Builds the DSimbot window for the local WebUI at `base`, first loading
 /// `initial` (a signed-in `/auth/launcher` URL or `base` itself).
 fn build_dashboard(app: &AppHandle, base: &str, initial: &str) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("dashboard") {
@@ -416,13 +415,13 @@ fn build_dashboard(app: &AppHandle, base: &str, initial: &str) -> Result<(), Str
     let opener = app.clone();
     let base = base.to_string();
     WebviewWindowBuilder::new(app, "dashboard", WebviewUrl::External(initial))
-        .title("LangBot")
+        .title("DSimbot")
         .inner_size(1280.0, 820.0)
         .min_inner_size(900.0, 600.0)
         .center()
         .initialization_script(&dashboard_init_script(app))
-        // The window only ever shows the local LangBot. Anything else, above
-        // all Space / LangBot Account OAuth, opens in the system browser,
+        // The window only ever shows the local DSimbot. Anything else, above
+        // all Space / DSimbot Account OAuth, opens in the system browser,
         // where the user is signed in and third-party sign-in providers work
         // (they refuse embedded WebViews).
         .on_navigation(move |target| {
@@ -430,7 +429,7 @@ fn build_dashboard(app: &AppHandle, base: &str, initial: &str) -> Result<(), Str
                 return true;
             }
             if session::is_window_sign_in(target, &parsed) {
-                // "Sign in with LangBot Account" inside the window: sign in
+                // "Sign in with DSimbot Account" inside the window: sign in
                 // through the launcher, then load the signed-in session here.
                 let (app, base) = (opener.clone(), base.clone());
                 tauri::async_runtime::spawn(async move {
@@ -465,7 +464,7 @@ fn cancel_login() {
     session::cancel_login();
 }
 
-/// Injected into the LangBot window before the WebUI loads. Marks the page as
+/// Injected into the DSimbot window before the WebUI loads. Marks the page as
 /// running inside Desktop (the WebUI switches Space OAuth to the system
 /// browser + handoff flow when it sees this) and turns `target=_blank` links
 /// and `window.open` to other sites into plain navigations, which the
@@ -506,15 +505,17 @@ fn open_in_browser(app: AppHandle, source: Option<String>) -> Result<(), String>
 }
 
 #[tauri::command]
-fn open_cloud(app: AppHandle, source: Option<String>) -> Result<(), String> {
-    telemetry::send(&app, telemetry::Event::ok("cloud_cta_click").with("source", source.unwrap_or_else(|| "panel".into())));
-    app.opener().open_url(CLOUD_URL, None::<&str>).map_err(|e| e.to_string())
+fn open_cloud(_app: AppHandle, _source: Option<String>) -> Result<(), String> {
+    if CLOUD_URL.is_empty() {
+        return Ok(());
+    }
+    Ok(())
 }
 
 #[tauri::command]
 fn open_link(app: AppHandle, url: String) -> Result<(), String> {
     // Only our own sites; the panel never needs anything else.
-    let allowed = ["https://langbot.app", "https://docs.langbot.app", "https://space.langbot.app", "https://cloud.langbot.app"];
+    let allowed: [&str; 0] = [];
     if !allowed.iter().any(|prefix| url == *prefix || url.starts_with(&format!("{prefix}/")) || url.starts_with(&format!("{prefix}?"))) {
         return Err("link not allowed".into());
     }
@@ -558,17 +559,17 @@ fn quit(app: &AppHandle) {
     let installed = instance::read_record(&instance::dir()).is_some();
     if !installed || run_op_from(app, "quit", "tray").is_err() {
         // Nothing to stop, or another operation is running: exit now and let
-        // the RunEvent::Exit handler stop LangBot synchronously.
+        // the RunEvent::Exit handler stop DSimbot synchronously.
         app.exit(0);
         return;
     }
-    // Hide windows while LangBot stops; run_op exits the app when done.
+    // Hide windows while DSimbot stops; run_op exits the app when done.
     for (_, window) in app.webview_windows() {
         let _ = window.hide();
     }
 }
 
-/// Stops LangBot on the way out unless the tray "Quit" already did. Blocks
+/// Stops DSimbot on the way out unless the tray "Quit" already did. Blocks
 /// (bounded) because nothing async runs after `RunEvent::Exit`.
 fn stop_before_exit(app: &AppHandle) {
     let state = app.state::<AppState>();
@@ -587,7 +588,7 @@ fn stop_before_exit(app: &AppHandle) {
         return;
     }
     if let Err(message) = lbctl::run_blocking(app, &["stop"], Duration::from_secs(45)) {
-        eprintln!("failed to stop LangBot on exit: {message}");
+        eprintln!("failed to stop DSimbot on exit: {message}");
     }
     if instance::install_pending(&dir) {
         // The install may have been cut off after lbctl registered login
@@ -602,13 +603,12 @@ fn default_tray_labels() -> std::collections::HashMap<String, String> {
     let zh = instance::prefers_chinese();
     [
         ("panel", "打开控制面板", "Open control panel"),
-        ("dashboard", "打开 LangBot", "Open LangBot"),
+        ("dashboard", "打开 DSimbot", "Open DSimbot"),
         ("start", "启动", "Start"),
         ("stop", "停止", "Stop"),
         ("settings", "设置", "Settings"),
         ("updates", "检查更新", "Check for updates"),
-        ("cloud", "需要 24 小时在线？试试 LangBot Cloud", "Need 24/7 uptime? Try LangBot Cloud"),
-        ("quit", "退出（停止 LangBot）", "Quit (stops LangBot)"),
+        ("quit", "退出（停止 DSimbot）", "Quit (stops DSimbot)"),
     ]
     .into_iter()
     .map(|(id, zh_text, en_text)| (id.to_string(), (if zh { zh_text } else { en_text }).to_string()))
@@ -624,12 +624,11 @@ fn tray_menu(app: &AppHandle, labels: &std::collections::HashMap<String, String>
     let stop = MenuItem::with_id(app, "stop", label("stop"), true, None::<&str>)?;
     let settings_item = MenuItem::with_id(app, "settings", label("settings"), true, None::<&str>)?;
     let updates_item = MenuItem::with_id(app, "updates", label("updates"), true, None::<&str>)?;
-    let cloud = MenuItem::with_id(app, "cloud", label("cloud"), true, None::<&str>)?;
     let quit_item = MenuItem::with_id(app, "quit", label("quit"), true, None::<&str>)?;
     let sep1 = PredefinedMenuItem::separator(app)?;
     let sep2 = PredefinedMenuItem::separator(app)?;
     let sep3 = PredefinedMenuItem::separator(app)?;
-    Menu::with_items(app, &[&panel, &dashboard, &sep1, &start, &stop, &settings_item, &updates_item, &sep2, &cloud, &sep3, &quit_item])
+    Menu::with_items(app, &[&panel, &dashboard, &sep1, &start, &stop, &settings_item, &updates_item, &sep2, &sep3, &quit_item])
 }
 
 /// Language and tray labels chosen in the panel. Rebuilds the tray menu and
@@ -648,7 +647,7 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     let menu = tray_menu(app, &default_tray_labels())?;
     TrayIconBuilder::with_id("main")
         .icon(app.default_window_icon().cloned().expect("bundle icon"))
-        .tooltip("LangBot")
+        .tooltip("DSimbot")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id.as_ref() {
@@ -676,9 +675,6 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
             "updates" => {
                 show_main(app);
                 let _ = app.emit_to("main", "check-updates", ());
-            }
-            "cloud" => {
-                let _ = open_cloud(app.clone(), Some("tray".into()));
             }
             "quit" => quit(app),
             _ => {}
@@ -765,7 +761,7 @@ pub fn run() {
             Ok(())
         })
         .on_window_event(|window, event| {
-            // Closing the panel keeps LangBot running in the tray.
+            // Closing the panel keeps DSimbot running in the tray.
             if let WindowEvent::CloseRequested { api, .. } = event {
                 if window.label() == "main" {
                     api.prevent_close();
@@ -774,7 +770,7 @@ pub fn run() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("error while building LangBot Desktop");
+        .expect("error while building DSimbot Desktop");
 
     app.run(|app, event| match event {
         #[cfg(target_os = "macos")]
@@ -788,7 +784,7 @@ pub fn run() {
         // Every way out ends here, including ones that skip ExitRequested:
         // the macOS app menu / Cmd+Q / logout go straight from
         // applicationWillTerminate to Exit. The process ends when this
-        // returns, so LangBot has to be stopped synchronously.
+        // returns, so DSimbot has to be stopped synchronously.
         RunEvent::Exit => stop_before_exit(app),
         _ => {
             let _ = app;

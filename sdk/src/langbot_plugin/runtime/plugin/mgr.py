@@ -847,7 +847,7 @@ class PluginManager:
         await asyncio.gather(*(reconcile(path) for path in plugin_paths))
 
     async def launch_all_plugins(self):
-        # A control socket alone is not enough: LangBot must first fence this
+        # A control socket alone is not enough: DSimbot must first fence this
         # Runtime to one Workspace/generation through SET_RUNTIME_CONFIG.
         await self.context.wait_for_workspace_binding()
         for plugin_path in glob.glob("data/plugins/*"):
@@ -1881,7 +1881,7 @@ class PluginManager:
             installation_uuid is not None
             and installation_uuid != runtime.binding.installation_uuid
         ):
-            raise ValueError("LangBot plugin settings do not match shared slot binding")
+            raise ValueError("DSimbot plugin settings do not match shared slot binding")
         await handler.initialize_plugin_slot(
             runtime.binding,
             plugin_settings,
@@ -3040,7 +3040,7 @@ class PluginManager:
                 # Temporary OSS compatibility for legacy data/plugins launches.
                 runtime_binding = await self.context.wait_for_workspace_binding()
 
-            # get plugin settings from LangBot
+            # get plugin settings from DSimbot
             settings_kwargs: dict[str, typing.Any] = {}
             if installation_binding is not None or debug_plugin:
                 settings_kwargs["action_context"] = (
@@ -3056,10 +3056,10 @@ class PluginManager:
             )
         except Exception as e:
             raise ValueError(
-                "Failed to get plugin settings, is LangBot connected?"
+                "Failed to get plugin settings, is DSimbot connected?"
             ) from e
 
-        # The installation capability comes from the trusted LangBot settings
+        # The installation capability comes from the trusted DSimbot settings
         # response, never from REGISTER_PLUGIN data supplied by plugin code.
         installation_uuid = plugin_settings.get("installation_uuid")
         if installation_binding is not None:
@@ -3068,12 +3068,12 @@ class PluginManager:
                 or installation_uuid.strip() != installation_binding.installation_uuid
             ):
                 raise ValueError(
-                    "LangBot plugin settings do not match installation binding"
+                    "DSimbot plugin settings do not match installation binding"
                 )
         else:
             if not isinstance(installation_uuid, str) or not installation_uuid.strip():
                 raise ValueError(
-                    "LangBot did not provide a trusted plugin installation capability"
+                    "DSimbot did not provide a trusted plugin installation capability"
                 )
             if runtime_binding is None:
                 raise ValueError("Plugin Runtime is not bound to a Workspace")
@@ -3497,7 +3497,7 @@ class PluginManager:
                     }
                 )
             if event_context.is_prevented_default() and not prevented_default_before:
-                # Lets LangBot attribute a message that a plugin took over.
+                # Lets DSimbot attribute a message that a plugin took over.
                 response_sources.append(
                     {
                         "kind": "prevent_default",
@@ -3635,7 +3635,7 @@ class PluginManager:
             raise ValueError(f"Plugin {plugin_author}/{plugin_name} not found")
         if not getattr(plugin, "debug", False):
             raise ValueError(
-                "Only a plugin connected for debugging can be uploaded to LangBot Space"
+                "Only a plugin connected for debugging can be uploaded to DSimbot Space"
             )
         if plugin._runtime_plugin_handler is None:
             raise ValueError(f"Plugin {plugin_author}/{plugin_name} is not connected")

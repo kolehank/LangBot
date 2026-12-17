@@ -543,17 +543,7 @@ export default function SessionPushWebhooks({
         <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-xl">
           <DialogHeader>
             <DialogTitle>{t('sessionPush.title')}</DialogTitle>
-            <DialogDescription>
-              {t('sessionPush.description')}{' '}
-              <a
-                href={`https://langbot.app/docs/${docsLanguage}/usage/platforms/push-links`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-primary underline underline-offset-4"
-              >
-                {t('sessionPush.docs')}
-              </a>
-            </DialogDescription>
+            <DialogDescription>{t('sessionPush.description')}</DialogDescription>
           </DialogHeader>
 
           {isGroupMember && (

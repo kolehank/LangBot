@@ -127,7 +127,9 @@ class MarketplaceUpgradeSweep:
         }
 
     async def run(self) -> dict[str, int]:
-        space_url = self.ap.instance_config.data.get('space', {}).get('url', 'https://space.langbot.app').rstrip('/')
+        space_url = self.ap.instance_config.data.get('space', {}).get('url', '').rstrip('/')
+        if not space_url:
+            return self.summary
         latest = await fetch_latest_versions(space_url, self.config.plugins)
         missing = sorted(set(self.config.plugins) - set(latest))
         if missing:

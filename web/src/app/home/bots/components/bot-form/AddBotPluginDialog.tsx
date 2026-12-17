@@ -510,21 +510,6 @@ export default function AddBotPluginDialog({
                 );
               })
             )}
-            <Button
-              asChild
-              variant="link"
-              size="sm"
-              className="w-full text-xs text-muted-foreground hover:text-foreground"
-            >
-              <a
-                href="https://space.langbot.app/market?type=plugin"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t('bots.pluginHooks.add.viewMarketplace')}
-                <ExternalLink className="size-3" />
-              </a>
-            </Button>
           </TabsContent>
         </Tabs>
         <DialogFooter>

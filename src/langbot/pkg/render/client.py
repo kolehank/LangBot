@@ -24,8 +24,10 @@ class Endpoint:
 
 
 def space_endpoint(ap, key: str) -> Endpoint:
-    base = ap.instance_config.data.get('space', {}).get('models_gateway_api_url', 'https://api.langbot.cloud/v1')
-    return Endpoint(base.rstrip('/') + '/tools/render', key, space=True)
+    base = ap.instance_config.data.get('space', {}).get('models_gateway_api_url', '').rstrip('/')
+    if not base:
+        raise RenderError()
+    return Endpoint(base + '/tools/render', key, space=True)
 
 
 def select_endpoint(ap, settings: dict, space_key: str) -> Endpoint:

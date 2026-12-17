@@ -141,7 +141,7 @@ class ExecuteContext(WorkspaceExecutionScope):
         """Reply to the message request
 
         Args:
-            message_chain (platform.types.MessageChain): LangBot message chain
+            message_chain (platform.types.MessageChain): DSimbot message chain
             quote_origin (bool): Whether to quote the original message
         """
 

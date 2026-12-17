@@ -2,6 +2,7 @@ import HomeSidebar from '@/app/home/components/home-sidebar/HomeSidebar';
 import SurveyWidget from '@/app/home/components/survey/SurveyWidget';
 import InFlightMonitor from '@/app/home/components/inflight/InFlightMonitor';
 import GitHubStarPrompt from '@/app/home/components/star-prompt/GitHubStarPrompt';
+import { EXTERNAL_SERVICES_ENABLED } from '@/app/infra/brand';
 import { PageHeaderContext } from '@/app/home/components/app-shell/shell-bar';
 import AppShell from '@/app/home/components/app-shell/AppShell';
 import WorkspaceAssistant from '@/app/home/components/assistant/WorkspaceAssistant';
@@ -421,7 +422,7 @@ function HomeLayoutInner({ children }: { children: React.ReactNode }) {
         </main>
 
         <SurveyWidget />
-        <GitHubStarPrompt />
+        {EXTERNAL_SERVICES_ENABLED && <GitHubStarPrompt />}
       </SidebarInset>
     </AppShell>
   );

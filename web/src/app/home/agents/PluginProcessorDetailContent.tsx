@@ -120,10 +120,6 @@ export default function PluginProcessorDetailContent({
         title: t('guidedTour.pluginProcessor.select.title'),
         description: t('guidedTour.pluginProcessor.select.description'),
         onEnter: () => setActiveTab('config'),
-        action: {
-          href: 'https://space.langbot.app/market?type=plugin&component=Runner&runner_usage=event',
-          label: t('guidedTour.runner.select.action'),
-        },
       },
       ...(hasParameters
         ? [

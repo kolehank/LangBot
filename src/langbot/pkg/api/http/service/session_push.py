@@ -135,7 +135,7 @@ class SessionPushService:
             await self.deliver(
                 ExecutionContext.from_request(ctx, bot_uuid=bot_uuid),
                 row,
-                [{'type': 'Plain', 'text': t('LangBot push test')}],
+                [{'type': 'Plain', 'text': t('DSimbot push test')}],
             )
         except PushError as exc:
             return {'ok': False, 'error': str(exc)}

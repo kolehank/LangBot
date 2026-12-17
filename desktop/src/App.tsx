@@ -114,7 +114,7 @@ export default function App() {
       <header className="flex items-center gap-3 px-5 pt-5 pb-4">
         <img src={logo} alt="" className="size-9 rounded-[10px]" />
         <div className="flex min-w-0 flex-1 items-baseline gap-2">
-          <h1 className="text-[17px] font-semibold tracking-tight">LangBot</h1>
+          <h1 className="text-[17px] font-semibold tracking-tight">DSimbot</h1>
           <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
             Desktop {t.beta}
           </span>
@@ -335,7 +335,6 @@ export default function App() {
           />
         )}
 
-        <CloudCard onClick={() => call('open_cloud')} />
       </main>
 
       <footer className="flex items-center gap-4 border-t border-border px-5 py-3 text-xs text-muted-foreground">
@@ -348,8 +347,6 @@ export default function App() {
           {t.dataFolder}
         </FooterLink>
         <span className="flex-1" />
-        <FooterLink onClick={() => call('open_link', { url: 'https://docs.langbot.app' })}>{t.footerDocs}</FooterLink>
-        <FooterLink onClick={() => call('open_link', { url: 'https://space.langbot.app' })}>{t.footerMarket}</FooterLink>
       </footer>
       {migrateDialog}
     </div>

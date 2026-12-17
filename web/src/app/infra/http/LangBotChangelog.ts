@@ -6,8 +6,10 @@
  * and every entry carries zh / en / ja text.
  */
 
-export const LANGBOT_CHANGELOG_FEED_URL = 'https://langbot.app/changelog.json';
-const LANGBOT_SITE_URL = 'https://langbot.app';
+import { CHANGELOG_FEED_URL, SITE_URL } from '@/app/infra/brand';
+
+export const LANGBOT_CHANGELOG_FEED_URL = CHANGELOG_FEED_URL;
+const LANGBOT_SITE_URL = SITE_URL;
 const FETCH_TIMEOUT_MS = 8000;
 
 export type ChangelogLocale = 'zh' | 'en' | 'ja';
@@ -50,6 +52,7 @@ function isRelease(value: unknown): value is ChangelogRelease {
 }
 
 export async function fetchLangBotChangelog(): Promise<ChangelogRelease[]> {
+  if (!LANGBOT_CHANGELOG_FEED_URL) return [];
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
@@ -98,6 +101,7 @@ export function pickChangelogText(
 }
 
 export function changelogPageUrl(locale: ChangelogLocale, version?: string) {
+  if (!LANGBOT_SITE_URL) return '';
   return version
     ? `${LANGBOT_SITE_URL}/${locale}/changelog/v${version}`
     : `${LANGBOT_SITE_URL}/${locale}/changelog`;

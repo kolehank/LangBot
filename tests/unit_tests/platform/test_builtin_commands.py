@@ -21,7 +21,7 @@ from langbot.pkg.command import builtin
         ('model', 'Test Model'),
         ('tools', 'draw'),
         ('plugins', 'qa/tools'),
-        ('version', 'LangBot'),
+        ('version', 'DSimbot'),
     ],
 )
 async def test_builtin_command(name, expected, monkeypatch):

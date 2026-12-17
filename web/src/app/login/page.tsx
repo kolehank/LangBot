@@ -41,7 +41,8 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { startAuthentication } from '@simplewebauthn/browser';
-import langbotIcon from '@/app/assets/langbot-logo.webp';
+import langbotIcon from '@/app/assets/dsimbot-logo.webp';
+import { EXTERNAL_SERVICES_ENABLED } from '@/app/infra/brand';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -306,6 +307,7 @@ export default function Login() {
   }
 
   const handleSpaceLoginClick = useCallback(async () => {
+    if (!EXTERNAL_SERVICES_ENABLED) return;
     setSpaceLoading(true);
     try {
       const currentOrigin = window.location.origin;
@@ -351,7 +353,7 @@ export default function Login() {
             </div>
             <img
               src={langbotIcon}
-              alt="LangBot"
+              alt="DSimbot"
               className="w-16 h-16 mb-4 mx-auto"
             />
             <CardTitle className="text-2xl text-center">
@@ -402,7 +404,7 @@ export default function Login() {
           </div>
           <img
             src={langbotIcon}
-            alt="LangBot"
+            alt="DSimbot"
             className="w-16 h-16 mb-4 mx-auto"
           />
           <CardTitle className="text-2xl text-center">
@@ -610,35 +612,6 @@ export default function Login() {
                 </Form>
               )}
 
-              <p className="text-xs text-center text-muted-foreground">
-                {t('common.agreementNotice')}{' '}
-                <a
-                  href="https://langbot.app/terms"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-foreground transition-colors"
-                >
-                  {t('common.termsOfService')}
-                </a>
-                {'、'}
-                <a
-                  href="https://langbot.app/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-foreground transition-colors"
-                >
-                  {t('common.privacyPolicy')}
-                </a>{' '}
-                {t('common.and')}{' '}
-                <a
-                  href={t('common.dataCollectionPolicyUrl')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-foreground transition-colors"
-                >
-                  {t('common.dataCollectionPolicy')}
-                </a>
-              </p>
             </>
           )}
         </CardContent>

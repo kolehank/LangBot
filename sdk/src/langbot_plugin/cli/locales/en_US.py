@@ -1,8 +1,8 @@
-"""English (US) translations for LangBot Plugin CLI"""
+"""English (US) translations for DSimbot Plugin CLI"""
 
 messages = {
     # General messages
-    "version_info": "LangBot Plugin CLI v{}",
+    "version_info": "DSimbot Plugin CLI v{}",
     "unknown_command": "Unknown command: {}",
     "running_plugin": "Running plugin in current directory",
     # Plugin initialization
@@ -34,7 +34,7 @@ messages = {
     "plugin_built": "Plugin built successfully: {}",
     "plugin_build_error": "Failed to build plugin: {}",
     # Login
-    "starting_login": "Starting LangBot CLI login process...",
+    "starting_login": "Starting DSimbot CLI login process...",
     "generating_device_code": "Generating device code...",
     "device_code_failed": "Failed to generate device code: {}",
     "copy_user_code": "Please copy the user code and complete verification in your browser:",

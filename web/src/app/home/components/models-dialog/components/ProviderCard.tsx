@@ -28,7 +28,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useTranslation } from 'react-i18next';
-import langbotIcon from '@/app/assets/langbot-logo.webp';
+import langbotIcon from '@/app/assets/dsimbot-logo.webp';
 import {
   ExtraArg,
   ModelType,
@@ -181,7 +181,7 @@ export default function ProviderCard({
                 <div className="w-9 h-9 rounded-lg overflow-hidden flex-shrink-0">
                   <img
                     src={langbotIcon}
-                    alt="LangBot"
+                    alt="DSimbot"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -254,10 +254,12 @@ export default function ProviderCard({
                       className="h-5 w-5"
                       onClick={(e) => {
                         e.stopPropagation();
-                        window.open(
-                          `${systemInfo.cloud_service_url}/profile?tab=billing`,
-                          '_blank',
-                        );
+                        if (systemInfo.cloud_service_url) {
+                          window.open(
+                            `${systemInfo.cloud_service_url}/profile?tab=billing`,
+                            '_blank',
+                          );
+                        }
                       }}
                     >
                       <Plus className="h-3 w-3" />

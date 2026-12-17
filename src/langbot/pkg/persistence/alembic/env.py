@@ -1,4 +1,4 @@
-"""Alembic environment for LangBot.
+"""Alembic environment for DSimbot.
 
 This env.py is designed to be called programmatically (not via CLI).
 It supports both SQLite and PostgreSQL.

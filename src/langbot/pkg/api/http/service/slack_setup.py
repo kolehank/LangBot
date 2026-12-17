@@ -161,7 +161,7 @@ class SlackSetupService:
         access_token,
         refresh_token,
         webhook_url='',
-        name='LangBot',
+        name='DSimbot',
         socket_mode=False,
         redirect_url='',
     ):

@@ -1485,6 +1485,7 @@ async def test_marketplace_download_honors_migration_version_without_latest_look
     import langbot.pkg.plugin.connector as connector_module
 
     connector = connection_result_connector(AsyncMock())
+    connector.ap.instance_config.data['space'] = {'url': 'https://space.example'}
     download = AsyncMock(return_value=(200, b'pinned-plugin-package'))
     monkeypatch.setattr(connector_module, '_marketplace_get', download)
     package, version = await connector._download_marketplace_package(

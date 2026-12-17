@@ -15,9 +15,9 @@ metadata:
 spec:
   categories: [global]
   help_links:
-    zh: https://langbot.app/docs/zh/usage/platforms/zalo
-    en: https://langbot.app/docs/en/usage/platforms/zalo
-    ja: https://langbot.app/docs/ja/usage/platforms/zalo
+    zh: ''
+    en: ''
+    ja: ''
   config:
     - name: one-click-bind
       label:

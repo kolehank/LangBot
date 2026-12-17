@@ -57,7 +57,7 @@ class WebSocketConnection(pydantic.BaseModel):
     """连接唯一ID"""
 
     instance_uuid: str
-    """Owning LangBot instance."""
+    """Owning DSimbot instance."""
 
     workspace_uuid: str
     """Owning Workspace."""

@@ -42,7 +42,7 @@ export default {
   details: '遷移詳情',
   notices: {
     customRunner:
-      '舊版自訂 Runner 需要改寫為外掛 Runner 後再綁定。參見外掛開發文件：https://langbot.app/docs/zh/plugin/dev/tutor',
+      '舊版自訂 Runner 需要改寫為外掛 Runner 後再綁定。參見外掛開發文件：',
     fieldDropped:
       '未識別的舊欄位或設定段已從使用中設定移除，原值保存在遷移備份中。',
     valueRepaired:

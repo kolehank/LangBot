@@ -1,4 +1,4 @@
-"""LangBot Box runtime package."""
+"""DSimbot Box runtime package."""
 
 from .client import BoxRuntimeClient, ActionRPCBoxClient
 

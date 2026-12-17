@@ -61,9 +61,9 @@ const ptBR = {
     dedicated: {
       title: 'Ambiente dedicado',
       description:
-        'Precisa de um ambiente só seu? Assine um ambiente dedicado no LangBot Space.',
+        'Precisa de um ambiente só seu? Assine um ambiente dedicado no DSimbot Space.',
       isolated:
-        'Instância própria do LangBot, com banco de dados e armazenamento isolados de outros workspaces',
+        'Instância própria do DSimbot, com banco de dados e armazenamento isolados de outros workspaces',
       publicUrl: 'URL pública própria, processando mensagens 24/7',
       business: 'Feito para produção e operação de longo prazo',
       cta: 'Ver planos dedicados',
@@ -135,7 +135,7 @@ const ptBR = {
     credits: '{{count}} créditos por mês',
     creditsLabel: 'Créditos',
     creditsHelp:
-      'Concedidos a cada mês de assinatura, inclusive nos planos anuais. Os créditos pagam LangBot Models, busca na web e o sandbox na nuvem da plataforma. Quando acabarem, recarregue no LangBot Space ou use seu próprio provedor de modelos.',
+      'Concedidos a cada mês de assinatura, inclusive nos planos anuais. Os créditos pagam DSimbot Models, busca na web e o sandbox na nuvem da plataforma. Quando acabarem, recarregue no DSimbot Space ou use seu próprio provedor de modelos.',
     platforms: 'Principais plataformas suportadas',
     excludedPlatforms: 'Excluídas: {{platforms}}',
     allPlatforms: 'Todas as plataformas disponíveis atualmente',
@@ -151,10 +151,10 @@ const ptBR = {
   workspaceSandbox: {
     boxDisabled: 'O Box está desativado',
     enableHint:
-      'Para usar o Box, peça ao administrador da instância para definir box.enabled como true em data/config.yaml e reiniciar o LangBot.',
+      'Para usar o Box, peça ao administrador da instância para definir box.enabled como true em data/config.yaml e reiniciar o DSimbot.',
     noneDetected: 'Nenhum ambiente de execução detectado',
     runtimeHint:
-      'O Box está ativado. Verifique se o Box Runtime está em execução e conectado ao LangBot e tente novamente.',
+      'O Box está ativado. Verifique se o Box Runtime está em execução e conectado ao DSimbot e tente novamente.',
     cloudHint:
       'Tente novamente mais tarde ou entre em contato com o administrador da plataforma.',
     available: 'Disponível',
@@ -174,7 +174,7 @@ const ptBR = {
       nsjail: 'Isolamento leve no kernel',
       opensandbox: 'Sandbox remoto em contêiner',
       platform:
-        'Hospedado pelo LangBot; cobrado por segundo dos créditos do workspace',
+        'Hospedado pelo DSimbot; cobrado por segundo dos créditos do workspace',
       e2bWorkspace:
         'Use sua própria conta E2B; não consome créditos da plataforma',
     },
@@ -412,7 +412,7 @@ const ptBR = {
     localOnly:
       'Os registros ficam no banco de dados desta instância e nunca são enviados. A telemetria do produto apenas contabiliza o uso, sem nenhum conteúdo.',
     cloudUse:
-      'O LangBot Cloud pode usar esses registros para aprimorar o assistente.',
+      'O DSimbot Cloud pode usar esses registros para aprimorar o assistente.',
     keep: 'Manter por',
     forever: 'Até serem excluídos',
     days: '{{count}} dias',
@@ -450,11 +450,11 @@ const ptBR = {
       description:
         'O serviço que o assistente, os Agents e os fluxos de trabalho usam para buscar na web',
       provider: 'Serviço de busca',
-      space: 'LangBot Space',
+      space: 'DSimbot Space',
       deepseek: 'DeepSeek',
-      spaceHelp: 'Requer uma conta LangBot; cada busca consome créditos',
+      spaceHelp: 'Requer uma conta DSimbot; cada busca consome créditos',
       deepseekHelp:
-        'Usa a chave de API da DeepSeek do próprio espaço de trabalho; não consome créditos da LangBot',
+        'Usa a chave de API da DeepSeek do próprio espaço de trabalho; não consome créditos da DSimbot',
       apiKey: 'Chave de API',
       apiKeyHelp: 'Sua chave de API da plataforma DeepSeek',
       apiKeySaved: 'Há uma chave salva; digitar uma nova a substitui',
@@ -472,15 +472,15 @@ const ptBR = {
         'O serviço que a conversão de mensagens do bot, os fluxos de trabalho e os plugins usam para transformar texto ou HTML em imagens',
       provider: 'Serviço de renderização',
       auto: 'Automático',
-      space: 'LangBot Space',
+      space: 'DSimbot Space',
       custom: 'Auto-hospedado',
       off: 'Desativado',
       autoHelp:
-        'Usa o renderizador da instância, se houver; senão, o Space quando uma conta LangBot estiver conectada',
+        'Usa o renderizador da instância, se houver; senão, o Space quando uma conta DSimbot estiver conectada',
       spaceHelp:
-        'Renderiza pelo gateway LangBot Models; cada imagem consome 0,01 crédito e exige uma conta LangBot',
+        'Renderiza pelo gateway DSimbot Models; cada imagem consome 0,01 crédito e exige uma conta DSimbot',
       customHelp:
-        'Usa o seu próprio langbot-renderer, como o iniciado por docker compose --profile all',
+        'Usa o seu próprio renderer, como o iniciado por docker compose --profile all',
       offHelp:
         'Sem serviço de renderização: texto para imagem usa o desenho embutido e a renderização HTML fica indisponível',
       url: 'URL do serviço',
@@ -499,8 +499,8 @@ const ptBR = {
       testFailed: 'O teste falhou',
       errors: {
         needsAccount:
-          'Entre com uma conta LangBot em Conta para renderizar com o Space',
-        noCredits: 'A conta LangBot não tem créditos suficientes',
+          'Entre com uma conta DSimbot em Conta para renderizar com o Space',
+        noCredits: 'A conta DSimbot não tem créditos suficientes',
         unavailable:
           'O serviço de renderização está indisponível; verifique a URL ou tente mais tarde',
         unauthorized: 'O serviço de renderização rejeitou o token de acesso',
@@ -543,9 +543,9 @@ const ptBR = {
     ignored: 'Ignorado',
   },
   githubStarPrompt: {
-    title: 'O LangBot já processou {{total}} eventos para você',
+    title: 'O DSimbot já processou {{total}} eventos para você',
     description:
-      'Se o LangBot tem sido útil, uma estrela no GitHub ajuda mais pessoas a descobri-lo.',
+      'Se o DSimbot tem sido útil, uma estrela no GitHub ajuda mais pessoas a descobri-lo.',
     later: 'Talvez mais tarde',
     star: 'Dar uma estrela',
     close: 'Fechar',
@@ -679,7 +679,7 @@ const ptBR = {
       added: 'Novo',
       changed: 'Alterado',
       removed: 'Removido',
-      operations: 'Usa operações do LangBot: {{names}}',
+      operations: 'Usa operações do DSimbot: {{names}}',
       revising: 'Encontrou algo a corrigir, revisando',
     },
     args: {
@@ -708,8 +708,8 @@ const ptBR = {
     stopped:
       'Parado. Uma ferramenta em andamento pode já ter surtido efeito. Verifique o recurso correspondente antes de tentar novamente.',
     setupRequired:
-      'Entre na Conta LangBot ou configure um modelo para começar a usar o assistente do espaço de trabalho.',
-    loginAccount: 'Entrar na Conta LangBot',
+      'Entre na Conta DSimbot ou configure um modelo para começar a usar o assistente do espaço de trabalho.',
+    loginAccount: 'Entrar na Conta DSimbot',
     configureModels: 'Configurar modelos',
     providerCheckFailed:
       'Não foi possível verificar os provedores de modelo. Tente novamente.',
@@ -812,10 +812,10 @@ const ptBR = {
     modelQuotaExceeded:
       'O modelo selecionado não tem cota suficiente para esta solicitação. Adicione créditos ou troque de modelo e tente novamente.',
     quotaTitle: 'Créditos insuficientes',
-    quotaLangBotModels:
-      'Seus créditos do LangBot Models acabaram antes de concluir esta solicitação. Recarregue para continuar ou troque para um modelo seu.',
-    quotaLangBotModelsMember:
-      'Os créditos do LangBot Models acabaram antes de concluir esta solicitação. Eles são cobrados da conta LangBot do proprietário do workspace. Peça ao proprietário para recarregar ou troque para outro modelo.',
+    quotaDSimbotModels:
+      'Seus créditos do DSimbot Models acabaram antes de concluir esta solicitação. Recarregue para continuar ou troque para um modelo seu.',
+    quotaDSimbotModelsMember:
+      'Os créditos do DSimbot Models acabaram antes de concluir esta solicitação. Eles são cobrados da conta DSimbot do proprietário do workspace. Peça ao proprietário para recarregar ou troque para outro modelo.',
     quotaOwnModel:
       'O provedor do modelo selecionado informou cota insuficiente. Verifique o saldo com esse provedor ou troque para outro modelo.',
     quotaTopUp: 'Recarregar',
@@ -853,7 +853,7 @@ const ptBR = {
       bots: {
         title: 'Conectar plataformas de chat',
         description:
-          'Conecte o LangBot a plataformas de chat e gerencie cada conexão de bot aqui.',
+          'Conecte o DSimbot a plataformas de chat e gerencie cada conexão de bot aqui.',
       },
       pipelines: {
         title: 'Configurar processadores',
@@ -878,12 +878,12 @@ const ptBR = {
       models: {
         title: 'Configurar modelos',
         description:
-          'Configure os provedores de modelo e escolha os modelos de linguagem, de embedding e outros que o LangBot usa.',
+          'Configure os provedores de modelo e escolha os modelos de linguagem, de embedding e outros que o DSimbot usa.',
       },
       'api-integration': {
         title: 'Configurar acesso à API',
         description:
-          'Crie chaves de API e configure o acesso externo aos serviços do LangBot e ao MCP.',
+          'Crie chaves de API e configure o acesso externo aos serviços do DSimbot e ao MCP.',
       },
     },
   },
@@ -1270,7 +1270,7 @@ const ptBR = {
     },
     catchUp: 'Recuperar execuções perdidas',
     catchUpHint:
-      'Se o LangBot estava offline no horário agendado, executar uma vez quando ele voltar.',
+      'Se o DSimbot estava offline no horário agendado, executar uma vez quando ele voltar.',
     catchUpOn: 'Executar uma vez ao voltar a ficar online',
     catchUpOff: 'Pular',
     when: {
@@ -1375,10 +1375,10 @@ const ptBR = {
       task_concurrency_limit: 'A execução anterior ainda estava em andamento.',
       circuit_open: 'Pulada durante o resfriamento após falhas repetidas.',
       misfire_grace_exceeded:
-        'O LangBot não estava em execução no horário agendado.',
+        'O DSimbot não estava em execução no horário agendado.',
       user_cancelled: 'Parada por um membro.',
-      host_lease_expired: 'O LangBot foi reiniciado durante esta execução.',
-      host_shutdown: 'O LangBot foi desligado durante esta execução.',
+      host_lease_expired: 'O DSimbot foi reiniciado durante esta execução.',
+      host_shutdown: 'O DSimbot foi desligado durante esta execução.',
       timeout: 'Excedeu o tempo limite.',
       executor_error: 'Ocorreu um erro inesperado.',
       executor_unavailable:
@@ -1476,13 +1476,13 @@ const ptBR = {
     integration: 'Integração',
     email: 'E-mail',
     password: 'Senha',
-    welcome: 'Bem-vindo de volta ao LangBot 👋',
+    welcome: 'Bem-vindo de volta ao DSimbot 👋',
     continueToLogin: 'Entre para continuar',
     loginSuccess: 'Login realizado com sucesso',
     loginFailed: 'Falha no login. Verifique seu e-mail e senha',
     loginLoadError: 'Não foi possível conectar ao servidor',
     loginLoadErrorDesc:
-      'Não foi possível conectar ao backend do LangBot. Verifique se o serviço está em execução e tente novamente.',
+      'Não foi possível conectar ao backend do DSimbot. Verifique se o serviço está em execução e tente novamente.',
     retry: 'Tentar novamente',
     showSecret: 'Mostrar segredo',
     hideSecret: 'Ocultar segredo',
@@ -1540,11 +1540,11 @@ const ptBR = {
     and: 'e',
     dataCollectionPolicy: 'Política de Coleta de Dados',
     dataCollectionPolicyUrl:
-      'https://langbot.app/docs/en/insight/data-collection-policy',
+      '',
     loading: 'Carregando...',
     fieldRequired: 'Este campo é obrigatório',
     or: 'ou',
-    loginWithSpace: 'Entrar com a Conta LangBot',
+    loginWithSpace: 'Entrar com a Conta DSimbot',
     spaceLoginRecommended:
       'Recomendado: use APIs de modelos oficiais estáveis e serviços em nuvem',
     loginLocal: 'Entrar com conta local',
@@ -1567,30 +1567,30 @@ const ptBR = {
     useTotpCode: 'Usar um código do autenticador',
     totpInvalidCode: 'Código inválido ou já utilizado. Tente novamente',
     totpVerifyFailed: 'Falha na verificação em duas etapas. Tente novamente',
-    spaceLoginTitle: 'Entrar com a Conta LangBot',
+    spaceLoginTitle: 'Entrar com a Conta DSimbot',
     spaceLoginDescription:
       'Escaneie o QR code ou acesse o link abaixo para autorizar',
     spaceLoginUserCode: 'Seu código',
     spaceLoginExpires: 'O código expira em {{seconds}} segundos',
     spaceLoginWaiting: 'Aguardando autorização...',
     spaceLoginSuccess: 'Autorização concedida com sucesso',
-    spaceLoginFailed: 'Falha ao entrar com a Conta LangBot',
+    spaceLoginFailed: 'Falha ao entrar com a Conta DSimbot',
     spaceLoginExpired: 'O código de autorização expirou. Tente novamente',
     spaceLoginCancel: 'Cancelar',
     spaceLoginVisitLink: 'Acessar link',
-    spaceLoginProcessing: 'Entrando com a Conta LangBot',
+    spaceLoginProcessing: 'Entrando com a Conta DSimbot',
     spaceLoginProcessingDescription: 'Aguarde enquanto concluímos seu login...',
-    spaceLoginSuccessDescription: 'Redirecionando para o LangBot...',
-    desktopHandoffTitle: 'Conectado ao LangBot Desktop',
+    spaceLoginSuccessDescription: 'Redirecionando para o DSimbot...',
+    desktopHandoffTitle: 'Conectado ao DSimbot Desktop',
     desktopHandoffDescription:
-      'Você pode fechar esta página e voltar ao LangBot Desktop.',
-    desktopLauncherOpening: 'Abrindo o LangBot...',
+      'Você pode fechar esta página e voltar ao DSimbot Desktop.',
+    desktopLauncherOpening: 'Abrindo o DSimbot...',
     spaceLoginError: 'Falha no login',
     spaceLoginNoCode: 'Código de autorização ausente',
     backToLogin: 'Voltar ao login',
     backToHome: 'Voltar ao início',
     spaceAccountCannotChangePassword:
-      'Contas LangBot não podem alterar a senha aqui',
+      'Contas DSimbot não podem alterar a senha aqui',
     theme: 'Tema',
     changePassword: 'Alterar senha',
     currentPassword: 'Senha atual',
@@ -1623,10 +1623,10 @@ const ptBR = {
     apiKeyCopied: 'Chave de API copiada para a área de transferência',
     noApiKeys: 'Nenhuma chave de API configurada',
     apiKeyHint:
-      'As chaves de API permitem que sistemas externos acessem as APIs de serviço do LangBot',
+      'As chaves de API permitem que sistemas externos acessem as APIs de serviço do DSimbot',
     mcpTab: 'MCP',
     mcpHint:
-      'O LangBot expõe um servidor MCP (Model Context Protocol) para que agentes de IA possam gerenciar esta instância. Ele usa as mesmas chaves de API da API de serviço.',
+      'O DSimbot expõe um servidor MCP (Model Context Protocol) para que agentes de IA possam gerenciar esta instância. Ele usa as mesmas chaves de API da API de serviço.',
     mcpEndpoint: 'Endpoint MCP',
     mcpAuthTitle: 'Autenticação',
     mcpAuthDesc:
@@ -1634,15 +1634,15 @@ const ptBR = {
     mcpGlobalKeyNote:
       'Você também pode definir uma chave de API global no config.yaml (api.global_api_key) para usar sem fazer login.',
     mcpClientConfigTitle: 'Exemplo de configuração de cliente MCP',
-    cliTitle: 'LangBot CLI',
+    cliTitle: 'DSimbot CLI',
     cliHint:
       'Use a ferramenta de linha de comando lbctl com uma chave de API para gerenciar bots, pipelines, agentes, modelos e bases de conhecimento a partir de um terminal. Ela também funciona bem com agentes de IA como Claude Code e Codex.',
-    cliDownload: 'Baixar o LangBot CLI',
+    cliDownload: 'Baixar o DSimbot CLI',
     cliQuickStartTitle: 'Início rápido',
     cliQuickStartDesc:
       'Depois de instalar o lbctl, coloque uma chave de API gerada acima em uma variável de ambiente para se conectar a esta instância:',
     cliCreatedKeyHint:
-      'Você também pode usar esta chave com o LangBot CLI (lbctl).',
+      'Você também pode usar esta chave com o DSimbot CLI (lbctl).',
     webhooks: 'Webhooks',
     createWebhook: 'Criar Webhook',
     webhookName: 'Nome do Webhook',
@@ -1656,7 +1656,7 @@ const ptBR = {
     webhookUrlRequired: 'A URL do Webhook é obrigatória',
     noWebhooks: 'Nenhum webhook configurado',
     webhookHint:
-      'Os webhooks permitem que o LangBot envie eventos de mensagens privadas e de grupo para sistemas externos',
+      'Os webhooks permitem que o DSimbot envie eventos de mensagens privadas e de grupo para sistemas externos',
     actions: 'Ações',
     apiKeyCreatedMessage:
       'Copie esta chave de API. Se o botão não funcionar, copie-a manualmente.',
@@ -1788,16 +1788,16 @@ const ptBR = {
     llmModels: 'Modelos LLM',
     localProvider: 'Local',
     localProviderDescription: 'Modelos configurados e gerenciados localmente',
-    spaceProviderDescription: 'Modelos sincronizados da sua Conta LangBot',
+    spaceProviderDescription: 'Modelos sincronizados da sua Conta DSimbot',
     spaceDisabledForLocalAccount:
-      'Entre com a Conta LangBot para usar modelos na nuvem',
+      'Entre com a Conta DSimbot para usar modelos na nuvem',
     syncModels: 'Sincronizar',
     syncSuccess:
       'Sincronização concluída: {{created}} criados, {{updated}} atualizados',
     syncError: 'Falha na sincronização: ',
-    spaceModelReadOnly: 'Os modelos da Conta LangBot são somente leitura',
+    spaceModelReadOnly: 'Os modelos da Conta DSimbot são somente leitura',
     noSpaceModels:
-      'Nenhum modelo da Conta LangBot. Clique em Sincronizar para buscá-los na Conta LangBot.',
+      'Nenhum modelo da Conta DSimbot. Clique em Sincronizar para buscá-los na Conta DSimbot.',
     noLocalModels:
       'Nenhum modelo local. Clique em Criar para adicionar um modelo.',
     providerCount: '{{count}} provedores',
@@ -1827,14 +1827,14 @@ const ptBR = {
     requester: 'Tipo de provedor',
     selectRequester: 'Selecionar tipo de provedor',
     searchProviders: 'Pesquisar provedores...',
-    langbotModelsDescription: 'Modelos na nuvem fornecidos pelo LangBot Space',
+    langbotModelsDescription: 'Modelos na nuvem fornecidos pelo DSimbot Space',
     credits: 'Créditos',
-    loginWithSpace: 'Entrar com a Conta LangBot',
-    loginToUseModels: 'Entre com a Conta LangBot para usar modelos na nuvem',
+    loginWithSpace: 'Entrar com a Conta DSimbot',
+    loginToUseModels: 'Entre com a Conta DSimbot para usar modelos na nuvem',
     ownerMustBindSpace:
-      'O proprietário do espaço de trabalho precisa conectar uma Conta LangBot para usar os LangBot Models.',
+      'O proprietário do espaço de trabalho precisa conectar uma Conta DSimbot para usar os DSimbot Models.',
     usesOwnerSpaceBilling:
-      'Usa a cobrança e os créditos da Conta LangBot do proprietário do espaço de trabalho.',
+      'Usa a cobrança e os créditos da Conta DSimbot do proprietário do espaço de trabalho.',
     noModels: 'Nenhum modelo configurado',
     availability: {
       available: 'Disponível na última verificação',
@@ -1850,9 +1850,9 @@ const ptBR = {
       output: 'Saída: {{credits}} créditos',
       unavailable: 'Preço não encontrado. O modelo pode ter sido removido.',
     },
-    langbotModels: 'LangBot Models',
+    langbotModels: 'DSimbot Models',
     spaceTrialTooltip:
-      'Seus créditos de teste grátis estão prontos! Entre com uma conta LangBot para usar modelos na nuvem sem configuração. Os créditos também pagam a busca na web.',
+      'Seus créditos de teste grátis estão prontos! Entre com uma conta DSimbot para usar modelos na nuvem sem configuração. Os créditos também pagam a busca na web.',
     unlockModels: 'Entre para usar',
     editProvider: 'Editar provedor',
     addProvider: 'Adicionar provedor',
@@ -2176,7 +2176,7 @@ const ptBR = {
       title: 'Comandos do sistema',
       entry: 'Comandos do sistema · {{enabled}}/{{total}}',
       description:
-        'Comandos integrados ao LangBot, identificados pelo prefixo de comando junto com os comandos de plugins. Ative ou desative cada um e escolha quem pode usá-lo.',
+        'Comandos integrados ao DSimbot, identificados pelo prefixo de comando junto com os comandos de plugins. Ative ou desative cada um e escolha quem pode usá-lo.',
       readOnly:
         'Os comandos do sistema se aplicam ao bot inteiro; altere-os em Padrão do bot.',
       admins: 'Administradores',
@@ -2213,7 +2213,7 @@ const ptBR = {
       devDocsHint:
         'Quer criar seu próprio plugin de comando ou hook? Consulte a',
       devDocs: 'documentação de desenvolvimento de plugins',
-      devDocsUrl: 'https://langbot.app/docs/en/plugin/dev/tutor',
+      devDocsUrl: '',
       tabDescription:
         'Configure comandos e plugins aqui: um comando é executado quando um usuário envia o prefixo seguido do nome dele; os plugins fornecem comandos e hooks de eventos de chat.',
       routeMode: 'Plugins para esta rota',
@@ -2282,7 +2282,7 @@ const ptBR = {
           'Enviar {{example}} em um grupo funciona sem @mencionar o bot. Listas de acesso, limites de taxa e permissões de comandos continuam valendo.',
         prefixHint:
           'Os comandos do sistema e de plugins compartilham estes prefixos, ex.: {{example}}.',
-        systemHint: 'Comandos integrados ao LangBot, como /help, /new e /stop.',
+        systemHint: 'Comandos integrados ao DSimbot, como /help, /new e /stop.',
         pluginTitle: 'Comandos de plugins',
         pluginNone: 'Os plugins adicionados não fornecem comandos.',
         pluginHint:
@@ -2365,7 +2365,7 @@ const ptBR = {
     },
     pluginSubscriptions: {
       docs: 'Documentação de desenvolvimento de processadores de plugin',
-      docsUrl: 'https://langbot.app/docs/en/plugin/dev/components/runner',
+      docsUrl: '',
       incompleteEvents:
         'Este bot oferece suporte a apenas alguns dos eventos assinados ({{events}}). O processador pode não se comportar como esperado em todos os casos.',
       description:
@@ -2393,7 +2393,7 @@ const ptBR = {
     errorReference: 'Referência do erro: {{id}}',
     title: 'Bots',
     description:
-      'Crie e gerencie bots, que são os pontos de entrada para o LangBot se conectar a várias plataformas',
+      'Crie e gerencie bots, que são os pontos de entrada para o DSimbot se conectar a várias plataformas',
     createBot: 'Criar bot',
     selectFromSidebar: 'Selecione um bot na barra lateral',
     editBot: 'Editar bot',
@@ -2408,10 +2408,10 @@ const ptBR = {
       'Escolha um dos métodos de conexão suportados por este adaptador.',
     connectionWebhook: 'Webhook',
     connectionWebhookDescription:
-      'A plataforma envia eventos para uma URL gerada pelo LangBot.',
+      'A plataforma envia eventos para uma URL gerada pelo DSimbot.',
     connectionPersistent: 'Conexão persistente',
     connectionPersistentDescription:
-      'O LangBot mantém aberta uma conexão de saída via socket ou streaming.',
+      'O DSimbot mantém aberta uma conexão de saída via socket ou streaming.',
     noAdaptersForConnectionMode:
       'Nenhum adaptador instalado oferece suporte a este método de conexão.',
     defaultDescription: 'Um bot',
@@ -2434,7 +2434,7 @@ const ptBR = {
     legacyAdapterBadge: 'Legado',
     communityMaintainedBadge: 'Mantido pela comunidade',
     communityMaintainedHint:
-      'Mantido pela comunidade, não pela equipe do LangBot. Não é coberto pelos testes oficiais.',
+      'Mantido pela comunidade, não pela equipe do DSimbot. Não é coberto pelos testes oficiais.',
     legacyAdaptersHint:
       'Os adaptadores legados basicamente enviam e recebem mensagens e continuam disponíveis para configurações de bots existentes.\nOs novos adaptadores se conectam à mesma plataforma usando eventos, incluindo mensagens e, quando suportados, pedidos de amizade ou mudanças em grupos, roteados para processadores.\nPrefira o novo adaptador para novos bots. Bots existentes podem continuar usando adaptadores legados. Ao trocar, revise as configurações de conexão e as rotas de eventos; isso não atualiza sua conta na plataforma.',
     adapterConfig: 'Configuração do adaptador',
@@ -2489,7 +2489,7 @@ const ptBR = {
       commands: 'Comandos de plugins',
       processors: 'Processadores de plugin',
       rulesDescription:
-        'As rotas enviam eventos para os processadores do LangBot que você configura (Agentes, Chats), que os tratam com IA. Eventos não tratados por um comando de plugin são verificados em ordem, e a primeira rota correspondente os trata. Para usar apenas plugins, sem IA, exclua ou desative as rotas.',
+        'As rotas enviam eventos para os processadores do DSimbot que você configura (Agentes, Chats), que os tratam com IA. Eventos não tratados por um comando de plugin são verificados em ordem, e a primeira rota correspondente os trata. Para usar apenas plugins, sem IA, exclua ou desative as rotas.',
       commandsDisabled:
         'Os comandos de plugins estão desligados; as mensagens vão direto para as rotas.',
     },
@@ -2623,7 +2623,7 @@ const ptBR = {
     dryRunEventType: 'Tipo de evento',
     dryRunSampleReady: 'O evento de exemplo está pronto',
     dryRunSampleDescription:
-      'O LangBot preparou dados de exemplo para {{event}}. A maioria dos testes de rota pode usá-los como estão.',
+      'O DSimbot preparou dados de exemplo para {{event}}. A maioria dos testes de rota pode usá-los como estão.',
     dryRunEditPayload: 'Dados de teste',
     dryRunHidePayload: 'Ocultar dados',
     dryRunPayload: 'Dados de teste (JSON)',
@@ -2818,8 +2818,8 @@ const ptBR = {
     webhookUrlHintEither:
       'Use qualquer uma das duas URLs acima na configuração da sua plataforma',
     webhookSaasHint:
-      'O Webhook requer um domínio acessível publicamente. O LangBot Cloud oferece um endpoint público pronto para uso para o seu bot.',
-    webhookSaasLink: 'Saiba mais sobre o LangBot Cloud',
+      'O Webhook requer um domínio acessível publicamente. O DSimbot Cloud oferece um endpoint público pronto para uso para o seu bot.',
+    webhookSaasLink: 'Saiba mais sobre o DSimbot Cloud',
     adapterCategory: {
       popular: 'Populares',
       china: 'China',
@@ -3256,12 +3256,12 @@ const ptBR = {
     mcpTools: 'MCP',
     pluginTools: 'Plugins',
     skillTools: 'Skills',
-    langbotBuiltIn: 'LangBot',
+    langbotBuiltIn: 'DSimbot',
     apiToolDetails: 'Detalhes',
     apiToolHideDetails: 'Ocultar',
     apiToolsNoResults: 'Nenhuma API ou ferramenta correspondente',
     apiToolsCatalogUnavailable:
-      'O backend do LangBot não retornou o catálogo de ferramentas de API. Verifique se o backend está atualizado e foi reiniciado; isso não significa que a plataforma atual não tenha ferramentas.',
+      'O backend do DSimbot não retornou o catálogo de ferramentas de API. Verifique se o backend está atualizado e foi reiniciado; isso não significa que a plataforma atual não tenha ferramentas.',
     hostToolsCatalogUnavailable:
       'O catálogo de ferramentas está temporariamente indisponível.',
     apiToolRisk: {
@@ -3520,7 +3520,7 @@ const ptBR = {
         'Compile o plugin em depuração {{author}}/{{name}} e publique-o na Loja de extensões.',
       loadFailed: 'Falha ao carregar as informações de envio do plugin',
       spaceNotConnected:
-        'Este Espaço de trabalho não está vinculado a uma Conta LangBot. Vincule uma antes de enviar.',
+        'Este Espaço de trabalho não está vinculado a uma Conta DSimbot. Vincule uma antes de enviar.',
       label: 'Nome',
       version: 'Versão',
       pluginDescription: 'Descrição',
@@ -3574,10 +3574,10 @@ const ptBR = {
       startUpload: 'Iniciar envio',
       uploadingTitle: 'Enviando para a Loja de extensões...',
       uploadingDesc:
-        'Empacotando os arquivos locais do plugin, validando o manifesto e sincronizando com o LangBot Space...',
+        'Empacotando os arquivos locais do plugin, validando o manifesto e sincronizando com o DSimbot Space...',
       uploadSuccessTitle: 'Plugin enviado com sucesso!',
       uploadSuccessDesc:
-        'O plugin {{author}}/{{name}} (v{{version}}) foi enviado ao LangBot Space.',
+        'O plugin {{author}}/{{name}} (v{{version}}) foi enviado ao DSimbot Space.',
       reviewNoticeTitle: 'Aviso de revisão',
       reviewNoticeDesc:
         'O plugin entrou na fila de revisão. Após a aprovação, ele ficará disponível publicamente na Loja de extensões.',
@@ -3603,26 +3603,26 @@ const ptBR = {
         'O changelog será exibido no histórico de versões do plugin na Loja de extensões.',
       reviewSummaryTitle: 'Revisão prévia',
       reviewTargetMarket: 'Loja de destino',
-      reviewTargetMarketValue: 'Loja de extensões (LangBot Space)',
+      reviewTargetMarketValue: 'Loja de extensões (DSimbot Space)',
       reviewAccountStatus: 'Status da conta',
-      reviewAccountConnected: 'Conectado à Conta LangBot',
+      reviewAccountConnected: 'Conectado à Conta DSimbot',
       reviewAccountNotConnected: 'Conta não conectada (o envio falhará)',
       spaceNotConnectedTitle: 'Conta da Loja de extensões não vinculada',
-      bindSpaceButton: 'Conectar Conta LangBot',
+      bindSpaceButton: 'Conectar Conta DSimbot',
       bindRequiredToProceed: 'Conecte sua conta para continuar',
       prerequisitesTitle: 'Preparação para publicação',
       prerequisitesDescription:
-        'Conecte sua Conta LangBot e configure sua identidade de criador antes de publicar.',
-      req1Title: 'Conectar Conta LangBot',
-      req1Desc: 'Vincule esta instância local à sua Conta LangBot.',
+        'Conecte sua Conta DSimbot e configure sua identidade de criador antes de publicar.',
+      req1Title: 'Conectar Conta DSimbot',
+      req1Desc: 'Vincule esta instância local à sua Conta DSimbot.',
       reqBound: 'Conectado',
       reqCompleted: 'Pronto',
       req2Title: 'Perfil de criador no Space',
       req2Desc:
         'Configure um perfil de criador no Space com um slug igual ao nome do autor do plugin.',
-      req2WaitSpace: 'Requer primeiro a conexão com a Conta LangBot',
+      req2WaitSpace: 'Requer primeiro a conexão com a Conta DSimbot',
       req2NoCreator:
-        'Nenhum perfil de criador foi configurado para esta Conta LangBot',
+        'Nenhum perfil de criador foi configurado para esta Conta DSimbot',
       req2Mismatch: 'Slug de criador não corresponde',
       req2MismatchDetail:
         'O slug de criador no Space é @{{creator}}, mas o autor no manifesto do plugin é {{author}}. Atualize o autor em manifest.yaml ou troque de conta.',
@@ -3640,7 +3640,7 @@ const ptBR = {
       banners: {
         guideTitle: 'Como resolver:',
         disabledTooltip: 'Siga as instruções do banner acima antes de enviar',
-        bindButton: 'Conectar Conta LangBot',
+        bindButton: 'Conectar Conta DSimbot',
         reauthButton: 'Autenticar a conta novamente',
         createCreatorButton: 'Criar perfil de criador',
         manageCreatorButton: 'Gerenciar perfil de criador',
@@ -3650,14 +3650,14 @@ const ptBR = {
         readyToUpload: {
           title: 'Pronto para publicar',
           description:
-            'A Conta LangBot e o perfil de criador estão prontos. Revise os detalhes abaixo e clique em confirmar para enviar.',
+            'A Conta DSimbot e o perfil de criador estão prontos. Revise os detalhes abaixo e clique em confirmar para enviar.',
         },
         notConnected: {
-          title: 'Conta LangBot não conectada',
+          title: 'Conta DSimbot não conectada',
           description:
-            'Esta instância local ainda não está conectada a uma Conta LangBot. É necessária uma Conta LangBot para verificar a identidade e publicar plugins.',
+            'Esta instância local ainda não está conectada a uma Conta DSimbot. É necessária uma Conta DSimbot para verificar a identidade e publicar plugins.',
           guide:
-            'Clique em "Conectar Conta LangBot" abaixo para autorizar a entrada. Depois de conectado, você poderá publicar plugins.',
+            'Clique em "Conectar Conta DSimbot" abaixo para autorizar a entrada. Depois de conectado, você poderá publicar plugins.',
         },
         noCreator: {
           title: 'Perfil de criador no Space não criado',
@@ -3672,7 +3672,7 @@ const ptBR = {
           description:
             'O autor declarado no manifesto do plugin é "{{author}}", mas seu slug de criador no Space é "@{{creator}}". A loja exige que eles sejam exatamente iguais.',
           guide:
-            'Como resolver:\n1. Atualize o manifest.yaml no diretório do plugin e defina metadata.author como "{{creator}}";\n2. Ou troque a Conta LangBot conectada por aquela que corresponde a "{{author}}". Depois, clique em "Atualizar status".',
+            'Como resolver:\n1. Atualize o manifest.yaml no diretório do plugin e defina metadata.author como "{{creator}}";\n2. Ou troque a Conta DSimbot conectada por aquela que corresponde a "{{author}}". Depois, clique em "Atualizar status".',
         },
         pendingReview: {
           title: 'Já existe um envio aguardando revisão',
@@ -3710,8 +3710,8 @@ const ptBR = {
         pendingReview:
           'Você já tem um envio de plugin aguardando revisão. Aguarde a conclusão',
         sessionExpired:
-          'A sessão de login da Conta LangBot expirou. Autentique-se novamente',
-        notConnected: 'Conecte uma Conta LangBot antes de enviar plugins',
+          'A sessão de login da Conta DSimbot expirou. Autentique-se novamente',
+        notConnected: 'Conecte uma Conta DSimbot antes de enviar plugins',
         packageFailed:
           'Falha ao gerar o pacote do plugin. Verifique o código e os arquivos do plugin',
         inspectFailed: 'Falha na inspeção do manifesto do plugin: {{detail}}',
@@ -3951,7 +3951,7 @@ const ptBR = {
     markAsReadFailed: 'Falha ao marcar como lido',
     filterByComponent: 'Componente do plugin',
     filterByComponentHint:
-      'Os tipos de recurso que um plugin fornece — Ferramenta, Comando, Hook de eventos de chat (EventListener) etc. — usados para estender o LangBot de várias formas. Filtre por componente para mostrar apenas os plugins que oferecem esse recurso.',
+      'Os tipos de recurso que um plugin fornece — Ferramenta, Comando, Hook de eventos de chat (EventListener) etc. — usados para estender o DSimbot de várias formas. Filtre por componente para mostrar apenas os plugins que oferecem esse recurso.',
     allComponents: 'Todos os componentes',
     componentName: {
       Tool: 'Ferramenta',
@@ -4661,18 +4661,18 @@ const ptBR = {
     },
   },
   register: {
-    title: 'Inicializar o LangBot 👋',
-    description: 'Esta é a primeira vez que você inicia o LangBot',
+    title: 'Inicializar o DSimbot 👋',
+    description: 'Esta é a primeira vez que você inicia o DSimbot',
     adminAccountNote:
       'A conta usada aqui será definida como a conta de administrador',
     register: 'Cadastrar',
-    initWithSpace: 'Inicializar com a Conta LangBot',
+    initWithSpace: 'Inicializar com a Conta DSimbot',
     spaceRecommended:
       'Recomendado: use a API de modelos oficial, a busca na web e outros serviços em nuvem',
     spaceInfoTip1:
-      'A Conta LangBot oferece serviços unificados de autenticação, sem enviar nenhuma das suas informações confidenciais.',
+      'A Conta DSimbot oferece serviços unificados de autenticação, sem enviar nenhuma das suas informações confidenciais.',
     spaceInfoTip2:
-      'Entre com uma conta LangBot para usar créditos em LangBot Models e na busca na web, com créditos grátis para começar.',
+      'Entre com uma conta DSimbot para usar créditos em DSimbot Models e na busca na web, com créditos grátis para começar.',
     spaceInfoTip3:
       'O método de login não afeta os outros recursos. Você pode configurar e usar modelos de outras fontes a qualquer momento.',
     registerLocal: 'Cadastrar conta local',
@@ -4760,21 +4760,21 @@ const ptBR = {
     passwordNotSet: 'Não definida',
     passwordSetDescription:
       'A senha está definida; você pode entrar com e-mail e senha',
-    spaceStatus: 'Conta LangBot',
+    spaceStatus: 'Conta DSimbot',
     spaceBound: 'Vinculada',
     spaceNotBound: 'Não vinculada',
     spaceBoundDescription:
-      'Conta LangBot vinculada. API de modelos oficial, busca na web e outros serviços em nuvem disponíveis',
-    bindSpace: 'Vincular Conta LangBot',
+      'Conta DSimbot vinculada. API de modelos oficial, busca na web e outros serviços em nuvem disponíveis',
+    bindSpace: 'Vincular Conta DSimbot',
     bindSpaceDescription:
       'Vincule para usar APIs de modelos oficiais e serviços em nuvem',
     bindSpaceButton: 'Vincular',
     bindSpaceConfirmTitle: 'Confirmar vinculação',
     bindSpaceConfirmDescription:
-      'Você está prestes a vincular sua instância local a uma Conta LangBot',
+      'Você está prestes a vincular sua instância local a uma Conta DSimbot',
     bindSpaceWarning:
-      'Após a vinculação, seu e-mail de login será alterado de {{localEmail}} para o e-mail da Conta LangBot.',
-    bindSpaceSuccess: 'Conta LangBot vinculada com sucesso',
+      'Após a vinculação, seu e-mail de login será alterado de {{localEmail}} para o e-mail da Conta DSimbot.',
+    bindSpaceSuccess: 'Conta DSimbot vinculada com sucesso',
     passkeySectionTitle: 'Chaves de acesso',
     passkeySectionDesc:
       'Entre com segurança sem senha, usando biometria ou chaves de segurança',
@@ -4850,23 +4850,23 @@ const ptBR = {
       'Cada código funciona uma única vez. Se você perder o autenticador e estes códigos, perderá o acesso ao login.',
     totpSavedCodes: 'Já salvei estes códigos',
     regenerateRecoveryCodes: 'Gerar novos códigos de recuperação',
-    bindSpaceFailed: 'Falha ao vincular a Conta LangBot',
+    bindSpaceFailed: 'Falha ao vincular a Conta DSimbot',
     bindSpaceInvalidState:
       'Solicitação de vinculação inválida. Tente novamente pelas configurações da conta.',
     setPasswordHint: 'Defina uma senha para entrar com e-mail e senha',
     spaceEmailMismatch:
-      'O e-mail de login da Conta LangBot não corresponde ao e-mail da conta local.',
+      'O e-mail de login da Conta DSimbot não corresponde ao e-mail da conta local.',
     space_account_not_registeredTitle: 'Conta não cadastrada',
     space_account_not_registered:
-      'Nenhuma conta local está cadastrada com o e-mail desta Conta LangBot. Peça um convite ao proprietário do espaço de trabalho.',
+      'Nenhuma conta local está cadastrada com o e-mail desta Conta DSimbot. Peça um convite ao proprietário do espaço de trabalho.',
     space_dedicated_member_requiredTitle: 'Você não é membro desta instância',
     space_dedicated_member_required:
-      'Sua Conta LangBot não foi convidada para esta instância. Peça ao proprietário que envie um convite pela página Cloud do LangBot Space, aceite o convite e tente novamente.',
+      'Sua Conta DSimbot não foi convidada para esta instância. Peça ao proprietário que envie um convite pela página Cloud do DSimbot Space, aceite o convite e tente novamente.',
     space_account_binding_requiredTitle:
-      'É necessário conectar uma Conta LangBot',
+      'É necessário conectar uma Conta DSimbot',
     space_account_binding_required:
-      'Esta conta local precisa conectar uma Conta LangBot nas configurações da conta antes de usar o login com Conta LangBot.',
-    typeSpace: 'Conta LangBot',
+      'Esta conta local precisa conectar uma Conta DSimbot nas configurações da conta antes de usar o login com Conta DSimbot.',
+    typeSpace: 'Conta DSimbot',
     typeLocal: 'Conta local',
     signInTitle: 'Login',
     bound: 'Vinculada',
@@ -4901,12 +4901,12 @@ const ptBR = {
   },
   workspace: {
     dedicatedSpaceMembersHint:
-      'Membros que entram com a Conta LangBot são convidados pela página Cloud do LangBot Space. O convite abaixo cria uma conta separada, com senha, nesta instância.',
-    manageOnSpace: 'Gerenciar no LangBot Space',
+      'Membros que entram com a Conta DSimbot são convidados pela página Cloud do DSimbot Space. O convite abaixo cria uma conta separada, com senha, nesta instância.',
+    manageOnSpace: 'Gerenciar no DSimbot Space',
     title: 'Espaço de trabalho',
     description: 'Gerencie membros, funções e links de convite',
     selectTitle: 'Escolha um espaço de trabalho',
-    selectDescription: 'Selecione onde você quer continuar no LangBot.',
+    selectDescription: 'Selecione onde você quer continuar no DSimbot.',
     selectionLoadFailed:
       'Não foi possível carregar seus espaços de trabalho. Tente novamente.',
     switchWorkspace: 'Trocar de espaço de trabalho',
@@ -4917,7 +4917,7 @@ const ptBR = {
     ossSingletonDescription:
       'Esta instância auto-hospedada tem um espaço de trabalho e pode incluir vários usuários.',
     cloudManagedDescription:
-      'Este espaço de trabalho é hospedado pelo LangBot Cloud.',
+      'Este espaço de trabalho é hospedado pelo DSimbot Cloud.',
     loadFailed: 'Falha ao carregar as informações do espaço de trabalho',
     members: 'Membros',
     you: 'Você',
@@ -5064,7 +5064,7 @@ const ptBR = {
           'O corpo não é texto; apenas o tamanho ({{size}}) é armazenado',
         noBody: 'Sem corpo',
         redactionHint:
-          'O LangBot nunca armazena credenciais: cabeçalhos de autorização, assinatura e cookie, assim como todos os valores de consulta, são descartados.',
+          'O DSimbot nunca armazena credenciais: cabeçalhos de autorização, assinatura e cookie, assim como todos os valores de consulta, são descartados.',
         sends: 'Mensagens enviadas pelo plugin',
         noSends:
           'O plugin não enviou nenhuma mensagem ao processar esta requisição.',
@@ -5717,7 +5717,7 @@ const ptBR = {
       not_applicable: 'Não se aplica',
     },
     sourceLabels: {
-      local_process: 'Medido pelo processo do LangBot',
+      local_process: 'Medido pelo processo do DSimbot',
       runtime_rpc: 'Medido pelo processo de runtime via RPC autenticado',
     },
     scopeLabels: {
@@ -5725,7 +5725,7 @@ const ptBR = {
       sandbox_sessions: 'Sessões de sandbox',
     },
     processNames: {
-      langbot: 'Processo principal do LangBot',
+      langbot: 'Processo principal do DSimbot',
       plugin_runtime: 'Plugin Runtime',
       box_runtime: 'Box Runtime',
     },
@@ -5918,7 +5918,7 @@ const ptBR = {
       messageReceived:
         'O bot recebeu uma mensagem. Você pode avançar para a próxima etapa.',
       messageReceivedLocalAccountWarning:
-        'A conexão do lado do bot está configurada corretamente e recebeu uma mensagem. Como você não entrou com uma Conta LangBot, as chamadas de modelo podem falhar; avance para a próxima etapa para adicionar seu próprio modelo.',
+        'A conexão do lado do bot está configurada corretamente e recebeu uma mensagem. Como você não entrou com uma Conta DSimbot, as chamadas de modelo podem falhar; avance para a próxima etapa para adicionar seu próprio modelo.',
       pageBotPreviewFailed:
         'Falha ao carregar o chat de teste. Salve a configuração novamente para tentar de novo.',
       pageBotTestPrompt:
@@ -6166,8 +6166,8 @@ const ptBR = {
   },
   cloud_banner: {
     message:
-      'Você está usando o LangBot Cloud, o serviço gerenciado. Para capacidade dedicada e cotas maiores, considere',
-    dedicated_link: 'LangBot Cloud (ambiente dedicado)',
+      'Você está usando o DSimbot Cloud, o serviço gerenciado. Para capacidade dedicada e cotas maiores, considere',
+    dedicated_link: 'DSimbot Cloud (ambiente dedicado)',
     cta_dedicated: 'ver planos dedicados',
     or: 'ou',
     self_hosted_link: 'a versão open source auto-hospedada',
@@ -6177,7 +6177,7 @@ const ptBR = {
   workflows: {
     market: {
       title: 'Loja de templates',
-      hint: 'Fluxos de trabalho prontos compartilhados no LangBot Space — escolha um e use',
+      hint: 'Fluxos de trabalho prontos compartilhados no DSimbot Space — escolha um e use',
       browse: 'Ver todos',
       search: 'Pesquisar templates de fluxo de trabalho',
       allTriggers: 'Todos',
@@ -6188,7 +6188,7 @@ const ptBR = {
       steps: '{{count}} etapas',
       requirementsTitle: 'Requer:',
       settingsTitle: 'Configurações a ajustar:',
-      openInSpace: 'Ver no LangBot Space',
+      openInSpace: 'Ver no DSimbot Space',
       applied: 'Template “{{name}}” aplicado — revise e salve para usá-lo',
       unfilled:
         '{{count}} etapas ainda precisam de algo escolhido manualmente (como um bot ou uma base de conhecimento)',
@@ -6266,7 +6266,7 @@ const ptBR = {
       agent: 'Agente',
       call: 'Chamar um processador',
       tool: 'Usar uma ferramenta',
-      operation: 'Usar o LangBot',
+      operation: 'Usar o DSimbot',
       ask: 'Fazer uma pergunta',
       loop: 'Repetição',
       delay: 'Aguardar',
@@ -6781,7 +6781,7 @@ const ptBR = {
       },
       inputText: 'Texto a converter',
       inputHtml: 'HTML a renderizar',
-      hint: 'Use o image do resultado como imagem em uma etapa de resposta. Se falhar, text traz o original para você responder mesmo assim. Pelo LangBot Space cada imagem consome 0,01 crédito.',
+      hint: 'Use o image do resultado como imagem em uma etapa de resposta. Se falhar, text traz o original para você responder mesmo assim. Pelo DSimbot Space cada imagem consome 0,01 crédito.',
       width: 'Largura',
       widthHint: 'Largura da página em pixels CSS; padrão 800',
     },
@@ -6874,8 +6874,8 @@ const ptBR = {
         more: 'Mais APIs da plataforma',
         specific: 'Específicas da plataforma',
       },
-      providedByLangBot:
-        'Fornecido pelo LangBot, então qualquer bot pode usar. Quando um lembrete vence, o bot escreve primeiro, então as regras de mensagem proativa da plataforma se aplicam.',
+      providedByDSimbot:
+        'Fornecido pelo DSimbot, então qualquer bot pode usar. Quando um lembrete vence, o bot escreve primeiro, então as regras de mensagem proativa da plataforma se aplicam.',
     },
     triggers: {
       intro:
@@ -7284,7 +7284,7 @@ const ptBR = {
       timeoutHint: 'Sem resposta, segue pela ramificação “Outros”',
       minutes: '{{count}} min',
       hours: '{{count}} h',
-      note: 'Plataformas sem botões recebem um texto para responder. Reiniciar o LangBot encerra a espera. As execuções de teste mostram aqui os botões ou o formulário e esperam sua resposta.',
+      note: 'Plataformas sem botões recebem um texto para responder. Reiniciar o DSimbot encerra a espera. As execuções de teste mostram aqui os botões ou o formulário e esperam sua resposta.',
     },
     ai: {
       title: 'Descreva para a IA',
@@ -7326,7 +7326,7 @@ const ptBR = {
         minutes: 'Minutos',
         hours: 'Horas',
       },
-      hint: 'Até 24 horas. As execuções de teste não aguardam. Uma execução em espera é perdida se o LangBot reiniciar; para trabalhos posteriores ou repetidos, use um início agendado.',
+      hint: 'Até 24 horas. As execuções de teste não aguardam. Uma execução em espera é perdida se o DSimbot reiniciar; para trabalhos posteriores ou repetidos, use um início agendado.',
       summary: 'Aguardar {{amount}} {{unit}}',
     },
     table: {
@@ -7435,7 +7435,7 @@ const ptBR = {
     description:
       'Configure as operações da API unificada do espaço de trabalho que este processador pode invocar.',
     scopeHint:
-      'Permita que este processador invoque operações da API unificada do espaço de trabalho do LangBot com a própria identidade.',
+      'Permita que este processador invoque operações da API unificada do espaço de trabalho do DSimbot com a própria identidade.',
     searchPlaceholder: 'Pesquisar nome, ID ou descrição da operação...',
     selectAll: 'Selecionar tudo',
     deselectAll: 'Desmarcar tudo',
@@ -7473,11 +7473,11 @@ const ptBR = {
   alerts: {
     enableHint: 'Ativar alertas',
     cta: {
-      title: 'Alertas por e-mail grátis com uma Conta LangBot',
+      title: 'Alertas por e-mail grátis com uma Conta DSimbot',
       pointFree: 'Envio oficial gratuito, 20 e-mails por dia',
       pointNoSetup: 'Sem necessidade de configurar SMTP ou Resend',
       pointPrivate:
-        'Enviados apenas para o endereço da sua própria Conta LangBot',
+        'Enviados apenas para o endereço da sua própria Conta DSimbot',
       selfHosted: 'Prefere seu próprio servidor de e-mail?',
       selfHostedLink: 'Configure SMTP ou Resend no config.yaml →',
     },
@@ -7510,14 +7510,14 @@ const ptBR = {
     extraRecipients:
       'Destinatários extras (somente seu serviço de e-mail, até 10)',
     spaceRecipientsHint:
-      'O LangBot Space só envia e-mails para administradores que entraram com o LangBot Space, no próprio endereço do Space. Cota gratuita: 20 por dia, 200 por mês por conta.',
+      'O DSimbot Space só envia e-mails para administradores que entraram com o DSimbot Space, no próprio endereço do Space. Cota gratuita: 20 por dia, 200 por mês por conta.',
     channel: {
       auto: 'Automático',
       autoDescription:
-        'Seu serviço de e-mail, quando configurado; caso contrário, o LangBot Space',
+        'Seu serviço de e-mail, quando configurado; caso contrário, o DSimbot Space',
       autoDescriptionNoSpace: 'Seu serviço de e-mail, quando configurado',
-      autoDescriptionCloud: 'Enviado pelo LangBot Cloud',
-      cloud: 'LangBot Cloud',
+      autoDescriptionCloud: 'Enviado pelo DSimbot Cloud',
+      cloud: 'DSimbot Cloud',
       cloudConfigured: 'Serviço de e-mail oficial',
       cloudMissing:
         'O serviço de e-mail do Cloud está temporariamente indisponível',
@@ -7525,9 +7525,9 @@ const ptBR = {
       instanceConfigured: '{{provider}} configurado no config.yaml',
       instanceMissing:
         'Não configurado. Defina a seção email (SMTP ou Resend) no config.yaml',
-      space: 'LangBot Space (oficial)',
+      space: 'DSimbot Space (oficial)',
       spaceAvailable: 'Envio oficial gratuito para {{accounts}}',
-      spaceMissing: 'Entre com uma Conta LangBot para usar',
+      spaceMissing: 'Entre com uma Conta DSimbot para usar',
       off: 'Desativado',
       offDescription: 'Apenas exibir alertas aqui e enviar webhooks',
       none: 'não enviado (nenhum canal disponível)',
@@ -7579,7 +7579,7 @@ const ptBR = {
     },
     via: {
       email: 'E-mail',
-      space: 'LangBot Space',
+      space: 'DSimbot Space',
       webhook: 'Webhook',
     },
     status: {
@@ -7598,13 +7598,13 @@ const ptBR = {
     open: 'Biblioteca de prompts',
     title: 'Biblioteca de prompts',
     description:
-      'Pesquise prompts revisados compartilhados no LangBot Space. Salve a configuração depois de aplicar um.',
+      'Pesquise prompts revisados compartilhados no DSimbot Space. Salve a configuração depois de aplicar um.',
     kindMessaging: 'Mensagens',
     kindAgent: 'Agente',
     searchPlaceholder: 'Pesquisar nome, descrição, tags ou texto',
     tabAll: 'Todos',
     tabFavorites: 'Favoritos',
-    favoritesNeedAccount: 'Vincule uma Conta LangBot para favoritar prompts',
+    favoritesNeedAccount: 'Vincule uma Conta DSimbot para favoritar prompts',
     otherKindHint:
       'Você está vendo prompts de {{kind}}, escritos para outro uso. Verifique se servem antes de aplicar.',
     noFavorites: 'Nenhum prompt favorito ainda',
@@ -7624,7 +7624,7 @@ const ptBR = {
   },
   usePrompt: {
     title: 'Usar prompt',
-    fromSpace: 'Do LangBot Space',
+    fromSpace: 'Do DSimbot Space',
     showContent: 'Mostrar prompt',
     hideContent: 'Ocultar prompt',
     applyTo: 'Aplicar a',
@@ -7663,7 +7663,7 @@ const ptBR = {
     loadFailed: 'Não foi possível carregar o prompt',
     invalidLink: 'Link inválido',
     invalidLinkHint:
-      'Este link não contém um prompt. Volte ao LangBot Space e clique em "Usar" novamente.',
+      'Este link não contém um prompt. Volte ao DSimbot Space e clique em "Usar" novamente.',
     noPermission: 'Sem permissão para editar',
     noPermissionHint:
       'Você só pode visualizar recursos neste espaço de trabalho. Peça a um administrador ou mude para um espaço de trabalho que você gerencia.',
@@ -7679,7 +7679,7 @@ const ptBR = {
     iconInvalid: 'Escolha uma imagem PNG, JPEG, WebP ou GIF de até 2 MB',
     workflowTitle: 'Compartilhar fluxo de trabalho na loja de templates',
     workflowDescription:
-      'Publique na loja de templates do LangBot Space para que outras pessoas possam usá-lo com um clique. Valores de configurações secretas, segredos de webhook e os modelos, bots e bases de conhecimento deste espaço de trabalho não são enviados.',
+      'Publique na loja de templates do DSimbot Space para que outras pessoas possam usá-lo com um clique. Valores de configurações secretas, segredos de webhook e os modelos, bots e bases de conhecimento deste espaço de trabalho não são enviados.',
     workflowSaveFirst:
       'Você tem alterações não salvas. Salve primeiro: a versão salva é a que será compartilhada.',
     workflowCleared:
@@ -7691,7 +7691,7 @@ const ptBR = {
     unlisted: 'não listado',
     identifierHint:
       'Letras minúsculas, dígitos, - ou _. Não pode ser alterado após a publicação.',
-    bindAccount: 'Vincular Conta LangBot',
+    bindAccount: 'Vincular Conta DSimbot',
     autoTranslateNotice:
       'Escreva em um único idioma. Traduzimos automaticamente para outros idiomas após o envio.',
     shareShort: 'Compartilhar',
@@ -7702,15 +7702,15 @@ const ptBR = {
     submitFailed: 'Falha no envio',
     submittedTitle: 'Enviado para revisão',
     submittedAgentReview:
-      '{{id}} está sendo revisado automaticamente e aparecerá no LangBot Space assim que for aprovado.',
+      '{{id}} está sendo revisado automaticamente e aparecerá no DSimbot Space assim que for aprovado.',
     submittedManualReview: '{{id}} está aguardando uma revisão manual.',
-    viewProgress: 'Ver o andamento da revisão no LangBot Space',
-    needAccountTitle: 'Conta LangBot necessária',
+    viewProgress: 'Ver o andamento da revisão no DSimbot Space',
+    needAccountTitle: 'Conta DSimbot necessária',
     needAccount:
-      'Vincule uma Conta LangBot para compartilhar. Sua contribuição é publicada no perfil de criador do LangBot Space dessa conta.',
+      'Vincule uma Conta DSimbot para compartilhar. Sua contribuição é publicada no perfil de criador do DSimbot Space dessa conta.',
     needCreatorTitle: 'Nenhum perfil de criador ainda',
     needCreator:
-      'Configure um perfil de criador no LangBot Space para compartilhar. Você só precisa fazer isso uma vez.',
+      'Configure um perfil de criador no DSimbot Space para compartilhar. Você só precisa fazer isso uma vez.',
     openCreator: 'Configurar perfil de criador',
     acknowledgeWarnings: 'Confirmo que estas informações podem ser públicas',
     displayName: 'Nome de exibição',
@@ -7718,19 +7718,19 @@ const ptBR = {
     descriptionLabel: 'Descrição',
     changelog: 'Registro de alterações',
     reviewNotice:
-      'Os envios são revisados antes de se tornarem públicos no LangBot Space. Compartilhar o mesmo nome novamente publica uma nova versão.',
+      'Os envios são revisados antes de se tornarem públicos no DSimbot Space. Compartilhar o mesmo nome novamente publica uma nova versão.',
     submit: 'Enviar para revisão',
-    promptTitle: 'Compartilhar prompt no LangBot Space',
+    promptTitle: 'Compartilhar prompt no DSimbot Space',
     promptDescriptionMessaging:
       'Publicado como prompt de Mensagens, que outras pessoas podem encontrar nas configurações do chat.',
     promptDescriptionAgent:
       'Publicado como prompt de Agente, que outras pessoas podem encontrar nas configurações do Agente.',
     detectedVariables: 'Variáveis detectadas:',
-    skillTitle: 'Compartilhar skill no LangBot Space',
+    skillTitle: 'Compartilhar skill no DSimbot Space',
     skillDescription:
       'Envia o pacote atual da skill. A revisão verifica scripts e requisições de saída.',
     packageFiles: 'Arquivos a enviar',
-    mcpTitle: 'Compartilhar servidor MCP no LangBot Space',
+    mcpTitle: 'Compartilhar servidor MCP no DSimbot Space',
     mcpDescription:
       'Somente MCP remoto. As credenciais nunca são enviadas: elas viram placeholders que quem instalar preenche com os próprios valores.',
     mcpPublishedConfig: 'Configuração a publicar',
@@ -7755,7 +7755,7 @@ const ptBR = {
       google_api_key: 'Chave de API do Google',
       private_key: 'Chave privada',
       jwt: 'Token JWT',
-      langbot_key: 'Chave do LangBot',
+      langbot_key: 'Chave do DSimbot',
       email: 'Endereço de e-mail',
       phone: 'Número de telefone',
       private_url: 'URL interna',

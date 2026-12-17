@@ -240,7 +240,7 @@ class BoxService:
             await self._sync_runtime_max_sessions(self.workspace_limit_defaults().get('max_sessions'))
             if getattr(self.ap, 'cloud_usage_reporter', None) is not None and self._usage_report_task is None:
                 self._usage_report_task = asyncio.create_task(self._usage_report_loop())
-            self.ap.logger.info(f'LangBot Box runtime initialized: profile={self.profile.name}')
+            self.ap.logger.info(f'DSimbot Box runtime initialized: profile={self.profile.name}')
         except Exception as exc:
             from langbot_plugin.box import errors as sdk_box_errors
 
@@ -251,7 +251,7 @@ class BoxService:
                 if self._cloud_managed:
                     await self._abort_failed_cloud_initialization()
                 raise
-            self.ap.logger.warning(f'LangBot Box runtime unavailable, sandbox features disabled: {exc}')
+            self.ap.logger.warning(f'DSimbot Box runtime unavailable, sandbox features disabled: {exc}')
             self._available = False
             self._connector_error = str(exc)
             if self._cloud_managed:
@@ -423,7 +423,7 @@ class BoxService:
             expected_generation=execution_context.placement_generation,
         )
         if binding.instance_uuid != execution_context.instance_uuid:
-            raise BoxValidationError('Box execution context belongs to another LangBot instance')
+            raise BoxValidationError('Box execution context belongs to another DSimbot instance')
         if (
             str(getattr(binding, 'workspace_uuid', '') or '') != execution_context.workspace_uuid
             or getattr(binding, 'placement_generation', None) != execution_context.placement_generation
@@ -903,7 +903,7 @@ class BoxService:
         generation = binding.session_generation
         session_ref = hashlib.sha256(generation.encode()).hexdigest()[:16] if generation else None
         self.ap.logger.info(
-            'LangBot Box request: '
+            'DSimbot Box request: '
             f'query_id={query.query_id} session_ref={session_ref} '
             f'requested_timeout_sec={requested_timeout if type(requested_timeout) is int else None} '
             f'workspace_timeout_sec={workspace_timeout} '
@@ -964,7 +964,7 @@ class BoxService:
             f'total_ms={(time.perf_counter() - timing_started) * 1000:.3f}'
         )
         self.ap.logger.info(
-            'LangBot Box result: '
+            'DSimbot Box result: '
             f'query_id={query.query_id} '
             f'summary={json.dumps(self._summarize_result(result), ensure_ascii=False)}'
         )

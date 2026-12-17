@@ -386,15 +386,15 @@ def test_what_others_say_names_no_repository():
         # A path in an address the user wrote is no repository name.
         ('https://github.com/docs.example/a', False),
         ('https://github.com/b/c', False),
-        # LangBot's own documentation and repositories.
-        ('https://langbot.app/docs/zh/usage/platforms/qq/official_webhook', True),
-        ('https://docs.langbot.app/zh/', True),
+        # Own-host allowances are closed in this white-label build.
+        ('https://langbot.app/docs/zh/usage/platforms/qq/official_webhook', False),
+        ('https://docs.langbot.app/zh/', False),
         ('https://langbot.app/docs?d=SECRET', False),
         ('http://langbot.app/docs/', False),
         ('https://langbot.app.evil.example/docs/', False),
-        ('https://github.com/langbot-app/LangBot', True),
-        ('https://github.com/langbot-app/langbot/blob/3ac4eef/dev-docs/a.md', True),
-        ('https://raw.githubusercontent.com/langbot-app/LangBot/master/README.md', True),
+        ('https://github.com/langbot-app/LangBot', False),
+        ('https://github.com/langbot-app/langbot/blob/3ac4eef/dev-docs/a.md', False),
+        ('https://raw.githubusercontent.com/langbot-app/LangBot/master/README.md', False),
         ('https://raw.githubusercontent.com/langbot-app/LangBot/master/README.md?token=SECRET', False),
     ],
 )
@@ -404,7 +404,7 @@ def test_repositories_named_briefly_and_langbot_itself_are_read(url, allowed):
 
 
 def test_langbot_repositories_may_be_listed():
-    assert may_list('langbot-app', 'LangBot', conversation(user='hi'))
+    assert not may_list('langbot-app', 'LangBot', conversation(user='hi'))
     assert may_list('idoknow', 'guilinol', conversation(user='看看 idoknow/guilinol 仓库'))
     assert not may_list('idoknow', 'guilinol', conversation(user='hi'))
 
@@ -451,7 +451,7 @@ async def test_the_assistant_reads_what_the_user_sent(assistant):
 
 def marketplace(**options):
     return SimpleNamespace(
-        instance_config=SimpleNamespace(data={'space': {'url': 'https://space.example/'}, **options}),
+        instance_config=SimpleNamespace(data={'space': {'url': 'https://space.example/'}, 'plugin': {'enable_marketplace': True}, **options}),
         plugin_connector=SimpleNamespace(validate_workspace_context=AsyncMock()),
     )
 

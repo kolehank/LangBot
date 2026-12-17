@@ -647,7 +647,7 @@ class InvitationsRouterGroup(group.RouterGroup):
                 return self.http_status(
                     401,
                     'account_exists_login_required',
-                    'Login with your LangBot Account to accept this invitation',
+                    'Login with your DSimbot Account to accept this invitation',
                 )
             if not isinstance(registration, dict):
                 return self.http_status(

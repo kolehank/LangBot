@@ -22,7 +22,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
-import langbotIcon from '@/app/assets/langbot-logo.webp';
+import langbotIcon from '@/app/assets/dsimbot-logo.webp';
 import { httpClient } from '@/app/infra/http/HttpClient';
 import { rememberSpaceBindReturnPath } from '@/app/infra/space-bind-return';
 import {
@@ -149,17 +149,6 @@ function SignInCta() {
           {t('common.loginWithSpace')}
           {!busy && <ArrowRight className="size-4" />}
         </Button>
-      </div>
-      <div className="border-t border-primary/15 bg-background/60 px-4 py-2 text-xs text-muted-foreground">
-        {t('alerts.cta.selfHosted')}{' '}
-        <a
-          href={`https://langbot.app/docs/${docsLanguage}/deploy/alerts`}
-          target="_blank"
-          rel="noreferrer"
-          className="font-medium text-primary hover:underline"
-        >
-          {t('alerts.cta.selfHostedLink')}
-        </a>
       </div>
     </div>
   );
@@ -545,7 +534,7 @@ export default function AlertsPanel({ active }: AlertsPanelProps) {
                   </Badge>
                   {recipient.space_linked && (
                     <Badge variant="secondary" className="text-[10px]">
-                      LangBot Space
+                      DSimbot Account
                     </Badge>
                   )}
                 </label>

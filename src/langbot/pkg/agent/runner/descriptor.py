@@ -49,7 +49,7 @@ class RunnerDescriptor(pydantic.BaseModel):
     """Runner capabilities: streaming, tool_calling, knowledge_retrieval, etc."""
 
     permissions: RunnerPermissions = pydantic.Field(default_factory=RunnerPermissions)
-    """Requested LangBot resource permissions."""
+    """Requested DSimbot resource permissions."""
 
     raw_manifest: dict[str, typing.Any] = pydantic.Field(default_factory=dict)
     """Original manifest for reference"""

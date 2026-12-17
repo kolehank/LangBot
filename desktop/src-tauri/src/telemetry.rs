@@ -16,7 +16,9 @@ use tauri::{AppHandle, Manager};
 
 use crate::instance;
 
-const DEFAULT_ENDPOINT: &str = "https://space.langbot.app/api/v1/telemetry";
+const DEFAULT_ENDPOINT: &str = "";
+/// White-label build: launcher telemetry is closed.
+const EXTERNAL_TELEMETRY_ENABLED: bool = false;
 const MAX_ERROR_CHARS: usize = 2000;
 
 #[derive(Default, Serialize, Deserialize)]
@@ -59,7 +61,7 @@ fn env_disabled() -> bool {
 }
 
 pub fn enabled(app: &AppHandle) -> bool {
-    !env_disabled() && !load(app).disabled
+    EXTERNAL_TELEMETRY_ENABLED && !env_disabled() && !load(app).disabled
 }
 
 pub fn set_enabled(app: &AppHandle, on: bool) {
@@ -223,8 +225,11 @@ pub fn send(app: &AppHandle, event: Event) {
     if !enabled(app) {
         return;
     }
-    let body = payload(app, &event);
     let endpoint = std::env::var("LANGBOT_DESKTOP_TELEMETRY_URL").unwrap_or_else(|_| DEFAULT_ENDPOINT.to_string());
+    if endpoint.is_empty() {
+        return;
+    }
+    let body = payload(app, &event);
     std::thread::spawn(move || {
         let agent = ureq::AgentBuilder::new().timeout(Duration::from_secs(8)).build();
         let _ = agent

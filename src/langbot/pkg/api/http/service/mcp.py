@@ -201,7 +201,7 @@ class MCPService:
             expected_generation=generation,
         )
         if binding.instance_uuid != instance_uuid:
-            raise ValueError('MCP execution context belongs to another LangBot instance')
+            raise ValueError('MCP execution context belongs to another DSimbot instance')
         return ExecutionContext(
             instance_uuid=instance_uuid,
             workspace_uuid=workspace_uuid,

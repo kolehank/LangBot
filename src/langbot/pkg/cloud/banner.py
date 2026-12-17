@@ -16,8 +16,8 @@ from typing import Any
 SUPPORTED_LEVELS = ('info', 'warning', 'maintenance')
 
 DEFAULT_LEVEL = 'info'
-DEFAULT_DEDICATED_URL = 'https://space.langbot.app/cloud?environment=dedicated'
-DEFAULT_REPOSITORY_URL = 'https://github.com/langbot-app/LangBot'
+DEFAULT_DEDICATED_URL = ''
+DEFAULT_REPOSITORY_URL = ''
 
 # Copy is rendered as text, never as markup, so only the length is bounded.
 MAX_CONTENT_CHARS = 600

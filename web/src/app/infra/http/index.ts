@@ -72,16 +72,18 @@ export const httpClient = backendClient;
 
 // 创建云服务客户端实例（初始化时使用默认 URL）
 export const cloudServiceClient = new CloudServiceClient(
-  'https://space.langbot.app',
+  '',
   () => systemInfo.version,
 );
 
 // 应用启动时自动初始化系统信息
-if (typeof window !== 'undefined' && systemInfo.cloud_service_url === '') {
+let systemInfoLoaded = false;
+if (typeof window !== 'undefined' && !systemInfoLoaded) {
   backendClient
     .getSystemInfo()
     .then((info) => {
       Object.assign(systemInfo, info);
+      systemInfoLoaded = true;
       cloudServiceClient.updateBaseURL(info.cloud_service_url);
     })
     .catch((error) => {
@@ -94,9 +96,10 @@ if (typeof window !== 'undefined' && systemInfo.cloud_service_url === '') {
  * 如果 cloud service URL 尚未初始化，会自动从后端获取
  */
 export const getCloudServiceClient = async (): Promise<CloudServiceClient> => {
-  if (systemInfo.cloud_service_url === '') {
+  if (!systemInfoLoaded) {
     try {
       Object.assign(systemInfo, await backendClient.getSystemInfo());
+      systemInfoLoaded = true;
       // 更新 cloud service client 的 baseURL
       cloudServiceClient.updateBaseURL(systemInfo.cloud_service_url);
     } catch (error) {
@@ -124,6 +127,7 @@ export const initializeSystemInfo = async (options?: {
 }): Promise<void> => {
   try {
     Object.assign(systemInfo, await backendClient.getSystemInfo());
+    systemInfoLoaded = true;
     cloudServiceClient.updateBaseURL(systemInfo.cloud_service_url);
   } catch (error) {
     console.error('Failed to initialize system info:', error);

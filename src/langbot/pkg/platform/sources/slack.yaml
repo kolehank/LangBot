@@ -25,9 +25,9 @@ spec:
     - popular
     - global
   help_links:
-    zh: https://langbot.app/docs/zh/usage/platforms/slack
-    en: https://langbot.app/docs/en/usage/platforms/slack
-    ja: https://langbot.app/docs/ja/usage/platforms/slack
+    zh: ''
+    en: ''
+    ja: ''
   config:
     - name: quick_setup
       label: {en_US: Quick Slack setup, zh_Hans: Slack 快速配置, zh_Hant: Slack 快速設定, ja_JP: Slack クイック設定}

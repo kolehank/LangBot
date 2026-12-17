@@ -1128,7 +1128,7 @@ class WorkflowService:
                     model.status == 'running',
                     sqlalchemy.func.coalesce(model.last_wait_at, model.started_at) < cutoff,
                 )
-                .values(status='failed', error='The run stopped with its LangBot process', finished_at=_utcnow())
+                .values(status='failed', error='The run stopped with its DSimbot process', finished_at=_utcnow())
             )
         return int(getattr(result, 'rowcount', 0) or 0)
 

@@ -50,7 +50,7 @@ export default {
   details: 'Detalhes da migração',
   notices: {
     customRunner:
-      'Runners personalizados legados precisam ser reescritos como runners de plugin antes de serem vinculados. Consulte a documentação de plugins: https://langbot.app/docs/en/plugin/dev/tutor',
+      'Runners personalizados legados precisam ser reescritos como runners de plugin antes de serem vinculados. Consulte a documentação de plugins: ',
     fieldDropped:
       'Campos ou seções legados não reconhecidos foram removidos da configuração ativa; os valores originais são mantidos no backup da migração.',
     valueRepaired:

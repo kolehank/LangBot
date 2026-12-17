@@ -225,7 +225,7 @@ class EmbedRouterGroup(group.RouterGroup):
 
         @self.route('/logo', methods=['GET'], auth_type=group.AuthType.NONE)
         async def serve_logo() -> quart.Response:
-            """Serve the LangBot logo for the embed widget."""
+            """Serve the DSimbot logo for the embed widget."""
             try:
                 logo_data = _get_logo_bytes()
             except FileNotFoundError:

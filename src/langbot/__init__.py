@@ -1,4 +1,4 @@
-"""LangBot - Production-grade platform for building agentic IM bots"""
+"""DSimbot - Production-grade platform for building agentic IM bots"""
 
 from importlib.metadata import version
 

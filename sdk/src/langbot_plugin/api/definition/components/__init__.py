@@ -1,4 +1,4 @@
-"""Components for LangBot plugins."""
+"""Components for DSimbot plugins."""
 
 from langbot_plugin.api.definition.components.base import BaseComponent
 from langbot_plugin.api.definition.components.command.command import Command

@@ -555,7 +555,7 @@ async def test_build_resource_context_for_query_uses_only_bound_attached_text_re
             mcp_types.TextResourceContents(
                 uri='file:///README.md',
                 mimeType='text/markdown',
-                text='LangBot MCP resource context',
+                text='DSimbot MCP resource context',
             )
         ]
     )
@@ -585,7 +585,7 @@ async def test_build_resource_context_for_query_uses_only_bound_attached_text_re
 
     assert '<mcp_resource ' in context
     assert 'server="docs"' in context
-    assert 'LangBot MCP resource context' in context
+    assert 'DSimbot MCP resource context' in context
     assert 'must not be injected' not in context
     assert query.variables[MCP_RESOURCE_CONTEXT_QUERY_KEY]['resource_count'] == 1
     docs.session.read_resource.assert_awaited_once()

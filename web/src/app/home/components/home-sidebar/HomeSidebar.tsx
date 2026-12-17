@@ -9,7 +9,7 @@ import {
 import { SidebarChildVO } from '@/app/home/components/home-sidebar/HomeSidebarChild';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { sidebarConfigList } from '@/app/home/components/home-sidebar/sidbarConfigList';
-import langbotIcon from '@/app/assets/langbot-logo.webp';
+import langbotIcon from '@/app/assets/dsimbot-logo.webp';
 import { systemInfo, httpClient } from '@/app/infra/http/HttpClient';
 import {
   clearUserInfo,
@@ -79,6 +79,7 @@ const CloudPlansDialog = lazy(
   () => import('@/app/home/components/workspace-settings/CloudPlansDialog'),
 );
 import NewVersionDialog from '@/app/home/components/new-version-dialog/NewVersionDialog';
+import { BRAND_NAME, EXTERNAL_SERVICES_ENABLED } from '@/app/infra/brand';
 import SettingsDialog, {
   SettingsSection,
   SETTINGS_ACTION_BY_SECTION,
@@ -2039,9 +2040,9 @@ export default function HomeSidebar({
     // Cloud edition is updated centrally by the operator, so end users should
     // not see a "new version available" prompt in the sidebar. Skip the GitHub
     // release check entirely for edition=cloud.
-    if (systemInfo?.edition !== 'cloud') {
+    if (EXTERNAL_SERVICES_ENABLED && systemInfo?.edition !== 'cloud') {
       const currentVersion = systemInfo?.version;
-      // Release notes come from the curated changelog on langbot.app. The
+      // Release notes come from the configured changelog feed. The
       // Space-cached GitHub releases are only a fallback when that feed is
       // unreachable, so the update prompt keeps working.
       fetchLangBotChangelog()
@@ -2054,7 +2055,7 @@ export default function HomeSidebar({
         })
         .catch((changelogError) => {
           console.warn(
-            'Failed to fetch langbot.app changelog, falling back to GitHub releases:',
+            'Failed to fetch the changelog feed, falling back to GitHub releases:',
             changelogError,
           );
           return getCloudServiceClientSync()
@@ -2079,14 +2080,6 @@ export default function HomeSidebar({
         });
     }
 
-    getCloudServiceClientSync()
-      .getGitHubRepoInfo()
-      .then((info) => {
-        if (info?.repo?.stargazers_count != null) {
-          setStarCount(info.repo.stargazers_count);
-        }
-      })
-      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -2213,7 +2206,7 @@ export default function HomeSidebar({
                       <span className="relative shrink-0">
                         <img
                           src={langbotIcon}
-                          alt="LangBot"
+                          alt="DSimbot"
                           className="size-8 rounded-lg"
                         />
                         {hasNewVersion && (
@@ -2235,7 +2228,7 @@ export default function HomeSidebar({
                           )}
                         </div>
                         <span className="truncate text-xs text-muted-foreground">
-                          LangBot{' '}
+                          {BRAND_NAME}{' '}
                           {systemInfo?.edition === 'cloud'
                             ? t('sidebar.editionCloud')
                             : t('sidebar.editionCommunity')}
@@ -2289,16 +2282,16 @@ export default function HomeSidebar({
                 <SidebarMenuButton
                   size="lg"
                   className="cursor-default hover:bg-transparent active:bg-transparent"
-                  tooltip="LangBot"
+                  tooltip={BRAND_NAME}
                 >
                   <img
                     src={langbotIcon}
-                    alt="LangBot"
+                    alt="DSimbot"
                     className="size-8 rounded-lg"
                   />
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <div className="flex items-center gap-1.5">
-                      <span className="truncate font-semibold">LangBot</span>
+                      <span className="truncate font-semibold">{BRAND_NAME}</span>
                       <Badge
                         variant="secondary"
                         className={`shrink-0 px-1 py-0 h-3.5 text-[0.55rem] font-medium ${
@@ -2558,71 +2551,6 @@ export default function HomeSidebar({
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
 
-                  {/* External links */}
-                  <DropdownMenuGroup>
-                    <DropdownMenuItem
-                      onClick={() => {
-                        const language =
-                          localStorage.getItem('langbot_language');
-                        if (language === 'zh-Hans' || language === 'zh-Hant') {
-                          window.open(
-                            'https://langbot.app/docs/zh/insight/guide',
-                            '_blank',
-                          );
-                        } else {
-                          window.open(
-                            'https://langbot.app/docs/en/insight/guide',
-                            '_blank',
-                          );
-                        }
-                      }}
-                    >
-                      <CircleHelp />
-                      {t('common.helpDocs')}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => {
-                        setUserMenuOpen(false);
-                        setFeedbackOpen(true);
-                      }}
-                    >
-                      <Lightbulb />
-                      {t('common.featureRequest')}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => {
-                        window.open(
-                          'https://github.com/langbot-app/LangBot',
-                          '_blank',
-                        );
-                      }}
-                    >
-                      <Star
-                        className={cn(
-                          'text-yellow-500',
-                          userMenuOpen && 'animate-twinkle',
-                        )}
-                      />
-                      <span className="flex-1">{t('common.starOnGitHub')}</span>
-                      {starCount != null && (
-                        <Badge variant="secondary" className="ml-auto text-xs">
-                          {starCount >= 1000
-                            ? `${(starCount / 1000).toFixed(1)}k`
-                            : starCount}
-                        </Badge>
-                      )}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => {
-                        window.open('https://discord.gg/wdNEHETs87', '_blank');
-                      }}
-                    >
-                      <DiscordIcon className="text-[#5865F2]" />
-                      {t('common.joinDiscord')}
-                    </DropdownMenuItem>
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator />
-
                   {/* Logout */}
                   <DropdownMenuItem onClick={() => handleLogout()}>
                     <LogOut />
@@ -2648,7 +2576,7 @@ export default function HomeSidebar({
         </DialogContent>
       </Dialog>
 
-      {currentWorkspace && (
+      {EXTERNAL_SERVICES_ENABLED && currentWorkspace && (
         <Suspense fallback={null}>
           <CloudPlansDialog
             open={cloudPlansOpen}

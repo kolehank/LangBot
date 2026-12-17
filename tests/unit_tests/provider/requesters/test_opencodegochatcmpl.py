@@ -80,7 +80,7 @@ async def test_opencode_go_routes_through_litellm_with_session(mock_app_for_mode
         assert kwargs['api_base'] == BASE_URL
         assert kwargs['api_key'] == 'oc_sk_test'
         headers = kwargs['extra_headers']
-        assert headers['User-Agent'] == 'LangBot/' + langbot.__version__
+        assert headers['User-Agent'] == 'DSimbot/' + langbot.__version__
         assert headers['x-opencode-session'].startswith('lb-')
     finally:
         await adapter.aclose()

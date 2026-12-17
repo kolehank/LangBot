@@ -221,7 +221,6 @@ async def test_headers_and_sdk_retry_ownership():
     assert args['extra_headers'] == {
         'x-openrouter-title': 'Custom app',
         'x-other': 'keep',
-        'HTTP-Referer': 'https://langbot.app',
         'x-session-id': 'lb-opaque',
     }
 

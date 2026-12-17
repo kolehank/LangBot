@@ -25,9 +25,9 @@ spec:
     - popular
     - global
   help_links:
-    zh: https://langbot.app/docs/zh/usage/platforms/discord
-    en: https://langbot.app/docs/en/usage/platforms/discord
-    ja: https://langbot.app/docs/ja/usage/platforms/discord
+    zh: ''
+    en: ''
+    ja: ''
   config:
     - name: client_id
       label:

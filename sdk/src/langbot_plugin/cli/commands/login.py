@@ -35,7 +35,7 @@ def login_process(token: str | None = None) -> None:
         return
 
     """
-    Implement LangBot CLI login process
+    Implement DSimbot CLI login process
 
     Process:
     1. Generate device code

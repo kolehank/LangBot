@@ -17,9 +17,9 @@ spec:
     - popular
     - protocol
   help_links:
-    zh: https://langbot.app/docs/zh/usage/platforms/qq/aiocqhttp/napcat
-    en: https://langbot.app/docs/en/usage/platforms/qq/aiocqhttp/napcat
-    ja: https://langbot.app/docs/ja/usage/platforms/qq/aiocqhttp/napcat
+    zh: ''
+    en: ''
+    ja: ''
   config:
     - name: host
       label:

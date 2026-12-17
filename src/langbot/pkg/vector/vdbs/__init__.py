@@ -1,1 +1,1 @@
-"""Vector database implementations for LangBot."""
+"""Vector database implementations for DSimbot."""

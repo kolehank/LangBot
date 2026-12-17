@@ -26,10 +26,13 @@ class VersionManager:
 
     async def get_release_list(self) -> list:
         """Fetch release list from Space API (cached GitHub releases)."""
+        space_url = str(getattr(self.ap, 'instance_config', None).data.get('space', {}).get('url', '') or '').rstrip('/')
+        if not space_url:
+            return []
         try:
             rls_list_resp = await asyncio.to_thread(
                 requests.get,
-                'https://space.langbot.app/api/v1/dist/info/releases',
+                f'{space_url}/api/v1/dist/info/releases',
                 proxies=self.ap.proxy_mgr.get_forward_proxies(),
                 timeout=10,
             )
@@ -80,7 +83,7 @@ class VersionManager:
         try:
             if await self.is_new_version_available():
                 return (
-                    'New version available. Update guide: https://langbot.app/docs/en/deploy/update',
+                    'New version available.',
                     logging.INFO,
                 )
         except Exception as e:

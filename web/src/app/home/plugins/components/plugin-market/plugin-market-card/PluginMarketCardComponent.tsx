@@ -50,7 +50,7 @@ export default function PluginMarketCardComponent({
   const [likeCount, setLikeCount] = useState(cardVO.likeCount);
   const [isLiking, setIsLiking] = useState(false);
 
-  const pluginDetailUrl = `https://space.langbot.app/market/${cardVO.author}/${cardVO.pluginName}`;
+  const pluginDetailUrl = '';
 
   const isDeprecated = (() => {
     if (!cardVO.components) return false;
@@ -320,7 +320,7 @@ export default function PluginMarketCardComponent({
               className="h-7 w-7 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
               onClick={(e) => {
                 e.stopPropagation();
-                window.open(pluginDetailUrl, '_blank');
+                if (pluginDetailUrl) window.open(pluginDetailUrl, '_blank');
               }}
             >
               <ExternalLink className="h-4 w-4" />

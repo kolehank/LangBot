@@ -60,9 +60,9 @@ const viVN = {
     dedicated: {
       title: 'Môi trường riêng',
       description:
-        'Cần môi trường của riêng bạn? Đăng ký môi trường riêng trên LangBot Space.',
+        'Cần môi trường của riêng bạn? Đăng ký môi trường riêng trên DSimbot Space.',
       isolated:
-        'Phiên bản LangBot riêng, cơ sở dữ liệu và lưu trữ tách biệt với không gian khác',
+        'Phiên bản DSimbot riêng, cơ sở dữ liệu và lưu trữ tách biệt với không gian khác',
       publicUrl: 'Có URL công khai riêng, xử lý tin nhắn 24/7',
       business: 'Phù hợp cho vận hành chính thức và lâu dài',
       cta: 'Xem gói môi trường riêng',
@@ -134,7 +134,7 @@ const viVN = {
     credits: '{{count}} tín dụng mỗi tháng',
     creditsLabel: 'Tín dụng',
     creditsHelp:
-      'Cấp vào mỗi tháng đăng ký, kể cả gói năm. Tín dụng dùng cho LangBot Models, tìm kiếm web và sandbox đám mây của nền tảng. Khi hết, hãy nạp thêm trên LangBot Space hoặc chuyển sang nhà cung cấp mô hình của bạn.',
+      'Cấp vào mỗi tháng đăng ký, kể cả gói năm. Tín dụng dùng cho DSimbot Models, tìm kiếm web và sandbox đám mây của nền tảng. Khi hết, hãy nạp thêm trên DSimbot Space hoặc chuyển sang nhà cung cấp mô hình của bạn.',
     platforms: 'Hỗ trợ nền tảng phổ biến',
     excludedPlatforms: 'Không hỗ trợ: {{platforms}}',
     allPlatforms: 'Tất cả nền tảng hiện có',
@@ -150,10 +150,10 @@ const viVN = {
   workspaceSandbox: {
     boxDisabled: 'Box đang tắt',
     enableHint:
-      'Để dùng Box, hãy nhờ quản trị viên đặt box.enabled thành true trong data/config.yaml rồi khởi động lại LangBot.',
+      'Để dùng Box, hãy nhờ quản trị viên đặt box.enabled thành true trong data/config.yaml rồi khởi động lại DSimbot.',
     noneDetected: 'Không phát hiện môi trường thực thi nào',
     runtimeHint:
-      'Box đã bật. Hãy kiểm tra xem Box Runtime có đang chạy và kết nối với LangBot không rồi thử lại.',
+      'Box đã bật. Hãy kiểm tra xem Box Runtime có đang chạy và kết nối với DSimbot không rồi thử lại.',
     cloudHint: 'Hãy thử lại sau hoặc liên hệ với quản trị viên nền tảng.',
     available: 'Khả dụng',
     activeBadge: 'Đang dùng',
@@ -172,7 +172,7 @@ const viVN = {
       nsjail: 'Cô lập nhân nhẹ',
       opensandbox: 'Sandbox container từ xa',
       platform:
-        'Do LangBot lưu trữ, tính phí theo giây từ tín dụng của không gian làm việc',
+        'Do DSimbot lưu trữ, tính phí theo giây từ tín dụng của không gian làm việc',
       e2bWorkspace:
         'Dùng tài khoản E2B của riêng bạn; không tiêu tốn tín dụng nền tảng',
     },
@@ -398,7 +398,7 @@ const viVN = {
       'Mỗi cuộc hội thoại với trợ lý được lưu cùng mọi bước: lời gọi mô hình, lời gọi công cụ, thời gian và phản hồi, để có thể xem lại và cải thiện trợ lý.',
     localOnly:
       'Bản ghi được lưu trong cơ sở dữ liệu của phiên bản này và không bao giờ được tải lên. Đo lường sản phẩm chỉ đếm số lần sử dụng, không kèm nội dung.',
-    cloudUse: 'LangBot Cloud có thể dùng các bản ghi này để cải thiện trợ lý.',
+    cloudUse: 'DSimbot Cloud có thể dùng các bản ghi này để cải thiện trợ lý.',
     keep: 'Lưu trong',
     forever: 'Đến khi bị xóa',
     days: '{{count}} ngày',
@@ -436,11 +436,11 @@ const viVN = {
       description:
         'Dịch vụ mà trợ lý, Agent và quy trình làm việc dùng để tìm kiếm web',
       provider: 'Dịch vụ tìm kiếm',
-      space: 'LangBot Space',
+      space: 'DSimbot Space',
       deepseek: 'DeepSeek',
-      spaceHelp: 'Cần tài khoản LangBot; mỗi lần tìm kiếm sẽ trừ tín dụng',
+      spaceHelp: 'Cần tài khoản DSimbot; mỗi lần tìm kiếm sẽ trừ tín dụng',
       deepseekHelp:
-        'Dùng API key DeepSeek riêng của không gian làm việc; không trừ tín dụng LangBot',
+        'Dùng API key DeepSeek riêng của không gian làm việc; không trừ tín dụng DSimbot',
       apiKey: 'API key',
       apiKeyHelp: 'API key nền tảng DeepSeek của bạn',
       apiKeySaved: 'Đã lưu một key; nhập key mới sẽ thay thế key đó',
@@ -458,15 +458,15 @@ const viVN = {
         'Dịch vụ mà tính năng chuyển đổi tin nhắn của bot, quy trình làm việc và plugin dùng để chuyển văn bản hoặc HTML thành hình ảnh',
       provider: 'Dịch vụ kết xuất',
       auto: 'Tự động',
-      space: 'LangBot Space',
+      space: 'DSimbot Space',
       custom: 'Tự triển khai',
       off: 'Tắt',
       autoHelp:
-        'Dùng trình kết xuất của phiên bản nếu đã cấu hình, nếu không thì dùng Space khi đã đăng nhập tài khoản LangBot',
+        'Dùng trình kết xuất của phiên bản nếu đã cấu hình, nếu không thì dùng Space khi đã đăng nhập tài khoản DSimbot',
       spaceHelp:
-        'Kết xuất qua cổng LangBot Models; mỗi ảnh trừ 0,01 tín dụng và cần tài khoản LangBot',
+        'Kết xuất qua cổng DSimbot Models; mỗi ảnh trừ 0,01 tín dụng và cần tài khoản DSimbot',
       customHelp:
-        'Dùng langbot-renderer do bạn tự triển khai, ví dụ dịch vụ khởi động bằng docker compose --profile all',
+        'Dùng renderer do bạn tự triển khai, ví dụ dịch vụ khởi động bằng docker compose --profile all',
       offHelp:
         'Không dùng dịch vụ kết xuất: chuyển văn bản thành ảnh dùng cách vẽ tích hợp, không kết xuất được HTML',
       url: 'URL dịch vụ',
@@ -484,8 +484,8 @@ const viVN = {
       testFailed: 'Kiểm tra thất bại',
       errors: {
         needsAccount:
-          'Hãy đăng nhập tài khoản LangBot trong mục Tài khoản để kết xuất bằng Space',
-        noCredits: 'Tài khoản LangBot không đủ tín dụng',
+          'Hãy đăng nhập tài khoản DSimbot trong mục Tài khoản để kết xuất bằng Space',
+        noCredits: 'Tài khoản DSimbot không đủ tín dụng',
         unavailable:
           'Dịch vụ kết xuất hiện không khả dụng; hãy kiểm tra URL hoặc thử lại sau',
         unauthorized: 'Dịch vụ kết xuất đã từ chối token truy cập',
@@ -526,9 +526,9 @@ const viVN = {
     ignored: 'Đã bỏ qua',
   },
   githubStarPrompt: {
-    title: 'LangBot đã xử lý {{total}} sự kiện cho bạn',
+    title: 'DSimbot đã xử lý {{total}} sự kiện cho bạn',
     description:
-      'Nếu LangBot hữu ích với bạn, hãy tặng một Star trên GitHub để nhiều người biết đến hơn.',
+      'Nếu DSimbot hữu ích với bạn, hãy tặng một Star trên GitHub để nhiều người biết đến hơn.',
     later: 'Để sau',
     star: 'Gắn sao',
     close: 'Đóng',
@@ -655,7 +655,7 @@ const viVN = {
       added: 'Mới',
       changed: 'Đã sửa',
       removed: 'Đã xóa',
-      operations: 'Dùng thao tác LangBot: {{names}}',
+      operations: 'Dùng thao tác DSimbot: {{names}}',
       revising: 'Có chỗ cần sửa, đang chỉnh',
     },
     args: {
@@ -684,8 +684,8 @@ const viVN = {
     stopped:
       'Đã dừng. Công cụ có thể đã thực hiện thay đổi. Kiểm tra tài nguyên trước khi thử lại.',
     setupRequired:
-      'Đăng nhập bằng tài khoản LangBot hoặc cấu hình mô hình để bắt đầu sử dụng trợ lý không gian làm việc.',
-    loginAccount: 'Đăng nhập LangBot Account',
+      'Đăng nhập bằng tài khoản DSimbot hoặc cấu hình mô hình để bắt đầu sử dụng trợ lý không gian làm việc.',
+    loginAccount: 'Đăng nhập DSimbot Account',
     configureModels: 'Cấu hình mô hình',
     providerCheckFailed: 'Không thể kiểm tra nhà cung cấp. Vui lòng thử lại.',
     retrySetup: 'Thử lại',
@@ -787,10 +787,10 @@ const viVN = {
     modelQuotaExceeded:
       'Mô hình đã chọn không đủ hạn mức. Nạp thêm tín dụng hoặc đổi mô hình và thử lại.',
     quotaTitle: 'Không đủ tín dụng',
-    quotaLangBotModels:
-      'Tín dụng LangBot Models đã hết trước khi yêu cầu này hoàn tất. Nạp thêm để tiếp tục, hoặc chuyển sang mô hình của riêng bạn.',
-    quotaLangBotModelsMember:
-      'Tín dụng LangBot Models đã hết trước khi yêu cầu này hoàn tất. Tín dụng được tính vào tài khoản LangBot của chủ sở hữu không gian làm việc. Hãy nhờ chủ sở hữu nạp thêm, hoặc chuyển sang mô hình khác.',
+    quotaDSimbotModels:
+      'Tín dụng DSimbot Models đã hết trước khi yêu cầu này hoàn tất. Nạp thêm để tiếp tục, hoặc chuyển sang mô hình của riêng bạn.',
+    quotaDSimbotModelsMember:
+      'Tín dụng DSimbot Models đã hết trước khi yêu cầu này hoàn tất. Tín dụng được tính vào tài khoản DSimbot của chủ sở hữu không gian làm việc. Hãy nhờ chủ sở hữu nạp thêm, hoặc chuyển sang mô hình khác.',
     quotaOwnModel:
       'Nhà cung cấp của mô hình đã chọn báo không đủ hạn mức. Hãy kiểm tra số dư với nhà cung cấp đó, hoặc chuyển sang mô hình khác.',
     quotaTopUp: 'Nạp thêm',
@@ -827,7 +827,7 @@ const viVN = {
       bots: {
         title: 'Kết nối nền tảng trò chuyện',
         description:
-          'Kết nối LangBot với nền tảng trò chuyện và quản lý từng kết nối bot.',
+          'Kết nối DSimbot với nền tảng trò chuyện và quản lý từng kết nối bot.',
       },
       pipelines: {
         title: 'Cấu hình bộ xử lý',
@@ -852,12 +852,12 @@ const viVN = {
       models: {
         title: 'Cấu hình mô hình',
         description:
-          'Cấu hình nhà cung cấp và chọn mô hình ngôn ngữ, embedding cùng các mô hình khác cho LangBot.',
+          'Cấu hình nhà cung cấp và chọn mô hình ngôn ngữ, embedding cùng các mô hình khác cho DSimbot.',
       },
       'api-integration': {
         title: 'Cấu hình truy cập API',
         description:
-          'Tạo khóa API và cấu hình truy cập từ bên ngoài vào dịch vụ LangBot và MCP.',
+          'Tạo khóa API và cấu hình truy cập từ bên ngoài vào dịch vụ DSimbot và MCP.',
       },
     },
   },
@@ -1025,7 +1025,7 @@ const viVN = {
       events: {
         title: 'Thiết lập sự kiện và công cụ',
         description:
-          'Mở thẻ Sự kiện và công cụ để chọn sự kiện Agent nhận và các công cụ nền tảng hoặc LangBot được phép sử dụng.',
+          'Mở thẻ Sự kiện và công cụ để chọn sự kiện Agent nhận và các công cụ nền tảng hoặc DSimbot được phép sử dụng.',
       },
     },
     knowledge: {
@@ -1237,7 +1237,7 @@ const viVN = {
     },
     catchUp: 'Bù các lần chạy bị lỡ',
     catchUpHint:
-      'Nếu LangBot ngoại tuyến vào thời điểm đã lên lịch, hãy chạy một lần khi nó hoạt động trở lại.',
+      'Nếu DSimbot ngoại tuyến vào thời điểm đã lên lịch, hãy chạy một lần khi nó hoạt động trở lại.',
     catchUpOn: 'Chạy một lần khi trực tuyến trở lại',
     catchUpOff: 'Bỏ qua',
     when: {
@@ -1340,10 +1340,10 @@ const viVN = {
       task_concurrency_limit: 'Lần chạy trước vẫn đang chạy.',
       circuit_open:
         'Đã bỏ qua trong lúc nghỉ sau nhiều lần thất bại liên tiếp.',
-      misfire_grace_exceeded: 'LangBot không chạy vào thời điểm đã lên lịch.',
+      misfire_grace_exceeded: 'DSimbot không chạy vào thời điểm đã lên lịch.',
       user_cancelled: 'Đã dừng bởi một thành viên.',
-      host_lease_expired: 'LangBot đã khởi động lại khi tác vụ này đang chạy.',
-      host_shutdown: 'LangBot đã tắt khi tác vụ này đang chạy.',
+      host_lease_expired: 'DSimbot đã khởi động lại khi tác vụ này đang chạy.',
+      host_shutdown: 'DSimbot đã tắt khi tác vụ này đang chạy.',
       timeout: 'Mất nhiều thời gian hơn thời gian chờ.',
       executor_error: 'Đã xảy ra lỗi không mong đợi.',
       executor_unavailable:
@@ -1439,13 +1439,13 @@ const viVN = {
     integration: 'Tích hợp',
     email: 'Email',
     password: 'Mật khẩu',
-    welcome: 'Chào mừng trở lại LangBot 👋',
+    welcome: 'Chào mừng trở lại DSimbot 👋',
     continueToLogin: 'Đăng nhập để tiếp tục',
     loginSuccess: 'Đăng nhập thành công',
     loginFailed: 'Đăng nhập thất bại, vui lòng kiểm tra email và mật khẩu',
     loginLoadError: 'Không thể kết nối đến máy chủ',
     loginLoadErrorDesc:
-      'Không thể kết nối đến máy chủ LangBot. Vui lòng đảm bảo dịch vụ đang chạy và thử lại.',
+      'Không thể kết nối đến máy chủ DSimbot. Vui lòng đảm bảo dịch vụ đang chạy và thử lại.',
     retry: 'Thử lại',
     showSecret: 'Hiện thông tin bí mật',
     hideSecret: 'Ẩn thông tin bí mật',
@@ -1503,11 +1503,11 @@ const viVN = {
     and: 'và',
     dataCollectionPolicy: 'Chính sách thu thập dữ liệu',
     dataCollectionPolicyUrl:
-      'https://langbot.app/docs/en/insight/data-collection-policy',
+      '',
     loading: 'Đang tải...',
     fieldRequired: 'Trường này là bắt buộc',
     or: 'hoặc',
-    loginWithSpace: 'Đăng nhập bằng tài khoản LangBot',
+    loginWithSpace: 'Đăng nhập bằng tài khoản DSimbot',
     spaceLoginRecommended:
       'Khuyến nghị: Sử dụng API mô hình ổn định chính thức và dịch vụ đám mây',
     loginLocal: 'Đăng nhập với tài khoản cục bộ',
@@ -1527,31 +1527,31 @@ const viVN = {
     useTotpCode: 'Dùng mã từ ứng dụng xác thực',
     totpInvalidCode: 'Mã không hợp lệ hoặc đã được dùng, vui lòng thử lại',
     totpVerifyFailed: 'Xác minh hai bước thất bại, vui lòng thử lại',
-    spaceLoginTitle: 'Đăng nhập bằng tài khoản LangBot',
+    spaceLoginTitle: 'Đăng nhập bằng tài khoản DSimbot',
     spaceLoginDescription:
       'Quét mã QR hoặc truy cập liên kết bên dưới để ủy quyền',
     spaceLoginUserCode: 'Mã của bạn',
     spaceLoginExpires: 'Mã hết hạn sau {{seconds}} giây',
     spaceLoginWaiting: 'Đang chờ ủy quyền...',
     spaceLoginSuccess: 'Ủy quyền thành công',
-    spaceLoginFailed: 'Đăng nhập bằng tài khoản LangBot thất bại',
+    spaceLoginFailed: 'Đăng nhập bằng tài khoản DSimbot thất bại',
     spaceLoginExpired: 'Mã ủy quyền đã hết hạn, vui lòng thử lại',
     spaceLoginCancel: 'Hủy',
     spaceLoginVisitLink: 'Truy cập liên kết',
-    spaceLoginProcessing: 'Đang đăng nhập bằng tài khoản LangBot',
+    spaceLoginProcessing: 'Đang đăng nhập bằng tài khoản DSimbot',
     spaceLoginProcessingDescription:
       'Vui lòng chờ trong khi chúng tôi hoàn tất đăng nhập...',
-    spaceLoginSuccessDescription: 'Đang chuyển hướng đến LangBot...',
-    desktopHandoffTitle: 'Đã đăng nhập LangBot Desktop',
+    spaceLoginSuccessDescription: 'Đang chuyển hướng đến DSimbot...',
+    desktopHandoffTitle: 'Đã đăng nhập DSimbot Desktop',
     desktopHandoffDescription:
-      'Bạn có thể đóng trang này và quay lại LangBot Desktop.',
-    desktopLauncherOpening: 'Đang mở LangBot...',
+      'Bạn có thể đóng trang này và quay lại DSimbot Desktop.',
+    desktopLauncherOpening: 'Đang mở DSimbot...',
     spaceLoginError: 'Đăng nhập thất bại',
     spaceLoginNoCode: 'Thiếu mã ủy quyền',
     backToLogin: 'Quay lại đăng nhập',
     backToHome: 'Quay lại trang chủ',
     spaceAccountCannotChangePassword:
-      'Tài khoản LangBot không thể đổi mật khẩu tại đây',
+      'Tài khoản DSimbot không thể đổi mật khẩu tại đây',
     theme: 'Giao diện',
     changePassword: 'Đổi mật khẩu',
     currentPassword: 'Mật khẩu hiện tại',
@@ -1585,10 +1585,10 @@ const viVN = {
     apiKeyCopied: 'Đã sao chép khóa API vào clipboard',
     noApiKeys: 'Chưa cấu hình khóa API nào',
     apiKeyHint:
-      'Khóa API cho phép các hệ thống bên ngoài truy cập API dịch vụ LangBot',
+      'Khóa API cho phép các hệ thống bên ngoài truy cập API dịch vụ DSimbot',
     mcpTab: 'MCP',
     mcpHint:
-      'LangBot cung cấp một máy chủ MCP (Model Context Protocol) để các AI agent có thể quản lý phiên bản này. Nó dùng cùng API key với Service API.',
+      'DSimbot cung cấp một máy chủ MCP (Model Context Protocol) để các AI agent có thể quản lý phiên bản này. Nó dùng cùng API key với Service API.',
     mcpEndpoint: 'MCP Endpoint',
     mcpAuthTitle: 'Xác thực',
     mcpAuthDesc:
@@ -1596,14 +1596,14 @@ const viVN = {
     mcpGlobalKeyNote:
       'Bạn cũng có thể đặt API key toàn cục trong config.yaml (api.global_api_key) để dùng mà không cần đăng nhập.',
     mcpClientConfigTitle: 'Ví dụ cấu hình MCP client',
-    cliTitle: 'LangBot CLI',
+    cliTitle: 'DSimbot CLI',
     cliHint:
       'Dùng công cụ dòng lệnh lbctl với API key để quản lý bot, pipeline, Agent, mô hình và cơ sở tri thức từ terminal. Cũng phù hợp cho các AI agent như Claude Code và Codex.',
-    cliDownload: 'Tải LangBot CLI',
+    cliDownload: 'Tải DSimbot CLI',
     cliQuickStartTitle: 'Bắt đầu nhanh',
     cliQuickStartDesc:
       'Sau khi cài lbctl, đặt một API key ở trên vào biến môi trường để kết nối tới phiên bản này:',
-    cliCreatedKeyHint: 'Bạn cũng có thể dùng key này với LangBot CLI (lbctl).',
+    cliCreatedKeyHint: 'Bạn cũng có thể dùng key này với DSimbot CLI (lbctl).',
     webhooks: 'Webhooks',
     createWebhook: 'Tạo Webhook',
     webhookName: 'Tên Webhook',
@@ -1617,7 +1617,7 @@ const viVN = {
     webhookUrlRequired: 'URL Webhook là bắt buộc',
     noWebhooks: 'Chưa cấu hình Webhook nào',
     webhookHint:
-      'Webhooks cho phép LangBot đẩy sự kiện tin nhắn cá nhân và nhóm đến các hệ thống bên ngoài',
+      'Webhooks cho phép DSimbot đẩy sự kiện tin nhắn cá nhân và nhóm đến các hệ thống bên ngoài',
     actions: 'Hành động',
     apiKeyCreatedMessage:
       'Vui lòng sao chép khóa API này, nếu nút không hoạt động, vui lòng sao chép thủ công.',
@@ -1747,9 +1747,9 @@ const viVN = {
     localProvider: 'Cục bộ',
     localProviderDescription: 'Các mô hình được cấu hình và quản lý cục bộ',
     spaceProviderDescription:
-      'Các mô hình được đồng bộ từ tài khoản LangBot của bạn',
+      'Các mô hình được đồng bộ từ tài khoản DSimbot của bạn',
     spaceDisabledForLocalAccount:
-      'Đăng nhập bằng tài khoản LangBot để sử dụng mô hình đám mây',
+      'Đăng nhập bằng tài khoản DSimbot để sử dụng mô hình đám mây',
     syncModels: 'Đồng bộ',
     syncSuccess:
       'Đồng bộ hoàn tất: {{created}} đã tạo, {{updated}} đã cập nhật',
@@ -1783,15 +1783,15 @@ const viVN = {
     requester: 'Loại nhà cung cấp',
     selectRequester: 'Chọn loại nhà cung cấp',
     searchProviders: 'Tìm kiếm nhà cung cấp...',
-    langbotModelsDescription: 'Mô hình đám mây được cung cấp bởi LangBot Space',
+    langbotModelsDescription: 'Mô hình đám mây được cung cấp bởi DSimbot Space',
     credits: 'Tín dụng',
-    loginWithSpace: 'Đăng nhập bằng tài khoản LangBot',
+    loginWithSpace: 'Đăng nhập bằng tài khoản DSimbot',
     loginToUseModels:
-      'Đăng nhập bằng tài khoản LangBot để sử dụng mô hình đám mây',
+      'Đăng nhập bằng tài khoản DSimbot để sử dụng mô hình đám mây',
     ownerMustBindSpace:
-      'Chủ sở hữu không gian làm việc phải kết nối LangBot Account để dùng LangBot Models.',
+      'Chủ sở hữu không gian làm việc phải kết nối DSimbot Account để dùng DSimbot Models.',
     usesOwnerSpaceBilling:
-      'Dùng thanh toán và tín dụng LangBot Account của chủ sở hữu không gian làm việc.',
+      'Dùng thanh toán và tín dụng DSimbot Account của chủ sở hữu không gian làm việc.',
     noModels: 'Chưa cấu hình mô hình nào',
     availability: {
       available: 'Khả dụng ở lần kiểm tra gần nhất',
@@ -1807,9 +1807,9 @@ const viVN = {
       output: 'Đầu ra: {{credits}} tín dụng',
       unavailable: 'Không tìm thấy giá. Mô hình có thể đã bị gỡ.',
     },
-    langbotModels: 'Mô hình LangBot',
+    langbotModels: 'Mô hình DSimbot',
     spaceTrialTooltip:
-      'Tín dụng dùng thử miễn phí đã sẵn sàng! Đăng nhập bằng tài khoản LangBot để dùng mô hình đám mây mà không cần cấu hình. Tín dụng cũng dùng được cho tìm kiếm web.',
+      'Tín dụng dùng thử miễn phí đã sẵn sàng! Đăng nhập bằng tài khoản DSimbot để dùng mô hình đám mây mà không cần cấu hình. Tín dụng cũng dùng được cho tìm kiếm web.',
     unlockModels: 'Đăng nhập để sử dụng',
     editProvider: 'Chỉnh sửa nhà cung cấp',
     addProvider: 'Thêm nhà cung cấp',
@@ -2133,7 +2133,7 @@ const viVN = {
       title: 'Lệnh hệ thống',
       entry: 'Lệnh hệ thống · {{enabled}}/{{total}}',
       description:
-        'Lệnh có sẵn trong LangBot, nhận diện theo tiền tố như lệnh plugin. Bật/tắt và chọn ai được dùng từng lệnh tại đây.',
+        'Lệnh có sẵn trong DSimbot, nhận diện theo tiền tố như lệnh plugin. Bật/tắt và chọn ai được dùng từng lệnh tại đây.',
       readOnly:
         'Lệnh hệ thống áp dụng cho cả bot; hãy sửa trong «Mặc định của bot».',
       admins: 'Quản trị viên',
@@ -2169,7 +2169,7 @@ const viVN = {
       openSettings: 'Mở cài đặt plugin',
       devDocsHint: 'Muốn tự viết plugin lệnh hoặc hook? Xem',
       devDocs: 'tài liệu phát triển plugin',
-      devDocsUrl: 'https://langbot.app/docs/en/plugin/dev/tutor',
+      devDocsUrl: '',
       tabDescription:
         'Thiết lập lệnh và plugin tại đây: lệnh chạy khi người dùng gửi tiền tố kèm tên lệnh; plugin cung cấp lệnh và hook sự kiện chat.',
       routeMode: 'Plugin của tuyến này',
@@ -2234,7 +2234,7 @@ const viVN = {
           'Gửi {{example}} trong nhóm là được, không cần @ bot. Danh sách truy cập, giới hạn tần suất và quyền lệnh vẫn áp dụng.',
         prefixHint:
           'Lệnh hệ thống và lệnh plugin dùng chung các tiền tố này, ví dụ {{example}}.',
-        systemHint: 'Lệnh có sẵn trong LangBot, như /help, /new và /stop.',
+        systemHint: 'Lệnh có sẵn trong DSimbot, như /help, /new và /stop.',
         pluginTitle: 'Lệnh plugin',
         pluginNone: 'Các plugin đã thêm không có lệnh.',
         pluginHint:
@@ -2315,7 +2315,7 @@ const viVN = {
     },
     pluginSubscriptions: {
       docs: 'Tài liệu phát triển bộ xử lý plugin',
-      docsUrl: 'https://langbot.app/docs/en/plugin/dev/components/runner',
+      docsUrl: '',
       incompleteEvents:
         'Bot hiện chỉ hỗ trợ một số sự kiện mà bộ xử lý theo dõi ({{events}}). Bộ xử lý có thể không hoạt động đầy đủ trong mọi trường hợp.',
       description:
@@ -2342,7 +2342,7 @@ const viVN = {
     errorReference: 'Mã lỗi: {{id}}',
     title: 'Bot',
     description:
-      'Tạo và quản lý Bot, là điểm kết nối của LangBot với các nền tảng khác nhau',
+      'Tạo và quản lý Bot, là điểm kết nối của DSimbot với các nền tảng khác nhau',
     createBot: 'Tạo Bot',
     selectFromSidebar: 'Chọn một Bot từ thanh bên',
     editBot: 'Chỉnh sửa Bot',
@@ -2357,10 +2357,10 @@ const viVN = {
       'Chọn phương thức kết nối được bộ chuyển đổi hỗ trợ.',
     connectionWebhook: 'Webhook',
     connectionWebhookDescription:
-      'Nền tảng gửi sự kiện đến URL do LangBot tạo.',
+      'Nền tảng gửi sự kiện đến URL do DSimbot tạo.',
     connectionPersistent: 'Kết nối liên tục',
     connectionPersistentDescription:
-      'LangBot duy trì kết nối socket hoặc luồng đi ra.',
+      'DSimbot duy trì kết nối socket hoặc luồng đi ra.',
     noAdaptersForConnectionMode:
       'Không có bộ chuyển đổi đã cài đặt nào hỗ trợ phương thức này.',
     defaultDescription: 'Một Bot',
@@ -2382,7 +2382,7 @@ const viVN = {
     legacyAdapterBadge: 'Cũ',
     communityMaintainedBadge: 'Cộng đồng',
     communityMaintainedHint:
-      'Do cộng đồng duy trì, không phải đội ngũ LangBot. Không nằm trong phạm vi kiểm thử chính thức.',
+      'Do cộng đồng duy trì, không phải đội ngũ DSimbot. Không nằm trong phạm vi kiểm thử chính thức.',
     legacyAdaptersHint:
       'Adapter cũ chủ yếu gửi và nhận tin nhắn, được giữ để tương thích với cấu hình bot hiện có.\nAdapter mới kết nối cùng nền tảng qua sự kiện, gồm tin nhắn và các yêu cầu kết bạn hoặc thay đổi nhóm được hỗ trợ, rồi chuyển đến bộ xử lý.\nƯu tiên bản mới khi tạo bot. Bot hiện có vẫn dùng được bản cũ. Khi chuyển đổi, kiểm tra kết nối và tuyến sự kiện; tài khoản nền tảng không được nâng cấp.',
     adapterConfig: 'Cấu hình Adapter',
@@ -2436,7 +2436,7 @@ const viVN = {
       commands: 'Lệnh plugin',
       processors: 'Bộ xử lý plugin',
       rulesDescription:
-        'Tuyến chuyển sự kiện tới các bộ xử lý LangBot bạn cấu hình (Agent, trò chuyện) để xử lý bằng AI. Các sự kiện không được lệnh plugin xử lý sẽ được so khớp theo thứ tự và tuyến khớp đầu tiên sẽ xử lý. Nếu chỉ muốn dùng plugin mà không dùng AI, hãy xóa hoặc tắt các tuyến.',
+        'Tuyến chuyển sự kiện tới các bộ xử lý DSimbot bạn cấu hình (Agent, trò chuyện) để xử lý bằng AI. Các sự kiện không được lệnh plugin xử lý sẽ được so khớp theo thứ tự và tuyến khớp đầu tiên sẽ xử lý. Nếu chỉ muốn dùng plugin mà không dùng AI, hãy xóa hoặc tắt các tuyến.',
       commandsDisabled:
         'Lệnh plugin đang tắt; tin nhắn đi thẳng tới các tuyến.',
     },
@@ -2567,7 +2567,7 @@ const viVN = {
     dryRunEventType: 'Loại sự kiện',
     dryRunSampleReady: 'Sự kiện mẫu đã sẵn sàng',
     dryRunSampleDescription:
-      'LangBot đã chuẩn bị dữ liệu mẫu cho {{event}}. Phần lớn kiểm tra tuyến có thể dùng ngay.',
+      'DSimbot đã chuẩn bị dữ liệu mẫu cho {{event}}. Phần lớn kiểm tra tuyến có thể dùng ngay.',
     dryRunEditPayload: 'Dữ liệu thử',
     dryRunHidePayload: 'Ẩn dữ liệu',
     dryRunPayload: 'Dữ liệu thử (JSON)',
@@ -2753,8 +2753,8 @@ const viVN = {
     webhookUrlHintEither:
       'Sử dụng một trong hai URL trên trong cấu hình nền tảng của bạn',
     webhookSaasHint:
-      'Webhook yêu cầu một tên miền có thể truy cập công khai. LangBot Cloud cung cấp điểm cuối công khai sẵn sàng sử dụng cho Bot của bạn.',
-    webhookSaasLink: 'Tìm hiểu thêm về LangBot Cloud',
+      'Webhook yêu cầu một tên miền có thể truy cập công khai. DSimbot Cloud cung cấp điểm cuối công khai sẵn sàng sử dụng cho Bot của bạn.',
+    webhookSaasLink: 'Tìm hiểu thêm về DSimbot Cloud',
     adapterCategory: {
       popular: 'Phổ biến',
       china: 'Trung Quốc',
@@ -3176,12 +3176,12 @@ const viVN = {
     mcpTools: 'MCP',
     pluginTools: 'Plugin',
     skillTools: 'Kỹ năng',
-    langbotBuiltIn: 'LangBot',
+    langbotBuiltIn: 'DSimbot',
     apiToolDetails: 'Chi tiết',
     apiToolHideDetails: 'Ẩn',
     apiToolsNoResults: 'Không có API hoặc công cụ phù hợp',
     apiToolsCatalogUnavailable:
-      'Máy chủ LangBot không trả về danh mục công cụ API. Kiểm tra đã cập nhật và khởi động lại máy chủ; điều này không có nghĩa nền tảng không có công cụ.',
+      'Máy chủ DSimbot không trả về danh mục công cụ API. Kiểm tra đã cập nhật và khởi động lại máy chủ; điều này không có nghĩa nền tảng không có công cụ.',
     hostToolsCatalogUnavailable: 'Danh mục công cụ tạm thời không khả dụng.',
     apiToolRisk: {
       read: 'Chỉ đọc',
@@ -3431,7 +3431,7 @@ const viVN = {
         'Build plugin đang gỡ lỗi {{author}}/{{name}} và phát hành lên chợ ứng dụng.',
       loadFailed: 'Không tải được thông tin tải lên của plugin',
       spaceNotConnected:
-        'Workspace này chưa liên kết với tài khoản LangBot. Hãy liên kết trước khi tải lên.',
+        'Workspace này chưa liên kết với tài khoản DSimbot. Hãy liên kết trước khi tải lên.',
       label: 'Tên',
       version: 'Phiên bản',
       pluginDescription: 'Mô tả',
@@ -3485,10 +3485,10 @@ const viVN = {
       startUpload: 'Bắt đầu tải lên',
       uploadingTitle: 'Đang tải lên chợ tiện ích...',
       uploadingDesc:
-        'Đang đóng gói tệp plugin cục bộ, kiểm tra manifest và đồng bộ với LangBot Space...',
+        'Đang đóng gói tệp plugin cục bộ, kiểm tra manifest và đồng bộ với DSimbot Space...',
       uploadSuccessTitle: 'Tải plugin lên thành công!',
       uploadSuccessDesc:
-        'Plugin {{author}}/{{name}} (v{{version}}) đã được gửi tới LangBot Space.',
+        'Plugin {{author}}/{{name}} (v{{version}}) đã được gửi tới DSimbot Space.',
       reviewNoticeTitle: 'Thông báo kiểm duyệt',
       reviewNoticeDesc:
         'Plugin đã vào hàng đợi kiểm duyệt. Sau khi được duyệt, plugin sẽ hiển thị công khai trên chợ tiện ích.',
@@ -3514,9 +3514,9 @@ const viVN = {
         'Nhật ký thay đổi sẽ hiển thị trong lịch sử phiên bản của Chợ Tiện ích mở rộng.',
       reviewSummaryTitle: 'Kiểm tra trước khi phát hành',
       reviewTargetMarket: 'Chợ mục tiêu',
-      reviewTargetMarketValue: 'Chợ Tiện ích mở rộng (LangBot Space)',
+      reviewTargetMarketValue: 'Chợ Tiện ích mở rộng (DSimbot Space)',
       reviewAccountStatus: 'Trạng thái tài khoản',
-      reviewAccountConnected: 'Đã kết nối tài khoản LangBot',
+      reviewAccountConnected: 'Đã kết nối tài khoản DSimbot',
       reviewAccountNotConnected: 'Chưa kết nối tài khoản (tải lên sẽ thất bại)',
       spaceNotConnectedTitle: 'Chưa liên kết tài khoản chợ',
       bindSpaceButton: 'Liên kết tài khoản ngay',
@@ -3524,16 +3524,16 @@ const viVN = {
       prerequisitesTitle: 'Yêu cầu tiên quyết để phát hành',
       prerequisitesDescription:
         'Trước khi tải plugin lên chợ tiện ích mở rộng, vui lòng đảm bảo đáp ứng các yêu cầu sau.',
-      req1Title: 'Yêu cầu 1: Liên kết tài khoản LangBot Space',
+      req1Title: 'Yêu cầu 1: Liên kết tài khoản DSimbot Space',
       req1Desc:
-        'Cài đặt LangBot cục bộ phải được đăng nhập hoặc liên kết với LangBot Space.',
+        'Cài đặt DSimbot cục bộ phải được đăng nhập hoặc liên kết với DSimbot Space.',
       reqBound: 'Đã liên kết',
       reqCompleted: 'Đã sẵn sàng',
       req2Title: 'Yêu cầu 2: Tạo danh tính người sáng tạo trên Space',
       req2Desc:
-        'Tài khoản LangBot phải có danh tính người sáng tạo và định danh phải khớp với tác giả plugin.',
+        'Tài khoản DSimbot phải có danh tính người sáng tạo và định danh phải khớp với tác giả plugin.',
       req2WaitSpace: 'Vui lòng hoàn thành Yêu cầu 1 trước',
-      req2NoCreator: 'Tài khoản LangBot này chưa tạo danh tính người sáng tạo',
+      req2NoCreator: 'Tài khoản DSimbot này chưa tạo danh tính người sáng tạo',
       req2Mismatch: 'Định danh người sáng tạo không khớp',
       req2MismatchDetail:
         'Định danh Space của bạn là @{{creator}}, nhưng tác giả plugin là {{author}}.',
@@ -3553,7 +3553,7 @@ const viVN = {
         guideTitle: 'Hướng dẫn thực hiện:',
         disabledTooltip:
           'Vui lòng làm theo hướng dẫn ở biểu ngữ phía trên trước khi tải lên',
-        bindButton: 'Kết nối tài khoản LangBot',
+        bindButton: 'Kết nối tài khoản DSimbot',
         reauthButton: 'Xác thực lại tài khoản',
         createCreatorButton: 'Mở hồ sơ người sáng tạo',
         manageCreatorButton: 'Quản lý hồ sơ người sáng tạo',
@@ -3563,14 +3563,14 @@ const viVN = {
         readyToUpload: {
           title: 'Đã sẵn sàng xuất bản',
           description:
-            'Tài khoản LangBot và hồ sơ người sáng tạo đã sẵn sàng. Vui lòng kiểm tra chi tiết bên dưới và xác nhận tải lên.',
+            'Tài khoản DSimbot và hồ sơ người sáng tạo đã sẵn sàng. Vui lòng kiểm tra chi tiết bên dưới và xác nhận tải lên.',
         },
         notConnected: {
-          title: 'Chưa kết nối tài khoản LangBot Space',
+          title: 'Chưa kết nối tài khoản DSimbot Space',
           description:
-            'Phiên bản cục bộ này chưa được kết nối với LangBot Space. Cần có tài khoản LangBot để xác minh danh tính và xuất bản plugin.',
+            'Phiên bản cục bộ này chưa được kết nối với DSimbot Space. Cần có tài khoản DSimbot để xác minh danh tính và xuất bản plugin.',
           guide:
-            'Vui lòng nhấp vào "Kết nối tài khoản LangBot" bên dưới để đăng nhập. Sau khi kết nối, bạn có thể xuất bản plugin.',
+            'Vui lòng nhấp vào "Kết nối tài khoản DSimbot" bên dưới để đăng nhập. Sau khi kết nối, bạn có thể xuất bản plugin.',
         },
         noCreator: {
           title: 'Chưa tạo hồ sơ người sáng tạo trên Space',
@@ -3584,7 +3584,7 @@ const viVN = {
           description:
             'Tác giả trong tệp manifest là "{{author}}", nhưng mã định danh người sáng tạo trên Space là "@{{creator}}". Cả hai phải hoàn toàn khớp nhau.',
           guide:
-            'Cách giải quyết:\n1. Cập nhật manifest.yaml và đặt metadata.author thành "{{creator}}";\n2. Hoặc chuyển sang tài khoản LangBot khớp với "{{author}}". Sau đó nhấp "Làm mới trạng thái".',
+            'Cách giải quyết:\n1. Cập nhật manifest.yaml và đặt metadata.author thành "{{creator}}";\n2. Hoặc chuyển sang tài khoản DSimbot khớp với "{{author}}". Sau đó nhấp "Làm mới trạng thái".',
         },
         pendingReview: {
           title: 'Đã có bản đệ trình đang chờ xem xét',
@@ -3623,7 +3623,7 @@ const viVN = {
         sessionExpired:
           'Phiên đăng nhập Space đã hết hạn. Vui lòng xác thực lại',
         notConnected:
-          'Vui lòng kết nối tài khoản LangBot Space trước khi tải lên plugin',
+          'Vui lòng kết nối tài khoản DSimbot Space trước khi tải lên plugin',
         packageFailed:
           'Đóng gói plugin thất bại. Vui lòng kiểm tra mã nguồn và thư mục',
         inspectFailed: 'Kiểm tra tệp khai báo plugin thất bại: {{detail}}',
@@ -3860,7 +3860,7 @@ const viVN = {
     markAsReadFailed: 'Đánh dấu đã đọc thất bại',
     filterByComponent: 'Thành phần plugin',
     filterByComponentHint:
-      'Các loại năng lực mà plugin cung cấp — Công cụ (Tool), Lệnh (Command), Hook sự kiện chat (EventListener), v.v. — dùng để mở rộng các khả năng của LangBot. Lọc theo thành phần để chỉ xem những plugin cung cấp năng lực đó.',
+      'Các loại năng lực mà plugin cung cấp — Công cụ (Tool), Lệnh (Command), Hook sự kiện chat (EventListener), v.v. — dùng để mở rộng các khả năng của DSimbot. Lọc theo thành phần để chỉ xem những plugin cung cấp năng lực đó.',
     allComponents: 'Tất cả thành phần',
     componentName: {
       Tool: 'Công cụ',
@@ -4546,18 +4546,18 @@ const viVN = {
     },
   },
   register: {
-    title: 'Khởi tạo LangBot 👋',
-    description: 'Đây là lần đầu tiên bạn khởi động LangBot',
+    title: 'Khởi tạo DSimbot 👋',
+    description: 'Đây là lần đầu tiên bạn khởi động DSimbot',
     adminAccountNote:
       'Tài khoản bạn sử dụng ở đây sẽ được đặt làm tài khoản quản trị viên',
     register: 'Đăng ký',
-    initWithSpace: 'Khởi tạo bằng tài khoản LangBot',
+    initWithSpace: 'Khởi tạo bằng tài khoản DSimbot',
     spaceRecommended:
       'Khuyên dùng: API mô hình chính thức, tìm kiếm web và các dịch vụ đám mây khác',
     spaceInfoTip1:
       'Space cung cấp dịch vụ xác thực tài khoản thống nhất mà không tải lên bất kỳ thông tin nhạy cảm nào của bạn.',
     spaceInfoTip2:
-      'Đăng nhập bằng tài khoản LangBot để dùng tín dụng cho LangBot Models và tìm kiếm web, kèm tín dụng miễn phí để bắt đầu.',
+      'Đăng nhập bằng tài khoản DSimbot để dùng tín dụng cho DSimbot Models và tìm kiếm web, kèm tín dụng miễn phí để bắt đầu.',
     spaceInfoTip3:
       'Phương thức đăng nhập của bạn không ảnh hưởng đến các tính năng khác. Bạn có thể cấu hình và sử dụng mô hình từ các nguồn khác bất cứ lúc nào.',
     registerLocal: 'Đăng ký tài khoản cục bộ',
@@ -4643,21 +4643,21 @@ const viVN = {
     passwordNotSet: 'Chưa đặt',
     passwordSetDescription:
       'Mật khẩu đã được đặt, bạn có thể đăng nhập bằng email và mật khẩu',
-    spaceStatus: 'Tài khoản LangBot',
+    spaceStatus: 'Tài khoản DSimbot',
     spaceBound: 'Đã liên kết',
     spaceNotBound: 'Chưa liên kết',
     spaceBoundDescription:
-      'Đã liên kết tài khoản LangBot. Có thể dùng API mô hình chính thức, tìm kiếm web và các dịch vụ đám mây khác',
-    bindSpace: 'Liên kết tài khoản LangBot',
+      'Đã liên kết tài khoản DSimbot. Có thể dùng API mô hình chính thức, tìm kiếm web và các dịch vụ đám mây khác',
+    bindSpace: 'Liên kết tài khoản DSimbot',
     bindSpaceDescription:
       'Liên kết để sử dụng API mô hình chính thức và dịch vụ đám mây',
     bindSpaceButton: 'Liên kết',
     bindSpaceConfirmTitle: 'Xác nhận liên kết',
     bindSpaceConfirmDescription:
-      'Bạn sắp liên kết phiên bản cục bộ với tài khoản LangBot',
+      'Bạn sắp liên kết phiên bản cục bộ với tài khoản DSimbot',
     bindSpaceWarning:
-      'Sau khi liên kết, email đăng nhập của bạn sẽ được đổi từ {{localEmail}} sang email tài khoản LangBot.',
-    bindSpaceSuccess: 'Liên kết tài khoản LangBot thành công',
+      'Sau khi liên kết, email đăng nhập của bạn sẽ được đổi từ {{localEmail}} sang email tài khoản DSimbot.',
+    bindSpaceSuccess: 'Liên kết tài khoản DSimbot thành công',
     passkeySectionTitle: 'Mã khóa truy cập (Passkey)',
     passkeySectionDesc:
       'Đăng nhập an toàn không cần mật khẩu bằng sinh trắc học hoặc khóa bảo mật',
@@ -4730,23 +4730,23 @@ const viVN = {
       'Mỗi mã chỉ dùng được một lần. Nếu bạn mất ứng dụng xác thực và các mã này, bạn sẽ mất quyền truy cập đăng nhập.',
     totpSavedCodes: 'Tôi đã lưu các mã này',
     regenerateRecoveryCodes: 'Tạo lại mã khôi phục',
-    bindSpaceFailed: 'Liên kết tài khoản LangBot thất bại',
+    bindSpaceFailed: 'Liên kết tài khoản DSimbot thất bại',
     bindSpaceInvalidState:
       'Yêu cầu liên kết không hợp lệ. Vui lòng thử lại từ cài đặt tài khoản.',
     setPasswordHint: 'Đặt mật khẩu để đăng nhập bằng email và mật khẩu',
     spaceEmailMismatch:
-      'Email tài khoản LangBot không khớp với email tài khoản cục bộ',
+      'Email tài khoản DSimbot không khớp với email tài khoản cục bộ',
     space_account_not_registeredTitle: 'Tài khoản chưa đăng ký',
     space_account_not_registered:
-      'Chưa có tài khoản cục bộ nào được đăng ký cho email LangBot Account này. Hãy nhờ chủ sở hữu không gian làm việc gửi lời mời.',
+      'Chưa có tài khoản cục bộ nào được đăng ký cho email DSimbot Account này. Hãy nhờ chủ sở hữu không gian làm việc gửi lời mời.',
     space_dedicated_member_requiredTitle:
       'Bạn chưa là thành viên của instance này',
     space_dedicated_member_required:
-      'Tài khoản LangBot của bạn chưa được mời vào instance này. Hãy nhờ chủ sở hữu mời bạn từ trang Cloud trên LangBot Space, chấp nhận lời mời rồi thử lại.',
-    space_account_binding_requiredTitle: 'Cần kết nối LangBot Account',
+      'Tài khoản DSimbot của bạn chưa được mời vào instance này. Hãy nhờ chủ sở hữu mời bạn từ trang Cloud trên DSimbot Space, chấp nhận lời mời rồi thử lại.',
+    space_account_binding_requiredTitle: 'Cần kết nối DSimbot Account',
     space_account_binding_required:
-      'Tài khoản cục bộ này phải kết nối LangBot Account trong phần cài đặt tài khoản trước khi dùng đăng nhập LangBot Account.',
-    typeSpace: 'Tài khoản LangBot',
+      'Tài khoản cục bộ này phải kết nối DSimbot Account trong phần cài đặt tài khoản trước khi dùng đăng nhập DSimbot Account.',
+    typeSpace: 'Tài khoản DSimbot',
     typeLocal: 'Tài khoản cục bộ',
     signInTitle: 'Đăng nhập',
     bound: 'Đã liên kết',
@@ -4781,12 +4781,12 @@ const viVN = {
   },
   workspace: {
     dedicatedSpaceMembersHint:
-      'Thành viên đăng nhập bằng tài khoản LangBot được mời từ trang Cloud trên LangBot Space. Lời mời bên dưới tạo một tài khoản mật khẩu riêng trên instance này.',
-    manageOnSpace: 'Quản lý trên LangBot Space',
+      'Thành viên đăng nhập bằng tài khoản DSimbot được mời từ trang Cloud trên DSimbot Space. Lời mời bên dưới tạo một tài khoản mật khẩu riêng trên instance này.',
+    manageOnSpace: 'Quản lý trên DSimbot Space',
     title: 'Không gian làm việc',
     description: 'Quản lý thành viên, vai trò và liên kết mời',
     selectTitle: 'Chọn một không gian làm việc',
-    selectDescription: 'Chọn nơi bạn muốn tiếp tục trong LangBot.',
+    selectDescription: 'Chọn nơi bạn muốn tiếp tục trong DSimbot.',
     selectionLoadFailed:
       'Không thể tải các không gian làm việc của bạn. Vui lòng thử lại.',
     switchWorkspace: 'Chuyển không gian làm việc',
@@ -4797,7 +4797,7 @@ const viVN = {
     ossSingletonDescription:
       'Phiên bản tự lưu trữ này có một không gian làm việc và có thể gồm nhiều người dùng.',
     cloudManagedDescription:
-      'Không gian làm việc này được LangBot Cloud lưu trữ.',
+      'Không gian làm việc này được DSimbot Cloud lưu trữ.',
     loadFailed: 'Không thể tải thông tin không gian làm việc',
     members: 'Thành viên',
     you: 'You',
@@ -4942,7 +4942,7 @@ const viVN = {
           'Không phải nội dung văn bản; chỉ lưu kích thước ({{size}})',
         noBody: 'Không có nội dung',
         redactionHint:
-          'LangBot không lưu thông tin xác thực: header xác thực, chữ ký, cookie và mọi giá trị truy vấn đều bị loại bỏ.',
+          'DSimbot không lưu thông tin xác thực: header xác thực, chữ ký, cookie và mọi giá trị truy vấn đều bị loại bỏ.',
         sends: 'Tin nhắn plugin đã gửi',
         noSends: 'Plugin không gửi tin nhắn nào khi xử lý yêu cầu này.',
         proactiveHint:
@@ -5588,7 +5588,7 @@ const viVN = {
       not_applicable: 'Không áp dụng',
     },
     sourceLabels: {
-      local_process: 'Đo bởi tiến trình LangBot',
+      local_process: 'Đo bởi tiến trình DSimbot',
       runtime_rpc: 'Đo bởi tiến trình môi trường chạy qua RPC có xác thực',
     },
     scopeLabels: {
@@ -5596,7 +5596,7 @@ const viVN = {
       sandbox_sessions: 'Phiên sandbox',
     },
     processNames: {
-      langbot: 'Tiến trình chính LangBot',
+      langbot: 'Tiến trình chính DSimbot',
       plugin_runtime: 'Môi trường chạy plugin',
       box_runtime: 'Môi trường chạy Box',
     },
@@ -5785,7 +5785,7 @@ const viVN = {
       messageReceived:
         'Bot đã nhận được tin nhắn. Bạn có thể tiếp tục sang bước tiếp theo.',
       messageReceivedLocalAccountWarning:
-        'Kết nối phía Bot đã được cấu hình đúng và đã nhận được tin nhắn. Vì bạn không đăng nhập bằng tài khoản LangBot, lệnh gọi mô hình có thể thất bại; hãy tiếp tục sang bước tiếp theo để thêm mô hình của riêng bạn.',
+        'Kết nối phía Bot đã được cấu hình đúng và đã nhận được tin nhắn. Vì bạn không đăng nhập bằng tài khoản DSimbot, lệnh gọi mô hình có thể thất bại; hãy tiếp tục sang bước tiếp theo để thêm mô hình của riêng bạn.',
       pageBotPreviewFailed:
         'Không thể tải cuộc trò chuyện thử nghiệm. Hãy lưu lại cấu hình để thử lại.',
       pageBotTestPrompt:
@@ -6029,8 +6029,8 @@ const viVN = {
   },
   cloud_banner: {
     message:
-      'Bạn đang sử dụng LangBot Cloud, dịch vụ được quản lý. Nếu cần tài nguyên riêng và hạn mức cao hơn, hãy cân nhắc',
-    dedicated_link: 'LangBot Cloud (môi trường riêng)',
+      'Bạn đang sử dụng DSimbot Cloud, dịch vụ được quản lý. Nếu cần tài nguyên riêng và hạn mức cao hơn, hãy cân nhắc',
+    dedicated_link: 'DSimbot Cloud (môi trường riêng)',
     cta_dedicated: 'xem các gói môi trường riêng',
     or: 'hoặc',
     self_hosted_link: 'phiên bản mã nguồn mở tự lưu trữ',
@@ -6040,7 +6040,7 @@ const viVN = {
   workflows: {
     market: {
       title: 'Chợ mẫu',
-      hint: 'Quy trình làm sẵn được chia sẻ trên LangBot Space — chọn và dùng ngay',
+      hint: 'Quy trình làm sẵn được chia sẻ trên DSimbot Space — chọn và dùng ngay',
       browse: 'Xem tất cả',
       search: 'Tìm mẫu quy trình',
       allTriggers: 'Tất cả',
@@ -6051,7 +6051,7 @@ const viVN = {
       steps: '{{count}} bước',
       requirementsTitle: 'Cần:',
       settingsTitle: 'Cài đặt có thể chỉnh:',
-      openInSpace: 'Xem trên LangBot Space',
+      openInSpace: 'Xem trên DSimbot Space',
       applied: 'Đã áp dụng mẫu “{{name}}” — kiểm tra rồi lưu để dùng',
       unfilled:
         'Còn {{count}} bước cần bạn tự chọn (ví dụ bot hoặc kho tri thức)',
@@ -6127,7 +6127,7 @@ const viVN = {
       agent: 'Agent',
       call: 'Gọi bộ xử lý',
       tool: 'Dùng công cụ',
-      operation: 'Thao tác LangBot',
+      operation: 'Thao tác DSimbot',
       ask: 'Hỏi người dùng',
       loop: 'Vòng lặp',
       delay: 'Chờ',
@@ -6614,7 +6614,7 @@ const viVN = {
       },
       inputText: 'Văn bản cần chuyển',
       inputHtml: 'HTML cần kết xuất',
-      hint: 'Dùng image trong kết quả làm ảnh ở bước trả lời. Nếu thất bại, text chứa nội dung gốc để vẫn trả lời được. Qua LangBot Space mỗi ảnh trừ 0,01 tín dụng.',
+      hint: 'Dùng image trong kết quả làm ảnh ở bước trả lời. Nếu thất bại, text chứa nội dung gốc để vẫn trả lời được. Qua DSimbot Space mỗi ảnh trừ 0,01 tín dụng.',
       width: 'Chiều rộng',
       widthHint: 'Chiều rộng trang (pixel CSS); mặc định 800',
     },
@@ -6704,8 +6704,8 @@ const viVN = {
         more: 'API nền tảng khác',
         specific: 'Riêng của nền tảng',
       },
-      providedByLangBot:
-        'Do LangBot cung cấp nên mọi bot đều dùng được. Khi đến giờ nhắc, bot sẽ gửi trước nên phải tuân theo quy định tin nhắn chủ động của từng nền tảng.',
+      providedByDSimbot:
+        'Do DSimbot cung cấp nên mọi bot đều dùng được. Khi đến giờ nhắc, bot sẽ gửi trước nên phải tuân theo quy định tin nhắn chủ động của từng nền tảng.',
     },
     triggers: {
       intro: 'Chạy khi gặp bất kỳ cách nào bên dưới.',
@@ -7104,7 +7104,7 @@ const viVN = {
       timeoutHint: 'Không trả lời thì đi nhánh "Khác"',
       minutes: '{{count}} phút',
       hours: '{{count}} giờ',
-      note: 'Không có nút thì hỏi bằng chữ. Khởi động lại LangBot sẽ dừng chờ. Chạy thử hiển thị nút hoặc biểu mẫu tại đây và chờ bạn trả lời.',
+      note: 'Không có nút thì hỏi bằng chữ. Khởi động lại DSimbot sẽ dừng chờ. Chạy thử hiển thị nút hoặc biểu mẫu tại đây và chờ bạn trả lời.',
     },
     ai: {
       title: 'Mô tả cho AI',
@@ -7143,7 +7143,7 @@ const viVN = {
         minutes: 'Phút',
         hours: 'Giờ',
       },
-      hint: 'Tối đa 24 giờ. Lần chạy thử không chờ. Lần chạy đang chờ sẽ bị mất nếu LangBot khởi động lại; với việc cần làm sau hoặc lặp lại, hãy dùng khởi động theo lịch.',
+      hint: 'Tối đa 24 giờ. Lần chạy thử không chờ. Lần chạy đang chờ sẽ bị mất nếu DSimbot khởi động lại; với việc cần làm sau hoặc lặp lại, hãy dùng khởi động theo lịch.',
       summary: 'Chờ {{amount}} {{unit}}',
     },
     table: {
@@ -7260,7 +7260,7 @@ const viVN = {
     description:
       'Cấu hình các thao tác API hợp nhất của không gian làm việc mà bộ xử lý này được gọi. Đánh dấu nghĩa là cấp quyền.',
     scopeHint:
-      'Cho phép bộ xử lý này gọi các thao tác API hợp nhất của không gian làm việc LangBot bằng danh tính của chính nó.',
+      'Cho phép bộ xử lý này gọi các thao tác API hợp nhất của không gian làm việc DSimbot bằng danh tính của chính nó.',
     searchPlaceholder: 'Tìm theo tên, ID hoặc mô tả...',
     selectAll: 'Chọn tất cả',
     deselectAll: 'Bỏ chọn tất cả',
@@ -7289,10 +7289,10 @@ const viVN = {
   alerts: {
     enableHint: 'Bật cảnh báo',
     cta: {
-      title: 'Đăng nhập bằng tài khoản LangBot để gửi email cảnh báo miễn phí',
+      title: 'Đăng nhập bằng tài khoản DSimbot để gửi email cảnh báo miễn phí',
       pointFree: 'Gửi chính thức miễn phí, 20 thư mỗi ngày',
       pointNoSetup: 'Không cần cấu hình SMTP hay Resend',
-      pointPrivate: 'Chỉ gửi tới địa chỉ tài khoản LangBot của bạn',
+      pointPrivate: 'Chỉ gửi tới địa chỉ tài khoản DSimbot của bạn',
       selfHosted: 'Muốn dùng máy chủ email riêng?',
       selfHostedLink: 'Cấu hình SMTP hoặc Resend trong config.yaml →',
     },
@@ -7321,23 +7321,23 @@ const viVN = {
     extraRecipients:
       'Người nhận bổ sung (chỉ dịch vụ email của bạn, tối đa 10)',
     spaceRecipientsHint:
-      'LangBot Space chỉ gửi cho quản trị viên đăng nhập bằng LangBot Space, tới địa chỉ Space của chính họ. Hạn mức miễn phí: 20 thư/ngày, 200 thư/tháng mỗi tài khoản.',
+      'DSimbot Space chỉ gửi cho quản trị viên đăng nhập bằng DSimbot Space, tới địa chỉ Space của chính họ. Hạn mức miễn phí: 20 thư/ngày, 200 thư/tháng mỗi tài khoản.',
     channel: {
       auto: 'Tự động',
       autoDescription:
-        'Dùng dịch vụ email của bạn nếu đã cấu hình, nếu không dùng LangBot Space',
+        'Dùng dịch vụ email của bạn nếu đã cấu hình, nếu không dùng DSimbot Space',
       autoDescriptionNoSpace: 'Dịch vụ email của bạn khi đã cấu hình',
-      autoDescriptionCloud: 'Gửi bởi LangBot Cloud',
-      cloud: 'LangBot Cloud',
+      autoDescriptionCloud: 'Gửi bởi DSimbot Cloud',
+      cloud: 'DSimbot Cloud',
       cloudConfigured: 'Dịch vụ email chính thức',
       cloudMissing: 'Dịch vụ email của Cloud tạm thời không khả dụng',
       instance: 'Dịch vụ email của bạn',
       instanceConfigured: 'Đã cấu hình {{provider}} trong config.yaml',
       instanceMissing:
         'Chưa cấu hình. Đặt mục email (SMTP hoặc Resend) trong config.yaml',
-      space: 'LangBot Space (chính thức)',
+      space: 'DSimbot Space (chính thức)',
       spaceAvailable: 'Gửi chính thức miễn phí tới {{accounts}}',
-      spaceMissing: 'Đăng nhập bằng tài khoản LangBot Space để sử dụng',
+      spaceMissing: 'Đăng nhập bằng tài khoản DSimbot Space để sử dụng',
       off: 'Tắt',
       offDescription: 'Chỉ hiển thị tại đây và gửi webhook',
       none: 'không gửi (không có kênh khả dụng)',
@@ -7388,7 +7388,7 @@ const viVN = {
     },
     via: {
       email: 'Email',
-      space: 'LangBot Space',
+      space: 'DSimbot Space',
       webhook: 'Webhook',
     },
     status: {
@@ -7406,13 +7406,13 @@ const viVN = {
     open: 'Thư viện prompt',
     title: 'Thư viện prompt',
     description:
-      'Tìm prompt đã được duyệt trên LangBot Space. Nhớ lưu cấu hình sau khi áp dụng.',
+      'Tìm prompt đã được duyệt trên DSimbot Space. Nhớ lưu cấu hình sau khi áp dụng.',
     kindMessaging: 'Hội thoại',
     kindAgent: 'Agent',
     searchPlaceholder: 'Tìm theo tên, mô tả, thẻ hoặc nội dung',
     tabAll: 'Tất cả',
     tabFavorites: 'Yêu thích',
-    favoritesNeedAccount: 'Liên kết LangBot Account để dùng mục yêu thích',
+    favoritesNeedAccount: 'Liên kết DSimbot Account để dùng mục yêu thích',
     otherKindHint:
       'Bạn đang xem prompt {{kind}}, được viết cho mục đích khác. Hãy kiểm tra trước khi áp dụng.',
     noFavorites: 'Chưa có prompt yêu thích',
@@ -7432,7 +7432,7 @@ const viVN = {
   },
   usePrompt: {
     title: 'Dùng prompt',
-    fromSpace: 'Từ LangBot Space',
+    fromSpace: 'Từ DSimbot Space',
     showContent: 'Xem prompt',
     hideContent: 'Ẩn prompt',
     applyTo: 'Áp dụng cho',
@@ -7470,7 +7470,7 @@ const viVN = {
     loadFailed: 'Không tải được prompt',
     invalidLink: 'Liên kết không hợp lệ',
     invalidLinkHint:
-      'Liên kết này không có prompt. Hãy quay lại LangBot Space và nhấn "Dùng" lần nữa.',
+      'Liên kết này không có prompt. Hãy quay lại DSimbot Space và nhấn "Dùng" lần nữa.',
     noPermission: 'Không có quyền chỉnh sửa',
     noPermissionHint:
       'Bạn chỉ có quyền xem trong Workspace này. Hãy liên hệ quản trị viên hoặc chuyển sang Workspace bạn quản lý.',
@@ -7485,7 +7485,7 @@ const viVN = {
     iconInvalid: 'Hãy chọn ảnh PNG, JPEG, WebP hoặc GIF tối đa 2 MB',
     workflowTitle: 'Chia sẻ quy trình lên chợ mẫu',
     workflowDescription:
-      'Đăng lên chợ mẫu của LangBot Space để người khác dùng chỉ với một cú nhấp. Giá trị cài đặt bí mật, bí mật webhook và mô hình, bot, kho tri thức của không gian này sẽ không được tải lên.',
+      'Đăng lên chợ mẫu của DSimbot Space để người khác dùng chỉ với một cú nhấp. Giá trị cài đặt bí mật, bí mật webhook và mô hình, bot, kho tri thức của không gian này sẽ không được tải lên.',
     workflowSaveFirst:
       'Có thay đổi chưa lưu. Hãy lưu trước: phiên bản đã lưu sẽ được chia sẻ.',
     workflowCleared:
@@ -7496,7 +7496,7 @@ const viVN = {
     pickExisting: 'Chọn mục cần cập nhật',
     unlisted: 'đã ẩn',
     identifierHint: 'Chữ thường, số, - hoặc _. Không đổi được sau khi đăng.',
-    bindAccount: 'Liên kết tài khoản LangBot',
+    bindAccount: 'Liên kết tài khoản DSimbot',
     autoTranslateNotice:
       'Chỉ cần viết bằng một ngôn ngữ. Chúng tôi sẽ tự động dịch sang các ngôn ngữ khác sau khi tải lên.',
     shareShort: 'Chia sẻ',
@@ -7507,15 +7507,15 @@ const viVN = {
     submitFailed: 'Gửi thất bại',
     submittedTitle: 'Đã gửi duyệt',
     submittedAgentReview:
-      '{{id}} đang được duyệt tự động và sẽ xuất hiện trên LangBot Space khi được duyệt.',
+      '{{id}} đang được duyệt tự động và sẽ xuất hiện trên DSimbot Space khi được duyệt.',
     submittedManualReview: '{{id}} đang chờ duyệt thủ công.',
-    viewProgress: 'Xem tiến độ trên LangBot Space',
-    needAccountTitle: 'Cần LangBot Account',
+    viewProgress: 'Xem tiến độ trên DSimbot Space',
+    needAccountTitle: 'Cần DSimbot Account',
     needAccount:
-      'Liên kết tài khoản LangBot để đóng góp. Nội dung sẽ được đăng dưới hồ sơ nhà sáng tạo của tài khoản đó trên LangBot Space.',
+      'Liên kết tài khoản DSimbot để đóng góp. Nội dung sẽ được đăng dưới hồ sơ nhà sáng tạo của tài khoản đó trên DSimbot Space.',
     needCreatorTitle: 'Chưa có hồ sơ nhà sáng tạo',
     needCreator:
-      'Thiết lập hồ sơ nhà sáng tạo trên LangBot Space để đóng góp. Chỉ cần làm một lần.',
+      'Thiết lập hồ sơ nhà sáng tạo trên DSimbot Space để đóng góp. Chỉ cần làm một lần.',
     openCreator: 'Thiết lập hồ sơ nhà sáng tạo',
     acknowledgeWarnings: 'Tôi xác nhận thông tin này có thể công khai',
     displayName: 'Tên hiển thị',
@@ -7523,19 +7523,19 @@ const viVN = {
     descriptionLabel: 'Mô tả',
     changelog: 'Nhật ký thay đổi',
     reviewNotice:
-      'Nội dung được duyệt trước khi công khai trên LangBot Space. Chia sẻ lại cùng tên sẽ tạo phiên bản mới.',
+      'Nội dung được duyệt trước khi công khai trên DSimbot Space. Chia sẻ lại cùng tên sẽ tạo phiên bản mới.',
     submit: 'Gửi duyệt',
-    promptTitle: 'Chia sẻ prompt lên LangBot Space',
+    promptTitle: 'Chia sẻ prompt lên DSimbot Space',
     promptDescriptionMessaging:
       'Đăng dưới dạng prompt hội thoại để người khác dùng trong cấu hình chat.',
     promptDescriptionAgent:
       'Đăng dưới dạng prompt Agent để người khác dùng trong cấu hình Agent.',
     detectedVariables: 'Biến phát hiện:',
-    skillTitle: 'Chia sẻ Skill lên LangBot Space',
+    skillTitle: 'Chia sẻ Skill lên DSimbot Space',
     skillDescription:
       'Tải gói Skill hiện tại. Quá trình duyệt kiểm tra script và yêu cầu ra ngoài.',
     packageFiles: 'Tệp sẽ gửi',
-    mcpTitle: 'Chia sẻ máy chủ MCP lên LangBot Space',
+    mcpTitle: 'Chia sẻ máy chủ MCP lên DSimbot Space',
     mcpDescription:
       'Chỉ hỗ trợ MCP từ xa. Thông tin xác thực không được tải lên mà được thay bằng biến giữ chỗ.',
     mcpPublishedConfig: 'Cấu hình sẽ đăng',
@@ -7560,7 +7560,7 @@ const viVN = {
       google_api_key: 'Khóa Google API',
       private_key: 'Khóa riêng',
       jwt: 'Token JWT',
-      langbot_key: 'Khóa LangBot',
+      langbot_key: 'Khóa DSimbot',
       email: 'Địa chỉ email',
       phone: 'Số điện thoại',
       private_url: 'URL nội bộ',

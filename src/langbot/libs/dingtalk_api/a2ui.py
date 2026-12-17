@@ -9,8 +9,8 @@ import typing
 A2UI_CATALOG_ID = 'https://dingtalk.com/card/a2ui/catalogs/public/catalog.json'
 A2UI_MESSAGE_VERSION = 'v1.0'
 A2UI_PROTOCOL_VERSION = '1.0'
-LANGBOT_LOGO_URL = 'https://langbot.app/logo-blue.png'
-LANGBOT_CARD_URL = 'https://langbot.app?utm_source=dingtalk&utm_medium=bot_card&utm_campaign=langbot'
+LANGBOT_LOGO_URL = ''
+LANGBOT_CARD_URL = ''
 
 
 def binding(path: str) -> dict[str, str]:
@@ -18,6 +18,18 @@ def binding(path: str) -> dict[str, str]:
 
 
 def brand_components() -> list[dict[str, typing.Any]]:
+    from ...pkg.utils import branding
+
+    brand_link: dict[str, typing.Any] = {
+        'id': 'langbot-brand-link',
+        'component': 'Text',
+        'text': branding.BRAND_NAME,
+        'variant': 'caption',
+    }
+    if LANGBOT_LOGO_URL:
+        brand_link['icon'] = {'url': LANGBOT_LOGO_URL}
+    if LANGBOT_CARD_URL:
+        brand_link['onLinkClick'] = {'functionCall': {'call': 'openUrl', 'args': {'url': LANGBOT_CARD_URL}}}
     return [
         {
             'id': 'langbot-brand',
@@ -33,14 +45,7 @@ def brand_components() -> list[dict[str, typing.Any]]:
             'text': 'AI-generated',
             'variant': 'caption',
         },
-        {
-            'id': 'langbot-brand-link',
-            'component': 'Text',
-            'text': 'LangBot',
-            'variant': 'caption',
-            'icon': {'url': LANGBOT_LOGO_URL},
-            'onLinkClick': {'functionCall': {'call': 'openUrl', 'args': {'url': LANGBOT_CARD_URL}}},
-        },
+        brand_link,
     ]
 
 

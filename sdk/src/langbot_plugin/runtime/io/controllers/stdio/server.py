@@ -1,4 +1,4 @@
-# Stdio server for LangBot control connection
+# Stdio server for DSimbot control connection
 from __future__ import annotations
 
 from typing import Any, BinaryIO, Callable, Coroutine

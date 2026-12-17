@@ -451,9 +451,9 @@ _MARKETPLACE_RESULT_FIELDS = (
 
 def _marketplace_url(ap) -> str:
     data = ap.instance_config.data
-    if not data.get('plugin', {}).get('enable_marketplace', True):
+    if not data.get('plugin', {}).get('enable_marketplace', False):
         _fail('marketplace_disabled', 'The plugin marketplace is disabled on this instance', 503)
-    return data.get('space', {}).get('url', 'https://space.langbot.app').rstrip('/')
+    return data.get('space', {}).get('url', '').rstrip('/')
 
 
 async def marketplace_search(ap, context, payload):

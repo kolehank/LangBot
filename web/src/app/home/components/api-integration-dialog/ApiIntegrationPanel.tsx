@@ -80,7 +80,7 @@ interface Webhook {
   created_at: string;
 }
 
-// Official LangBot CLI (lbctl) download page on langbot.app (zh / en / ja).
+// CLI (lbctl) download page; closed in this white-label build.
 export function getCliDownloadUrl(language: string | undefined): string {
   const lang = (language || '').toLowerCase();
   const locale = lang.startsWith('zh')
@@ -88,7 +88,7 @@ export function getCliDownloadUrl(language: string | undefined): string {
     : lang.startsWith('ja')
       ? 'ja'
       : 'en';
-  return `https://langbot.app/${locale}/cli`;
+  return '';
 }
 
 interface ApiIntegrationPanelProps {

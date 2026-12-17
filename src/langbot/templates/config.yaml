@@ -43,7 +43,7 @@ email:
         starttls: true
         ssl: false
 alerts:
-    # Workspace failure alerts (in-app, email, LangBot Space, webhooks).
+    # Workspace failure alerts (in-app, email, DSimbot Space, webhooks).
     # false stops evaluating rules and sending notifications instance-wide.
     enabled: true
     # Seconds between delivery / auto-resolve passes.
@@ -100,8 +100,8 @@ cloud:
         show_links: true
         # Inline link targets. Absolute http(s) URLs only; anything else falls
         # back to these same defaults.
-        dedicated_url: 'https://space.langbot.app/cloud?environment=dedicated'
-        repository_url: 'https://github.com/langbot-app/LangBot'
+        dedicated_url: ''
+        repository_url: ''
         # Optional per-language copy. A non-empty entry replaces the built-in
         # message for that language; empty entries fall back to the built-in
         # text. Keys use underscores because the environment override
@@ -134,7 +134,7 @@ system:
         # One trusted Workspace can occupy at most this many running + queued
         # slots. This must not exceed half of max_workers.
         max_inflight_per_scope: 4
-    # Public outbound IP addresses of this LangBot deployment. Some platforms
+    # Public outbound IP addresses of this DSimbot deployment. Some platforms
     # (e.g. WeCom, WeChat Official Account, QQ Official API) require the
     # caller's IPs to be added to their trusted-IP / IP-whitelist settings.
     # When set, the web UI shows these IPs on the bot config form of such
@@ -305,7 +305,7 @@ storage:
         check_interval_hours: 1
         # Root-level uploaded files older than this will be deleted
         uploaded_file_retention_days: 7
-        # LangBot log files older than this many days will be deleted
+        # DSimbot log files older than this many days will be deleted
         log_retention_days: 3
         # Bound per-Workspace file cleanup and diagnostic candidate lists.
         # Supports STORAGE__CLEANUP__MAX_FILES_PER_RUN (hard cap: 10000).
@@ -338,7 +338,7 @@ plugin:
     # Raise it for long-running tools; override with PLUGIN__TOOL_CALL_TIMEOUT_SECONDS.
     tool_call_timeout_seconds: 180.0
     runtime_ws_url: 'ws://langbot_plugin_runtime:5400/control/ws'
-    enable_marketplace: true
+    enable_marketplace: false
     # Console debug endpoint; its port is also passed to Core-managed Runtime
     # subprocesses as --ws-debug-port so a second Core
     # instance can listen elsewhere without Address already in use.
@@ -469,7 +469,7 @@ skills:
         require_source: false
 
 box:
-    # Master switch for the Box sandbox runtime. When false, LangBot does NOT
+    # Master switch for the Box sandbox runtime. When false, DSimbot does NOT
     # attempt to connect to a remote Box runtime nor start a local stdio Box
     # subprocess. Disabling Box disables execution-backed features: native
     # sandbox tools (exec/read/write/edit/glob/grep), agent-side skill
@@ -493,7 +493,7 @@ box:
     runtime:
         # LANGBOT_BOX_CONTROL_TOKEN is optional for OSS external WebSocket
         # runtimes. To protect an exposed endpoint, set the same strong secret
-        # in both LangBot and Box. Keep it out of this config file.
+        # in both DSimbot and Box. Keep it out of this config file.
         endpoint: ''  # External Box Runtime base URL, e.g. 'ws://127.0.0.1:5410'. Leave empty for local auto-managed runtime.
     limits:
         max_sessions: 64
@@ -601,18 +601,17 @@ box:
         sandbox_url: ''  # Custom sandbox proxy URL for self-hosted deployments (e.g. CubeSandbox); can also be set via E2B_SANDBOX_URL env var.
         template: ''  # Default template ID (e.g. 'base', 'python-3.11').
 space:
-    # Space service URL for OAuth and API
-    url: 'https://space.langbot.app'
-    # Space API URL for model requests (MaaS)
-    models_gateway_api_url: 'https://api.langbot.cloud/v1'
-    # OAuth authorization page URL (user will be redirected here)
-    oauth_authorize_url: 'https://space.langbot.app/auth/authorize'
-    disable_models_service: false
+    # Hosted service URLs. Empty by default: this deployment closes every
+    # DSimbot-hosted service (Space, models gateway, OAuth, marketplace).
+    url: ''
+    models_gateway_api_url: ''
+    oauth_authorize_url: ''
+    disable_models_service: true
     # Skip the startup release-list request when running without Space access.
-    disable_release_check: false
+    disable_release_check: true
     # Optional telemetry is enabled by default. Set true to disable usage,
     # heartbeat and execution reporting; restart after changing this setting.
-    disable_telemetry: false
+    disable_telemetry: true
     # Per-event execution traces: off | failures | sampled | all.
     # Every eligible execution is reported by default: one record per workflow
     # node plus one terminal chain record. 'failures' keeps only broken chains;
@@ -622,7 +621,7 @@ space:
     # subscription matches. Matched delivery failures and valid interaction
     # resumptions remain eligible, as do independent API/WebUI executions.
     # Cloud uses 'all' but still applies this route eligibility filter.
-    execution_trace: all
+    execution_trace: off
     execution_trace_sample: 20
     # How often buffered execution records are uploaded, in seconds.
     # Complete execution records are batched as {"records": [...]}; records are

@@ -41,7 +41,16 @@ if (!asset) {
   process.exit(1);
 }
 
-const base = `https://github.com/langbot-app/langbot-cli/releases/download/${version}`;
+// Upstream download is closed in this white-label build. Point
+// LBCTL_DOWNLOAD_BASE at your own release mirror, or place the binary at the
+// output path yourself.
+const base = (process.env.LBCTL_DOWNLOAD_BASE || '').replace(/\/+$/, '');
+if (!base) {
+  console.error(
+    'lbctl download source is disabled. Set LBCTL_DOWNLOAD_BASE to your own release mirror or place the binary in src-tauri/binaries manually.',
+  );
+  process.exit(1);
+}
 
 async function fetchBytes(url) {
   const response = await fetch(url, { redirect: 'follow' });

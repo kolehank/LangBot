@@ -47,7 +47,7 @@ export default {
   details: 'Chi tiết chuyển đổi',
   notices: {
     customRunner:
-      'Runner tùy chỉnh kiểu cũ cần được viết lại thành runner dạng plugin trước khi liên kết. Xem tài liệu plugin: https://langbot.app/docs/en/plugin/dev/tutor',
+      'Runner tùy chỉnh kiểu cũ cần được viết lại thành runner dạng plugin trước khi liên kết. Xem tài liệu plugin: ',
     fieldDropped:
       'Các trường hoặc mục cũ không nhận dạng được đã bị loại khỏi cấu hình đang dùng; giá trị gốc được lưu trong bản sao lưu di chuyển.',
     valueRepaired:
