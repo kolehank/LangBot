@@ -113,3 +113,25 @@ SDK 修改：`sdk/src/langbot_plugin/runtime/plugin/worker_launcher.py`（Darwin
 - **隔离矩阵工具**：新增 `tools/runners/local_multi_isolation_matrix.py`，自动发现一个空间中的 bot/pipeline/provider 并用另一个空间 header 做只读探测；当前实例运行结果：`status=pass, cross_checks=11, failures=[]`。
 - **P1 管理/配额现状**：重命名/归档/退出/owner 转让 API 与计划中的软删除语义已实现；前端 rename/delete/leave 使用 prompt/confirm（待正式对话框），owner 转让暂无 UI。bots/pipelines/extensions 按每 Workspace 计数限制；存储/沙箱/插件资源配额仍为实例级，未新增空间级配额。
 - **最终检查（2026-12-18）**：后端定向单测 390 passed；前端 build 通过、unit 335/335；`ruff`/`check_module_graph` 通过；5300 重启无启动 ERROR；隔离矩阵 pass；市场只读安装保持开启，自动升级仍关闭。
+
+
+## 10. PostgreSQL 资源矩阵与 Box 双空间验证（2026-12-18）
+
+### PostgreSQL 全资源取样（临时 PG15，独立数据库）
+
+- 启动：临时 PostgreSQL 15 + 全新数据库，`PLUGIN__ENABLE=false`；Core 启动无 RLS/权限错误。
+- 初始化账号 + 创建两个本地空间（PG A / PG B）成功。
+- 在 PG A 创建：bot、pipeline、model provider、API key、image（`file.image.upload`）；随后用 PG B 的 `X-Workspace-Id` 请求：
+  - bot/pipeline/provider → **404**
+  - API key 详情 → **404**
+  - image key → **404**（PG A 自身 200）
+  - `local_multi_isolation_matrix.py`：**pass，cross_checks=4，failures=[]**
+- 未覆盖：knowledge base（PG 实例未安装 KnowledgeEngine 插件，创建需要 plugin id；插件被关闭）、Agent run/transcript、Box 沙箱、plugin runtime（本 PG 验证关闭了插件运行时）。
+- 配置污染：PG 验证期间环境变量覆盖会写回 `data/config.yaml`；测试结束后已从备份恢复本地 `sqlite/5300/plugin enable/space marketplace` 配置。
+
+### Box 双空间
+
+- 本机实测两个 Workspace 的 `GET /api/v1/box/runtime-status` 均 **200**（docker backend available）。
+- `GET /api/v1/box/sessions` 两空间均空；Box 没有公开的“创建/执行 sandbox session” HTTP 管理操作，实际双空间并发 sandbox/session/exec/checkpoint 无法通过 HTTP 直接触发。
+- Box 单测：`tests/unit_tests/box` **538 passed**，1 个既有 hypothesis macOS `/private` 路径失败、3 个既有 cloud billing fixture error；没有发现多 Workspace 相关回归。
+- **结论：Box 的 Workspace 作用域逻辑（admission/context）已有单测覆盖并通过；真实双空间并发沙箱仍未完成，列为上线前残留验证。**
