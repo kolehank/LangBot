@@ -795,6 +795,9 @@ function NavItems({
           };
 
           const renderItem = (item: SidebarEntityItem) => {
+            const itemKey = isExtensionsCategory
+              ? `${item.extensionType}:${item.id}`
+              : item.id;
             const itemRoute =
               item.kind === 'workflow'
                 ? `/home/workflows?id=${encodeURIComponent(item.id)}`
@@ -804,7 +807,7 @@ function NavItems({
             if (inPopover) {
               return (
                 <button
-                  key={item.id}
+                  key={itemKey}
                   type="button"
                   className={cn(
                     'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-left',
@@ -872,7 +875,7 @@ function NavItems({
             // Normal sidebar sub-item rendering
             return (
               <SidebarMenuSubItem
-                key={item.id}
+                key={itemKey}
                 className={itemIsPluginType ? 'group/plugin-item relative' : ''}
               >
                 <Tooltip delayDuration={500}>
