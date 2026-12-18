@@ -112,15 +112,17 @@ function ReleaseSection({
             </Badge>
           )}
           <span className="text-xs text-muted-foreground">{release.date}</span>
-          <a
-            href={changelogPageUrl(locale, release.version)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
-          >
-            {t('version.viewOnWebsite')}
-            <ExternalLink className="size-3" />
-          </a>
+          {changelogPageUrl(locale, release.version) && (
+            <a
+              href={changelogPageUrl(locale, release.version)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {t('version.viewOnWebsite')}
+              <ExternalLink className="size-3" />
+            </a>
+          )}
         </div>
         {summary && (
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -301,7 +303,7 @@ export default function NewVersionDialog({
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               {t('common.close')}
             </Button>
-            {showUpdateHeader && (
+            {showUpdateHeader && updateDocsUrl && (
               <Button
                 onClick={() => window.open(updateDocsUrl, '_blank')}
                 className="gap-2"

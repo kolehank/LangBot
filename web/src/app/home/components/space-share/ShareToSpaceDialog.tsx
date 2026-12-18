@@ -294,12 +294,14 @@ export default function ShareToSpaceDialog({
                     id: result.submission.item_id,
                   })}
             </div>
-            <Button asChild variant="outline">
-              <a href={reviewURL} target="_blank" rel="noreferrer">
-                {t('spaceShare.viewProgress')}
-                <ExternalLink className="ml-1 size-3.5" />
-              </a>
-            </Button>
+            {reviewURL && (
+              <Button asChild variant="outline">
+                <a href={reviewURL} target="_blank" rel="noreferrer">
+                  {t('spaceShare.viewProgress')}
+                  <ExternalLink className="ml-1 size-3.5" />
+                </a>
+              </Button>
+            )}
           </div>
         ) : ctxLoading ? (
           <div className="flex justify-center py-10">

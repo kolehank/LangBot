@@ -400,16 +400,18 @@ lbctl --endpoint ${cliEndpoint} bot list`;
             title={t('common.cliTitle')}
             description={t('common.cliHint')}
             actions={
-              <Button variant="outline" size="sm" className="gap-2" asChild>
-                <a
-                  href={cliDownloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Download className="size-4" />
-                  {t('common.cliDownload')}
-                </a>
-              </Button>
+              cliDownloadUrl ? (
+                <Button variant="outline" size="sm" className="gap-2" asChild>
+                  <a
+                    href={cliDownloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Download className="size-4" />
+                    {t('common.cliDownload')}
+                  </a>
+                </Button>
+              ) : undefined
             }
           >
             <div className="space-y-2 px-4 py-3.5">
@@ -653,15 +655,20 @@ Authorization: Bearer <your-api-key>`}
               </div>
             </div>
             <p className="text-xs text-muted-foreground">
-              {t('common.cliCreatedKeyHint')}{' '}
-              <a
-                href={cliDownloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-primary underline-offset-4 hover:underline"
-              >
-                {t('common.cliDownload')}
-              </a>
+              {t('common.cliCreatedKeyHint')}
+              {cliDownloadUrl && (
+                <>
+                  {' '}
+                  <a
+                    href={cliDownloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    {t('common.cliDownload')}
+                  </a>
+                </>
+              )}
             </p>
           </div>
           <DialogFooter>
