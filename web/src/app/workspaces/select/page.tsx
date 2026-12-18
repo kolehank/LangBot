@@ -22,7 +22,7 @@ import {
 import { LanguageSelector } from '@/components/ui/language-selector';
 import { useLocalWorkspaceCapabilities } from '@/hooks/useLocalWorkspaceCapabilities';
 import { openCreateLocalWorkspaceDialog } from '@/app/home/components/workspace-settings/local-workspace-dialog-store';
-import LocalCreateWorkspaceDialog from '@/app/home/components/workspace-settings/LocalCreateWorkspaceDialog';
+import LocalWorkspaceDialog from '@/app/home/components/workspace-settings/LocalWorkspaceDialog';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 function safeReturnPath(value: string | null): string {
@@ -203,7 +203,7 @@ export default function WorkspaceSelectPage() {
           )}
         </CardContent>
       </Card>
-      <LocalCreateWorkspaceDialog />
+      <LocalWorkspaceDialog />
     </div>
   );
 }

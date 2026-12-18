@@ -75,7 +75,7 @@ import WorkspaceSwitcher, {
   OPEN_WORKSPACE_SETTINGS_EVENT,
 } from '@/app/home/components/workspace-settings/WorkspaceSwitcher';
 import LocalWorkspaceMenu from '@/app/home/components/workspace-settings/LocalWorkspaceMenu';
-import LocalCreateWorkspaceDialog from '@/app/home/components/workspace-settings/LocalCreateWorkspaceDialog';
+import LocalWorkspaceDialog from '@/app/home/components/workspace-settings/LocalWorkspaceDialog';
 import { useLocalWorkspaceCapabilities } from '@/hooks/useLocalWorkspaceCapabilities';
 import WorkspacePlanBadge from '@/app/home/components/workspace-settings/WorkspacePlanBadge';
 const CloudPlansDialog = lazy(
@@ -2622,7 +2622,7 @@ export default function HomeSidebar({
         fallbackRelease={latestRelease}
       />
       <SidebarGuide />
-      <LocalCreateWorkspaceDialog />
+      <LocalWorkspaceDialog />
     </>
   );
 }
