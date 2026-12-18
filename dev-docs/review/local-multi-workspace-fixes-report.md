@@ -135,3 +135,33 @@ SDK 修改：`sdk/src/langbot_plugin/runtime/plugin/worker_launcher.py`（Darwin
 - `GET /api/v1/box/sessions` 两空间均空；Box 没有公开的“创建/执行 sandbox session” HTTP 管理操作，实际双空间并发 sandbox/session/exec/checkpoint 无法通过 HTTP 直接触发。
 - Box 单测：`tests/unit_tests/box` **538 passed**，1 个既有 hypothesis macOS `/private` 路径失败、3 个既有 cloud billing fixture error；没有发现多 Workspace 相关回归。
 - **结论：Box 的 Workspace 作用域逻辑（admission/context）已有单测覆盖并通过；真实双空间并发沙箱仍未完成，列为上线前残留验证。**
+
+
+## 11. Box 双空间 harness、PG 知识库与 Agent 表隔离补测（2026-12-18）
+
+### Box 双空间集成 harness
+
+- 新增 `tests/unit_tests/box/test_box_local_multi_workspace.py`，使用 in-process `BoxRuntime` + `InProcessBoxRuntimeClient(namespace_sessions=True)`：
+  - 两个 Workspace 各自创建/绑定会话，物理 session id 不同；各自 `sessions` 只看到自己的逻辑会话。
+  - 两个 Workspace 各自 `execute_tool` 成功；删除 A 的会话后 B 仍存在。
+  - checkpoint head 元数据（`WorkspaceCheckpoints.current`）按 Workspace 隔离。
+- 结果：**2 passed**；未发现需要修复的 Box 多空间缺陷。
+
+### PostgreSQL 知识库（安装 LangRAG）
+
+- 临时 PG15 实例启用插件运行时，在 PG A 安装 `langbot-team/LangRAG` 0.2.7 并创建知识库（`defer_initialization=true`）。
+- 交叉验证：
+  - A `GET /api/v1/knowledge/bases` 可见 KB；B 列表为空。
+  - A `GET /api/v1/knowledge/bases/<kb>` 与 `/files` → **200**；B 同请求 → **404**。
+  - A `GET /api/v1/knowledge/engines` 包含 LangRAG；B 为空（插件安装按 Workspace 隔离）。
+- 结果：**KB 跨空间隔离通过**；未发现需要修复的缺陷。
+
+### Agent run / transcript / event_log 表隔离
+
+- 新增 `tests/unit_tests/agent/test_local_multi_workspace_agent_tables.py`，用真实 SQLite schema 写入 A/B 两个 Workspace 的同名 conversation 记录，验证：
+  - `TranscriptStore.page_transcript` / `search_transcript`
+  - `EventLogStore.page_events` / `has_events_before`
+  - `RunLedgerStore.get_run(workspace_uuid=...)` / `list_runs(workspace_id=...)`
+  - 均只返回指定 Workspace。
+- 加固：`EventLogStore.get_event` 新增可选 `workspace_id` 过滤参数（向后兼容；`event_get` 仍保留原有 run scope 校验）。
+- 结果：新增测试 **1 passed**；连同事件/运行 API 鉴权与 Box harness，相关测试 **20 passed**；无回归。

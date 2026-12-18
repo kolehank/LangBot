@@ -197,17 +197,23 @@ class EventLogStore:
     async def get_event(
         self,
         event_id: str,
+        *,
+        workspace_id: str | None = None,
     ) -> dict[str, typing.Any] | None:
-        """Get a single event by ID.
+        """Get a single event by ID, optionally scoped to a Workspace.
 
         Args:
             event_id: Event ID
+            workspace_id: Optional Workspace scope filter
 
         Returns:
             Event record as dict, or None if not found
         """
         async with self._session_factory() as session:
-            result = await session.execute(sqlalchemy.select(EventLog).where(EventLog.event_id == event_id))
+            statement = sqlalchemy.select(EventLog).where(EventLog.event_id == event_id)
+            if workspace_id is not None:
+                statement = statement.where(EventLog.workspace_id == workspace_id)
+            result = await session.execute(statement)
             row = result.scalars().first()
             if row is None:
                 return None
