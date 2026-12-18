@@ -12,19 +12,19 @@
 
 | 分支 | 流向 | 职责 |
 |---|---|---|
-| `rebrand` | 本地 → `origin` / `dstech` | **白标开发线**（当前使用中）；唯一合并 `upstream/master` 的分支；所有白标提交先落这里 |
+| `rebrand` | 本地 → `origin` | **公开白标开发线**；唯一合并 `upstream/master` 的分支；所有白标产品改动先落这里 |
+| `develop` | 本地 → `dstech` | **日常业务开发分支**（内网交付主线）；接收 `rebrand` 同步，日常业务/定制开发在这里提交；**永不推送 `origin`** |
 | `sync/upstream-YYYYMMDD` | 临时分支 → `origin` PR / 合回 `rebrand` | 从 `rebrand` 切出，专门合上游、解冲突、跑回归 |
-| `release/x.y.z` | `origin` / `dstech` | 从 `rebrand` 切出的发布候选，只做冻结、版本号和发布修复 |
+| `release/x.y.z` | `origin` / `dstech` | 发布候选：公开发布从 `rebrand` 切，内网交付从 `develop` 切；只做冻结、版本号和发布修复 |
 | `origin/master` | GitHub | 公开发布基线；只接收 `release/*` 合并和 DSimbot tag |
 | `dstech/master` | 内网 Git | 内网交付基线；只接收 `release/*` 合并和 tag |
-| `develop`（可选，仅 `dstech`） | 内网 Git | 出现不适合公开的内部定制内容时，从白标线切出并在 `dstech` 维护；**永不推送 `origin`** |
 
 规则：
 
 1. **上游同步只在 `rebrand` 线上做**，且使用 `git merge`，不要 rebase、不要用 `read-tree`/复制树重建历史。merge 会保留与上游的 merge-base，下一次同步只处理增量。
-2. **`rebrand` 是公开白标线**：不放入客户私有配置、内部评估截图或业务数据。真正内部的资料放到 `dstech` 的 `develop`（如启用），或保持本地不提交（`RESEARCH.md`、`reports/` 已加入 `.gitignore`）。
-3. **`rebrand → dstech` 单向交付**。内网侧通用修复回流公开线时只 `cherry-pick` 单个产品性提交；禁止 `git merge develop` 进 `rebrand`，否则内部资料进入公开历史。
-4. `master` 不参与日常开发；发布通过 `release/*` 合入。当前本地 `master` 跟随 `dstech/master` 且落后于 `origin/master`，不要直接用 `master` 继续开发。
+2. **`rebrand` 是公开白标线**：不放入客户私有配置、内部评估截图或业务数据。真正内部的资料只留在 `develop` 和 `dstech`，或保持本地不提交（`RESEARCH.md`、`reports/` 已加入 `.gitignore`）。
+3. **`rebrand → develop` 单向同步**。上游同步验证完成后，把 `rebrand` 合并进 `develop` 再推 `dstech`；`develop` 是日常业务开发分支，允许在 `develop` 直接提交业务/定制改动。内网通用修复回流公开线时只 `cherry-pick` 单个产品性提交；禁止 `git merge develop` 进 `rebrand`，否则内部资料进入公开历史。
+4. `master` 不参与日常开发；发布通过 `release/*` 合入。公开发布从 `rebrand` 切 `release/*` 合入 `origin/master`；内网发布从 `develop` 切 `release/*` 合入 `dstech/master`。
 5. 上游同步前工作区必须干净（`git status --porcelain` 为空）；同步脚本会检查。
 
 ## 2. 上游同步固定流程
@@ -63,6 +63,11 @@ git commit -m "sync: merge upstream/master @ <upstream-sha>"
 
 git switch rebrand
 git merge --no-ff sync/upstream-YYYYMMDD
+
+# 同步给日常业务开发分支
+git switch develop
+git merge --no-ff rebrand
+git push dstech develop
 ```
 
 ## 3. 白标边界与冲突处理
@@ -108,11 +113,11 @@ python scripts/gates/check_module_graph.py
 
 发布流程：
 
-1. 从 `rebrand` 切 `release/vX.Y.Z`，只做版本冻结和发布修复；
+1. 公开发布从 `rebrand` 切 `release/vX.Y.Z`；内网交付从 `develop` 切 `release/vX.Y.Z`，只做版本冻结和发布修复；
 2. 在 `release` 上跑完整相关回归；
 3. 公开线：`release` 以 `--no-ff` 合入 `origin/master`，在合并后的 commit 上打 DSimbot tag（如 `vX.Y.Z-dsimbot.N`，不要复用上游 tag）；
-4. 内网交付：同样把 `release` 以 `--no-ff` 合入 `dstech/master` 并打 tag；推送前确认 `origin` 不含内部资料；
-5. 发布后 `rebrand` 继续接收后续白标/上游同步；`develop`（如启用）继续接收内网改动，必要修复 cherry-pick 回 `rebrand`。
+4. 内网交付：`release` 以 `--no-ff` 合入 `dstech/master` 并打 tag；推送前确认 `origin` 不含内部资料；
+5. 发布后 `develop` 继续作为日常业务开发分支，定期合并 `rebrand`；公开线 `rebrand` 继续接收上游同步，必要修复从 `develop` cherry-pick 回 `rebrand`。
 
 ## 5. 防回归与防泄漏
 
@@ -136,16 +141,22 @@ follow-up: 待补白标、待回流提交、待交付 dstech 项
 
 ## 7. 首次启用建议（当前仓库状态）
 
-当前本地 `rebrand` 领先 `origin/master` 7 个提交、落后 `upstream/master` 23 个提交（以实际 fetch 为准）。建议按以下顺序启用：
+- `rebrand` 已完成首次上游同步（merge `upstream/master @ 050d57218`），并合并回 `rebrand`。
+- `dstech/develop` 已创建并与 `rebrand` 对齐，本地 `develop` 跟踪 `dstech/develop`；后续**日常业务开发在 `develop` 进行**。
+- `rebrand` 只用于公开白标线、上游同步和需要进入公开版本的产品改动；上游同步后在 `rebrand` 验证，再合并到 `develop`。
+- `origin/rebrand` 尚未推送；需要公开发布时再按发布流程推送 `rebrand` / `release/*`。
 
 ```bash
-# 1) 安装推送防呆钩子
-./scripts/install-git-hooks.sh
+# 日常开发
+git switch develop
+# ... 提交业务/定制改动 ...
+git push dstech develop
 
-# 2) 把当前白标线推到公开 fork（先确认 origin 仓库可见性）
-git push -u origin rebrand
-
-# 3) 首次同步上游（会创建 sync/upstream-* 分支并停冲突处）
+# 上游同步（在公开白标线）
 git switch rebrand
 ./scripts/whitelabel/sync-upstream.sh upstream/master
+# 解冲突/验证后合回 rebrand，再同步到 develop
+git switch develop
+git merge --no-ff rebrand
+git push dstech develop
 ```
