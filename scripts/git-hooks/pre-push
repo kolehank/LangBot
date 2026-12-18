@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Pre-push guard for DSimbot white-label branches.
+#
+# - Public reverse (origin/GitHub) only accepts release/whitelabel branches and
+#   blocks internal notes.
+# - Every push runs the fast whitelabel residual check.
+#
+# Bypass: SKIP_HOOKS=1 git push ...  (use only with full knowledge of the impact)
+#         SKIP_WHITELABEL_CHECK=1 git push ...
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+# shellcheck source=scripts/git-hooks/common.sh
+source "$ROOT/scripts/git-hooks/common.sh"
+
+if hook_skip; then
+  exit 0
+fi
+
+cd "$ROOT"
+
+remote="${1:-origin}"
+while read -r _local_ref local_sha remote_ref remote_sha; do
+  if [[ "$local_sha" =~ ^0+$ ]]; then
+    continue
+  fi
+  log_step "pre-push ($remote ${remote_ref#refs/heads/})"
+  public_push_guard "$remote" "$remote_ref" "$local_sha" "$remote_sha"
+done
+
+if [[ "${SKIP_WHITELABEL_CHECK:-}" != "1" ]]; then
+  log_step "DSimbot whitelabel residual check"
+  python3 "$ROOT/scripts/whitelabel/check.py"
+fi
+
+log_ok "pre-push passed"

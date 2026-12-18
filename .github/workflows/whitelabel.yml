@@ -1,0 +1,37 @@
+name: Whitelabel
+
+on:
+  push:
+    branches:
+      - master
+      - rebrand
+      - "whitelabel/**"
+      - "release/**"
+      - "sync/upstream-*"
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: DSimbot whitelabel check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Whitelabel residual check
+        run: python3 scripts/whitelabel/check.py
+
+      - name: Git hook coverage checks
+        run: bash scripts/test-git-hooks.sh

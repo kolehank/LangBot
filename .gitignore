@@ -77,3 +77,7 @@ r.ps1
 
 # SDK project template (sdk/) ships an editor config example
 !sdk/src/langbot_plugin/assets/templates/.vscode
+
+# DSimbot internal notes (never push to origin)
+RESEARCH.md
+reports/
