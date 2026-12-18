@@ -29,6 +29,7 @@ import type {
   SessionPushWebhook,
 } from '@/app/infra/entities/session';
 import { BaseHttpClient, type RequestConfig } from './BaseHttpClient';
+import { getActiveWorkspaceUuid } from './workspaceContext';
 import { resolveBackendBaseUrl } from './backendUrl';
 import { notifyAfterModelConfigurationChange } from './modelConfigEvents';
 import type { ComponentManifest } from '@/app/infra/entities/common';
@@ -1766,17 +1767,25 @@ export class BackendClient extends BaseHttpClient {
     );
   }
 
+  private publicWorkspaceQuery(): string {
+    const workspaceUuid = getActiveWorkspaceUuid();
+    return workspaceUuid
+      ? `?workspace_uuid=${encodeURIComponent(workspaceUuid)}`
+      : '';
+  }
+
   public getPluginAssetURL(
     author: string,
     name: string,
     filepath: string,
   ): string {
+    const query = this.publicWorkspaceQuery();
     if (this.instance.defaults.baseURL === '/') {
-      return `${window.location.origin}/api/v1/plugins/${author}/${name}/assets/${filepath}`;
+      return `${window.location.origin}/api/v1/plugins/${author}/${name}/assets/${filepath}${query}`;
     }
     return (
       this.instance.defaults.baseURL +
-      `/api/v1/plugins/${author}/${name}/assets/${filepath}`
+      `/api/v1/plugins/${author}/${name}/assets/${filepath}${query}`
     );
   }
 
@@ -1856,13 +1865,15 @@ export class BackendClient extends BaseHttpClient {
   }
 
   public getPluginIconURL(author: string, name: string): string {
+    const query = this.publicWorkspaceQuery();
     if (this.instance.defaults.baseURL === '/') {
       const url = window.location.href;
       const baseURL = url.split('/').slice(0, 3).join('/');
-      return `${baseURL}/api/v1/plugins/${author}/${name}/icon`;
+      return `${baseURL}/api/v1/plugins/${author}/${name}/icon${query}`;
     }
     return (
-      this.instance.defaults.baseURL + `/api/v1/plugins/${author}/${name}/icon`
+      this.instance.defaults.baseURL +
+      `/api/v1/plugins/${author}/${name}/icon${query}`
     );
   }
 

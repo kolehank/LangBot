@@ -22,6 +22,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
+import { EXTERNAL_SERVICES_ENABLED } from '@/app/infra/brand';
 import langbotIcon from '@/app/assets/dsimbot-logo.webp';
 import { httpClient } from '@/app/infra/http/HttpClient';
 import { rememberSpaceBindReturnPath } from '@/app/infra/space-bind-return';
@@ -88,6 +89,7 @@ function Section({
  * alert emails: signing in with a LangBot Account is the zero-config path.
  */
 function SignInCta() {
+  if (!EXTERNAL_SERVICES_ENABLED) return null;
   const { t, i18n } = useTranslation();
   const [busy, setBusy] = useState(false);
   const docsLanguage = i18n.language?.startsWith('zh')

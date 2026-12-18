@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { AlertCircle, ArrowRight, Building2, Loader2 } from 'lucide-react';
+import { AlertCircle, ArrowRight, Building2, Loader2, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import langbotIcon from '@/app/assets/dsimbot-logo.webp';
@@ -20,6 +20,9 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { LanguageSelector } from '@/components/ui/language-selector';
+import { useLocalWorkspaceCapabilities } from '@/hooks/useLocalWorkspaceCapabilities';
+import { openCreateLocalWorkspaceDialog } from '@/app/home/components/workspace-settings/local-workspace-dialog-store';
+import LocalCreateWorkspaceDialog from '@/app/home/components/workspace-settings/LocalCreateWorkspaceDialog';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 function safeReturnPath(value: string | null): string {
@@ -39,6 +42,7 @@ export default function WorkspaceSelectPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const workspaces = useWorkspaceBootstrap();
+  const localWorkspaceCapabilities = useLocalWorkspaceCapabilities();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [selectingUuid, setSelectingUuid] = useState<string | null>(null);
@@ -174,6 +178,19 @@ export default function WorkspaceSelectPage() {
                   </button>
                 );
               })}
+              {localWorkspaceCapabilities.enabled &&
+                localWorkspaceCapabilities.creationEnabled && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full gap-2"
+                    data-testid="workspace-select-create"
+                    onClick={() => openCreateLocalWorkspaceDialog()}
+                  >
+                    <Plus className="size-4" />
+                    {t('localWorkspace.create')}
+                  </Button>
+                )}
               <Button
                 type="button"
                 variant="ghost"
@@ -186,6 +203,7 @@ export default function WorkspaceSelectPage() {
           )}
         </CardContent>
       </Card>
+      <LocalCreateWorkspaceDialog />
     </div>
   );
 }

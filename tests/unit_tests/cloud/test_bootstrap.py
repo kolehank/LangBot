@@ -135,12 +135,28 @@ def _cloud_config() -> dict:
 async def test_no_closed_entry_point_selects_oss_singleton_even_if_edition_says_cloud():
     deployment = await resolve_deployment(
         instance_uuid='instance-a',
-        instance_config={'system': {'edition': 'cloud'}},
+        instance_config={'system': {'edition': 'cloud', 'multi_workspace': {'enabled': False}}},
         entry_points=lambda: _EntryPoints(),
     )
 
     assert isinstance(deployment, OpenSourceDeployment)
     assert deployment.multi_workspace_enabled is False
+
+
+async def test_no_closed_entry_point_defaults_to_local_multi_workspace():
+    from langbot.pkg.cloud.local_multi import LocalMultiWorkspaceDeployment
+
+    deployment = await resolve_deployment(
+        instance_uuid='instance-a',
+        instance_config={'system': {'edition': 'cloud'}},
+        entry_points=lambda: _EntryPoints(),
+    )
+
+    assert isinstance(deployment, LocalMultiWorkspaceDeployment)
+    assert deployment.mode == 'oss'
+    assert deployment.multi_workspace_enabled is True
+    assert deployment.workspace_policy.local_directory is True
+    assert deployment.persistence_mode == 'oss_compat'
 
 
 async def test_verified_closed_entry_point_activates_cloud_policy():

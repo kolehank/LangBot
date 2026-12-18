@@ -899,8 +899,17 @@ export default function WizardPage() {
         ...configs[LOCAL_AGENT_RUNNER_ID],
       };
       const model = localConfig.model as { primary?: string } | undefined;
-      const modelUuid =
-        model?.primary || (await httpClient.getWizardRecommendedModel()).uuid;
+      let modelUuid = model?.primary;
+      if (!modelUuid) {
+        try {
+          modelUuid = (await httpClient.getWizardRecommendedModel()).uuid;
+        } catch {
+          // The hosted model service is closed in this build; fall back to a
+          // model already configured in the Workspace.
+          const { models } = await httpClient.getProviderLLMModels();
+          modelUuid = models[0]?.uuid;
+        }
+      }
       if (!modelUuid)
         throw new Error(t('wizard.aiEngine.defaultModelUnavailable'));
       setDefaultPreparationProgress(96);
@@ -1638,10 +1647,7 @@ function StepBotConfig({
       Boolean(webhookUrl),
     [adapterConfigItems, adapterConfigValues, webhookUrl],
   );
-  const receivedMessageWithoutLangBotAccount =
-    messageReceived && userInfo?.account_type !== 'space';
-  const receivedMessageSuccessfully =
-    messageReceived && !receivedMessageWithoutLangBotAccount;
+  const receivedMessageSuccessfully = messageReceived;
 
   // Stable callback ref
   const onAdapterConfigRef = useRef(onAdapterConfigChange);
@@ -1712,9 +1718,7 @@ function StepBotConfig({
                 receivedMessageSuccessfully ? 'bg-green-500' : 'bg-amber-500',
               )}
             >
-              {receivedMessageWithoutLangBotAccount ? (
-                <AlertTriangle className="size-3 text-white" />
-              ) : messageReceived ? (
+              {messageReceived ? (
                 <Check className="size-3 text-white" />
               ) : selectedAdapterName === 'web_page_bot' ? (
                 <MessageSquare className="size-3 text-white" />
@@ -1736,11 +1740,7 @@ function StepBotConfig({
                 )}
               >
                 {messageReceived
-                  ? t(
-                      receivedMessageWithoutLangBotAccount
-                        ? 'wizard.botConfig.messageReceivedLocalAccountWarning'
-                        : 'wizard.botConfig.messageReceived',
-                    )
+                  ? t('wizard.botConfig.messageReceived')
                   : selectedAdapterName === 'web_page_bot'
                     ? t('wizard.botConfig.pageBotTestPrompt')
                     : selectedAdapterName === 'http_bot'

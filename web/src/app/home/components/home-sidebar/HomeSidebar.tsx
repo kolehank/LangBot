@@ -74,6 +74,9 @@ import { Button } from '@/components/ui/button';
 import WorkspaceSwitcher, {
   OPEN_WORKSPACE_SETTINGS_EVENT,
 } from '@/app/home/components/workspace-settings/WorkspaceSwitcher';
+import LocalWorkspaceMenu from '@/app/home/components/workspace-settings/LocalWorkspaceMenu';
+import LocalCreateWorkspaceDialog from '@/app/home/components/workspace-settings/LocalCreateWorkspaceDialog';
+import { useLocalWorkspaceCapabilities } from '@/hooks/useLocalWorkspaceCapabilities';
 import WorkspacePlanBadge from '@/app/home/components/workspace-settings/WorkspacePlanBadge';
 const CloudPlansDialog = lazy(
   () => import('@/app/home/components/workspace-settings/CloudPlansDialog'),
@@ -1922,9 +1925,11 @@ export default function HomeSidebar({
   const { t } = useTranslation();
   const currentWorkspace = useCurrentWorkspace();
   const workspaces = useWorkspaceBootstrap();
+  const localWorkspaceCapabilities = useLocalWorkspaceCapabilities();
   const showWorkspaceSwitcher =
     workspaces.length > 1 ||
-    currentWorkspace?.workspace.source === 'cloud_projection';
+    currentWorkspace?.workspace.source === 'cloud_projection' ||
+    localWorkspaceCapabilities.enabled;
   // The account menu lists every settings section the dialog shows, in its order.
   const { navItems: settingsNavItems } = useSettingsNavItems();
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -2272,6 +2277,20 @@ export default function HomeSidebar({
                             )}
                           </DropdownMenuItem>
                         )}
+                      {localWorkspaceCapabilities.enabled && (
+                        <LocalWorkspaceMenu
+                          capabilities={localWorkspaceCapabilities}
+                          workspace={
+                            currentWorkspace
+                              ? {
+                                  uuid: currentWorkspace.workspace.uuid,
+                                  name: currentWorkspace.workspace.name,
+                                }
+                              : null
+                          }
+                          role={currentWorkspace?.membership.role}
+                        />
+                      )}
                     </>
                   }
                 />
@@ -2603,6 +2622,7 @@ export default function HomeSidebar({
         fallbackRelease={latestRelease}
       />
       <SidebarGuide />
+      <LocalCreateWorkspaceDialog />
     </>
   );
 }

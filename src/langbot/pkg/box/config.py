@@ -42,7 +42,11 @@ def get_box_config(ap: Any) -> dict:
         or not 0 <= agent.get('retention_days', 30) <= 36500
     ):
         raise BoxValidationError('Invalid box.agent_workspaces settings')
-    multi_workspace = getattr(getattr(ap, 'deployment', None), 'multi_workspace_enabled', False)
+    deployment = getattr(ap, 'deployment', None)
+    multi_workspace = bool(
+        getattr(deployment, 'multi_workspace_enabled', False)
+        and not getattr(deployment, 'local_multi_workspace', False)
+    )
     if agent.get('enabled') and (
         multi_workspace
         or (config.get('admission') or {}).get('required')

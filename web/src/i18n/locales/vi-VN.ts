@@ -5784,8 +5784,6 @@ const viVN = {
         'Bot đã được bật. Hãy gửi cho Bot một tin nhắn từ nền tảng nhắn tin để tiếp tục.',
       messageReceived:
         'Bot đã nhận được tin nhắn. Bạn có thể tiếp tục sang bước tiếp theo.',
-      messageReceivedLocalAccountWarning:
-        'Kết nối phía Bot đã được cấu hình đúng và đã nhận được tin nhắn. Vì bạn không đăng nhập bằng tài khoản DSimbot, lệnh gọi mô hình có thể thất bại; hãy tiếp tục sang bước tiếp theo để thêm mô hình của riêng bạn.',
       pageBotPreviewFailed:
         'Không thể tải cuộc trò chuyện thử nghiệm. Hãy lưu lại cấu hình để thử lại.',
       pageBotTestPrompt:

@@ -375,7 +375,9 @@ async def resolve_deployment(
     else:  # Python/importlib compatibility for dict-like EntryPoints
         candidates = list(discovered.get(CLOUD_BOOTSTRAP_ENTRY_POINT, ()))
     if not candidates:
-        deployment = OpenSourceDeployment()
+        from .local_multi import resolve_local_deployment
+
+        deployment = resolve_local_deployment(instance_config)
         deployment.validate_instance_config(instance_config)
         return deployment
     if len(candidates) != 1:

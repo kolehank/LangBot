@@ -146,6 +146,13 @@ system:
         max_pipelines: -1
         max_extensions: -1
         max_knowledge_bases: -1
+    # Self-hosted local multi-Workspace support (OSS). Account members can
+    # create and switch between local Workspaces on a single instance.
+    multi_workspace:
+        enabled: true
+        workspace_limit: 20
+        max_owned_per_account: 5
+        self_service_creation: true
     gc:
         # Long-running processes with a large heap rarely reach CPython's
         # automatic full-collection threshold, so cyclic garbage (for example
@@ -338,7 +345,7 @@ plugin:
     # Raise it for long-running tools; override with PLUGIN__TOOL_CALL_TIMEOUT_SECONDS.
     tool_call_timeout_seconds: 180.0
     runtime_ws_url: 'ws://langbot_plugin_runtime:5400/control/ws'
-    enable_marketplace: false
+    enable_marketplace: true
     # Console debug endpoint; its port is also passed to Core-managed Runtime
     # subprocesses as --ws-debug-port so a second Core
     # instance can listen elsewhere without Address already in use.
@@ -378,6 +385,7 @@ plugin:
         # delegated cgroup v2 controllers are available.
         require_hard_limits: false
     marketplace_upgrade:
+        # Keep ``plugins: []`` to disable automatic marketplace upgrades.
         # Operator-only bulk upgrade for multi-Workspace (Cloud) deployments.
         # After the shared Plugin Runtime connects, every installation of the
         # listed Marketplace plugins (author/name) that is behind the latest
@@ -601,9 +609,9 @@ box:
         sandbox_url: ''  # Custom sandbox proxy URL for self-hosted deployments (e.g. CubeSandbox); can also be set via E2B_SANDBOX_URL env var.
         template: ''  # Default template ID (e.g. 'base', 'python-3.11').
 space:
-    # Hosted service URLs. Empty by default: this deployment closes every
-    # DSimbot-hosted service (Space, models gateway, OAuth, marketplace).
-    url: ''
+    # Marketplace read/install API only. Models, OAuth, telemetry and release
+    # checks stay closed in this deployment.
+    url: 'https://space.langbot.app'
     models_gateway_api_url: ''
     oauth_authorize_url: ''
     disable_models_service: true

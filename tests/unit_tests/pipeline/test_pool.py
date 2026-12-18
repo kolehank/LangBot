@@ -509,3 +509,26 @@ class TestQueryPoolWorkspaceIsolation:
 
         assert len(pool.query_count_by_scope) == 2
         assert (contexts[0].instance_uuid, contexts[0].workspace_uuid, 1) not in pool.query_count_by_scope
+
+
+@pytest.mark.asyncio
+async def test_bot_context_resolver_is_preferred_over_singleton_fallback():
+    """Legacy adapters resolve their bot's Workspace before any default scope."""
+    from langbot.pkg.api.http.context import ExecutionContext
+
+    def _singleton_should_not_be_used():
+        raise AssertionError('singleton fallback must not run when the bot is resolved')
+
+    bot_context = ExecutionContext(
+        instance_uuid='instance-a',
+        workspace_uuid='workspace-b',
+        placement_generation=1,
+        bot_uuid='bot-b',
+    )
+    pool = QueryPool(
+        singleton_context_resolver=_singleton_should_not_be_used,
+        bot_context_resolver=lambda bot_uuid: bot_context if bot_uuid == 'bot-b' else None,
+    )
+    resolved = await pool.resolve_execution_context(None, bot_uuid='bot-b', pipeline_uuid=None)
+    assert resolved.workspace_uuid == 'workspace-b'
+    assert resolved.bot_uuid == 'bot-b'

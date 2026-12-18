@@ -348,6 +348,11 @@ class PersistenceManager:
 
     async def _install_oss_postgres_tenant_scope(self) -> None:
         """Default every OSS PostgreSQL transaction to its singleton Workspace."""
+        deployment = getattr(self.ap, 'deployment', None)
+        if deployment is not None and getattr(deployment, 'multi_workspace_enabled', False):
+            # Multi-Workspace requests/tasks carry an explicit tenant UoW; never
+            # inject the singleton default scope over them.
+            return
         engine = self.get_db_engine()
         if self._oss_scope_engine is engine:
             return

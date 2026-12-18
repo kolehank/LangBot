@@ -9,6 +9,7 @@ import {
   Radar,
 } from 'lucide-react';
 import { httpClient, systemInfo } from '@/app/infra/http/HttpClient';
+import { EXTERNAL_SERVICES_ENABLED } from '@/app/infra/brand';
 import {
   LangBotModelAvailabilityItem,
   ModelProvider,
@@ -229,7 +230,10 @@ export default function ProviderCard({
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-1 sm:ml-2">
-              {isLangBotModels && isWorkspaceOwner && !ownerSpaceBound && (
+              {EXTERNAL_SERVICES_ENABLED &&
+                isLangBotModels &&
+                isWorkspaceOwner &&
+                !ownerSpaceBound && (
                 <Button
                   variant="outline"
                   size="sm"

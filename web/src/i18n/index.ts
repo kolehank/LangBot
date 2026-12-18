@@ -12,6 +12,7 @@ import viVN from './locales/vi-VN';
 import esES from './locales/es-ES';
 import ruRU from './locales/ru-RU';
 import ptBR from './locales/pt-BR';
+import localWorkspace from './local-workspace';
 import { toSupportedLanguage } from './supported-language';
 
 i18n
@@ -20,31 +21,31 @@ i18n
   .init({
     resources: {
       'en-US': {
-        translation: { ...enUS, botSetup: botSetup['en-US'] },
+        translation: { ...enUS, botSetup: botSetup['en-US'], localWorkspace: localWorkspace['en-US'] },
       },
       'zh-Hans': {
-        translation: { ...zhHans, botSetup: botSetup['zh-Hans'] },
+        translation: { ...zhHans, botSetup: botSetup['zh-Hans'], localWorkspace: localWorkspace['zh-Hans'] },
       },
       'zh-Hant': {
-        translation: { ...zhHant, botSetup: botSetup['zh-Hant'] },
+        translation: { ...zhHant, botSetup: botSetup['zh-Hant'], localWorkspace: localWorkspace['zh-Hant'] },
       },
       'ja-JP': {
-        translation: { ...jaJP, botSetup: botSetup['ja-JP'] },
+        translation: { ...jaJP, botSetup: botSetup['ja-JP'], localWorkspace: localWorkspace['ja-JP'] },
       },
       'th-TH': {
-        translation: { ...thTH, botSetup: botSetup['th-TH'] },
+        translation: { ...thTH, botSetup: botSetup['th-TH'], localWorkspace: localWorkspace['th-TH'] },
       },
       'vi-VN': {
-        translation: { ...viVN, botSetup: botSetup['vi-VN'] },
+        translation: { ...viVN, botSetup: botSetup['vi-VN'], localWorkspace: localWorkspace['vi-VN'] },
       },
       'es-ES': {
-        translation: { ...esES, botSetup: botSetup['es-ES'] },
+        translation: { ...esES, botSetup: botSetup['es-ES'], localWorkspace: localWorkspace['es-ES'] },
       },
       'ru-RU': {
-        translation: { ...ruRU, botSetup: botSetup['ru-RU'] },
+        translation: { ...ruRU, botSetup: botSetup['ru-RU'], localWorkspace: localWorkspace['ru-RU'] },
       },
       'pt-BR': {
-        translation: { ...ptBR, botSetup: botSetup['pt-BR'] },
+        translation: { ...ptBR, botSetup: botSetup['pt-BR'], localWorkspace: localWorkspace['pt-BR'] },
       },
     },
     fallbackLng: 'zh-Hans',

@@ -222,8 +222,8 @@ class UserService:
             )
 
     def _uses_control_plane_directory(self) -> bool:
-        workspace_service = getattr(self.ap, 'workspace_service', None)
-        return bool(workspace_service is not None and workspace_service.policy.multi_workspace_enabled)
+        deployment = getattr(self.ap, 'deployment', None)
+        return getattr(deployment, 'mode', 'oss') == 'cloud'
 
     async def _verify_password(self, hashed_password: str, password: str) -> None:
         if self._password_hash_lock.locked():
@@ -337,9 +337,7 @@ class UserService:
         return 'langbot-core', f'langbot-instance:{instance_uuid}'
 
     def _legacy_local_tokens_allowed(self) -> bool:
-        workspace_service = getattr(self.ap, 'workspace_service', None)
-        policy = getattr(workspace_service, 'policy', None)
-        return getattr(policy, 'multi_workspace_enabled', False) is not True
+        return not self._uses_control_plane_directory()
 
     async def create_user(self, user_email: str, password: str) -> None:
         """Create the first local Account and Workspace owner atomically."""
@@ -1055,7 +1053,7 @@ class UserService:
         workspace_service = getattr(self.ap, 'workspace_service', None)
         if (
             workspace_service is None
-            or workspace_service.policy.multi_workspace_enabled
+            or self._uses_control_plane_directory()
             or account.source != user.AccountSource.LOCAL.value
             or account.account_type != 'local'
             or account.space_account_uuid is not None

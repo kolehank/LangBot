@@ -56,11 +56,13 @@ class FilesRouterGroup(group.RouterGroup):
             image_bytes = await self.ap.storage_mgr.resolve_public_object(
                 image_key,
                 expected_owner_type='upload_image',
+                workspace_uuid=request_context.workspace_uuid,
             )
             if image_bytes is None:
                 image_bytes = await self.ap.storage_mgr.resolve_public_object(
                     image_key,
                     expected_owner_type='bot_log',
+                    workspace_uuid=request_context.workspace_uuid,
                 )
             if image_bytes is None:
                 return quart.Response(status=404)

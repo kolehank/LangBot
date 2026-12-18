@@ -126,6 +126,7 @@ class QueryPool:
     def __init__(
         self,
         singleton_context_resolver: SingletonContextResolver | None = None,
+        bot_context_resolver: typing.Callable[[str], typing.Any] | None = None,
         *,
         max_queries: int = 1000,
         max_queries_per_workspace: int = 100,
@@ -146,6 +147,7 @@ class QueryPool:
         self.dropped_query_count_by_scope: dict[QueryCounterKey, int] = {}
         self.condition = asyncio.Condition(self.pool_lock)
         self._singleton_context_resolver = singleton_context_resolver
+        self._bot_context_resolver = bot_context_resolver
         self.max_queries = max_queries
         self.max_queries_per_workspace = max_queries_per_workspace
 
@@ -234,6 +236,12 @@ class QueryPool:
     ) -> ExecutionContext:
         """Resolve an explicit scope or the opt-in OSS singleton scope."""
 
+        if execution_context is None and self._bot_context_resolver is not None:
+            resolved_context = self._bot_context_resolver(bot_uuid)
+            if inspect.isawaitable(resolved_context):
+                resolved_context = await resolved_context
+            if resolved_context is not None:
+                execution_context = resolved_context
         if execution_context is None:
             if self._singleton_context_resolver is None:
                 raise ExecutionContextRequiredError('ExecutionContext is required; no singleton resolver is configured')

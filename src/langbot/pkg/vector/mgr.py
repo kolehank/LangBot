@@ -257,17 +257,11 @@ class VectorDBManager:
 
         collection_id, legacy_vector_collection, workspace_source = row
         if legacy_vector_collection:
-            policy = getattr(self.ap, 'workspace_policy', None)
-            is_single_workspace = policy is not None and not getattr(
-                policy,
-                'multi_workspace_enabled',
-                True,
-            )
             is_local_workspace = workspace_source == persistence_workspace.WorkspaceSource.LOCAL.value
-            if is_single_workspace and is_local_workspace and isinstance(collection_id, str) and collection_id.strip():
+            if is_local_workspace and isinstance(collection_id, str) and collection_id.strip():
                 return collection_id
             self.ap.logger.warning(
-                'Ignored a legacy vector collection marker outside the local single-Workspace compatibility boundary.'
+                'Ignored a legacy vector collection marker outside the local Workspace compatibility boundary.'
             )
 
         return self.physical_collection_name(execution_context, knowledge_base_uuid)

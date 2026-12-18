@@ -5917,8 +5917,6 @@ const ptBR = {
         'O bot está ativado. Envie uma mensagem para ele pela sua plataforma de mensagens para continuar.',
       messageReceived:
         'O bot recebeu uma mensagem. Você pode avançar para a próxima etapa.',
-      messageReceivedLocalAccountWarning:
-        'A conexão do lado do bot está configurada corretamente e recebeu uma mensagem. Como você não entrou com uma Conta DSimbot, as chamadas de modelo podem falhar; avance para a próxima etapa para adicionar seu próprio modelo.',
       pageBotPreviewFailed:
         'Falha ao carregar o chat de teste. Salve a configuração novamente para tentar de novo.',
       pageBotTestPrompt:

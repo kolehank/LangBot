@@ -115,10 +115,14 @@ class MCPMount:
                 deployment = getattr(self.ap, 'deployment', None)
                 if deployment is not None and getattr(deployment, 'multi_workspace_enabled', False):
                     resolver = getattr(self.ap, 'entitlement_resolver', None)
-                    if resolver is None or identity.instance_uuid != resolver.instance_uuid:
-                        raise RuntimeError('Workspace entitlement resolver is unavailable')
-                    entitlement = await resolver.resolve(identity.workspace_uuid)
-                    entitlement_revision = entitlement.entitlement_revision
+                    if resolver is None:
+                        if not getattr(deployment, 'local_multi_workspace', False):
+                            raise RuntimeError('Workspace entitlement resolver is unavailable')
+                    else:
+                        if identity.instance_uuid != resolver.instance_uuid:
+                            raise RuntimeError('Workspace entitlement resolver is unavailable')
+                        entitlement = await resolver.resolve(identity.workspace_uuid)
+                        entitlement_revision = entitlement.entitlement_revision
             except Exception:
                 await send(
                     {

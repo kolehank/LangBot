@@ -109,15 +109,33 @@ class WorkspaceService:
 
         return await self._run(operation, session=session)
 
-    def _require_singleton(self, workspaces: list[Workspace]) -> Workspace:
+    def _select_local_default_workspace(self, workspaces: list[Workspace]) -> Workspace:
+        """Pick the singleton or the default local Workspace.
+
+        Local multi-Workspace mode keeps instance-scoped callers (Plugin Runtime
+        bootstrap, background loops that do not yet carry a Workspace) on the
+        dedicated ``default`` Workspace instead of inventing a selector.
+        """
         if not workspaces:
             raise WorkspaceNotFoundError('The local workspace has not been initialized')
-        if len(workspaces) != 1:
-            raise WorkspaceInvariantError(
-                f'Expected one local workspace for {self.instance_uuid!r}, found {len(workspaces)}'
+        active = [item for item in workspaces if item.status == WorkspaceStatus.ACTIVE.value]
+        if not active:
+            raise WorkspaceNotFoundError('No active local Workspace is available')
+        if len(active) == 1:
+            return active[0]
+        if getattr(self.policy, 'local_directory', False):
+            return next(
+                (item for item in active if item.slug == 'default'),
+                sorted(active, key=lambda item: item.created_at or item.slug)[0],
             )
-        self.ap._telemetry_default_workspace = workspaces[0].uuid
-        return workspaces[0]
+        raise WorkspaceInvariantError(
+            f'Expected one active local workspace for {self.instance_uuid!r}, found {len(active)}'
+        )
+
+    def _require_singleton(self, workspaces: list[Workspace]) -> Workspace:
+        selected = self._select_local_default_workspace(workspaces)
+        self.ap._telemetry_default_workspace = selected.uuid
+        return selected
 
     async def get_singleton_workspace(self, *, session: AsyncSession | None = None) -> Workspace:
         async def operation(repository: WorkspaceRepository) -> Workspace:
@@ -143,7 +161,8 @@ class WorkspaceService:
         )
         rows = (await session.execute(statement)).all()
         workspace = self._require_singleton([row[0] for row in rows])
-        return workspace, rows[0][1]
+        membership = next((row[1] for row in rows if row[0].uuid == workspace.uuid), None)
+        return workspace, membership
 
     async def get_execution_state(
         self,
@@ -318,13 +337,7 @@ class WorkspaceService:
             selected_uuid = workspace_uuid
             if selected_uuid is None:
                 workspaces = await repository.list_local_workspaces(self.instance_uuid)
-                if not workspaces:
-                    raise WorkspaceNotFoundError('The local workspace has not been initialized')
-                if len(workspaces) != 1:
-                    raise WorkspaceInvariantError(
-                        f'Expected one local workspace for {self.instance_uuid!r}, found {len(workspaces)}'
-                    )
-                selected_uuid = workspaces[0].uuid
+                selected_uuid = self._select_local_default_workspace(workspaces).uuid
 
             workspace = await repository.get_execution_projection(selected_uuid)
             if workspace is None:
@@ -443,7 +456,7 @@ class WorkspaceService:
         created_by_account_uuid: str | None = None,
         session: AsyncSession | None = None,
     ) -> Workspace:
-        """Create the OSS workspace, enforcing the one-workspace edition limit."""
+        """Create a local workspace, enforcing the active policy limit."""
 
         async def operation(repository: WorkspaceRepository) -> Workspace:
             current_count = await repository.count_local_workspaces(self.instance_uuid)
@@ -453,6 +466,11 @@ class WorkspaceService:
                 name=name,
                 slug=slug,
                 created_by_account_uuid=created_by_account_uuid,
+                workspace_uuid=(
+                    workspace_uuid_from_instance_id(self.instance_uuid)
+                    if current_count == 0
+                    else str(uuid.uuid4())
+                ),
             )
             repository.add_workspace(workspace)
             await repository.flush()
@@ -480,6 +498,8 @@ class WorkspaceService:
                 await repository.flush()
             elif len(workspaces) == 1:
                 workspace = workspaces[0]
+            elif getattr(self.policy, 'local_directory', False):
+                workspace = next((item for item in workspaces if item.slug == 'default'), workspaces[0])
             else:
                 raise WorkspaceInvariantError(f'Multiple local workspaces exist for instance {self.instance_uuid!r}')
             await self._ensure_execution_state(repository, workspace)
@@ -504,6 +524,8 @@ class WorkspaceService:
                 await repository.flush()
             elif len(workspaces) == 1:
                 workspace = workspaces[0]
+            elif getattr(self.policy, 'local_directory', False):
+                workspace = next((item for item in workspaces if item.slug == 'default'), workspaces[0])
             else:
                 raise WorkspaceInvariantError(f'Multiple local workspaces exist for instance {self.instance_uuid!r}')
 
@@ -585,9 +607,10 @@ class WorkspaceService:
         name: str,
         slug: str,
         created_by_account_uuid: str | None = None,
+        workspace_uuid: str | None = None,
     ) -> Workspace:
         return Workspace(
-            uuid=workspace_uuid_from_instance_id(self.instance_uuid),
+            uuid=workspace_uuid or workspace_uuid_from_instance_id(self.instance_uuid),
             instance_uuid=self.instance_uuid,
             name=name,
             slug=slug,
@@ -634,7 +657,11 @@ class WorkspaceService:
 
     def _require_directory_projection(self) -> None:
         deployment = getattr(self.ap, 'deployment', None)
-        if deployment is None or not getattr(deployment, 'multi_workspace_enabled', False):
+        if (
+            deployment is None
+            or not getattr(deployment, 'multi_workspace_enabled', False)
+            or getattr(deployment, 'local_multi_workspace', False)
+        ):
             return
         projection = getattr(self.ap, 'directory_projection_service', None)
         if projection is None:

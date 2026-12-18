@@ -3996,6 +3996,18 @@ class PlatformManager:
 
             return runtime_bot
 
+    def execution_context_for_bot(self, bot_uuid: str) -> ExecutionContext | None:
+        """Return the Workspace execution context of a loaded bot, if any.
+
+        Legacy adapters call ``query_pool.add_query`` without an explicit
+        ExecutionContext. Resolve it from the bot that is already loaded instead
+        of guessing a Workspace or falling back to the default one.
+        """
+        for bot in (*self.websocket_proxy_bots.values(), *self.bots):
+            if bot.bot_entity.uuid == bot_uuid:
+                return bot.execution_context
+        return None
+
     async def get_bot_by_uuid(
         self,
         context: ExecutionContext | RequestContext,

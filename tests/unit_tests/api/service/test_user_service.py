@@ -488,7 +488,7 @@ class TestUserServiceVerifyJwtToken:
 
         assert await service.verify_jwt_token(legacy_token) == 'legacy@example.com'
 
-        ap.workspace_service.policy.multi_workspace_enabled = True
+        ap.deployment = SimpleNamespace(mode='cloud')
         with pytest.raises(jwt.MissingRequiredClaimError):
             await service.verify_jwt_token(legacy_token)
 
@@ -701,6 +701,7 @@ class TestUserServiceCreateOrUpdateSpaceUser:
         persistence = SimpleNamespace(execute_async=AsyncMock())
         ap = SimpleNamespace(
             persistence_mgr=persistence,
+            deployment=SimpleNamespace(mode='cloud'),
             workspace_service=SimpleNamespace(policy=SimpleNamespace(multi_workspace_enabled=True)),
         )
         service = UserService(ap)
@@ -738,6 +739,7 @@ class TestUserServiceCreateOrUpdateSpaceUser:
         persistence = SimpleNamespace(execute_async=AsyncMock())
         ap = SimpleNamespace(
             persistence_mgr=persistence,
+            deployment=SimpleNamespace(mode='cloud'),
             workspace_service=SimpleNamespace(policy=SimpleNamespace(multi_workspace_enabled=True)),
         )
         service = UserService(ap)
@@ -760,6 +762,7 @@ class TestUserServiceCreateOrUpdateSpaceUser:
 
     async def test_cloud_invitation_registration_requires_space_identity(self):
         ap = SimpleNamespace(
+            deployment=SimpleNamespace(mode='cloud'),
             workspace_service=SimpleNamespace(policy=SimpleNamespace(multi_workspace_enabled=True)),
         )
         service = UserService(ap)

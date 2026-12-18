@@ -94,7 +94,7 @@ class BuildAppStage(stage.BootingStage):
                 deployment.manifest_provider,
                 ap.logger,
             )
-            if deployment.multi_workspace_enabled
+            if isinstance(deployment, cloud_bootstrap.VerifiedCloudDeployment)
             else None
         )
         ap.entitlement_resolver = (
@@ -103,7 +103,7 @@ class BuildAppStage(stage.BootingStage):
                 deployment.entitlement_provider,
                 deployment_admission=ap.deployment_admission.require_active,
             )
-            if deployment.multi_workspace_enabled
+            if isinstance(deployment, cloud_bootstrap.VerifiedCloudDeployment)
             else None
         )
 
@@ -204,7 +204,7 @@ class BuildAppStage(stage.BootingStage):
 
         from ...persistence import bot_command_migration
 
-        if deployment.multi_workspace_enabled:
+        if isinstance(deployment, cloud_bootstrap.VerifiedCloudDeployment):
             directory_projection_service = DirectoryProjectionService(
                 ap,
                 deployment.directory_provider,
@@ -233,6 +233,10 @@ class BuildAppStage(stage.BootingStage):
         )
         if not workspace_policy.multi_workspace_enabled:
             await workspace_service_inst.ensure_singleton_workspace()
+        elif getattr(deployment, 'local_multi_workspace', False):
+            from ...workspace.local_multi import ensure_default_local_workspace
+
+            await ensure_default_local_workspace(ap, workspace_service_inst)
         ap.workspace_service = workspace_service_inst
         await bot_command_migration.migrate_global_command_config(ap)
         lap('workspace_service')
@@ -244,28 +248,29 @@ class BuildAppStage(stage.BootingStage):
             await workspace_service_inst.prime_startup_execution_bindings()
             lap('startup_execution_bindings')
 
-            if not isinstance(deployment, cloud_bootstrap.VerifiedCloudDeployment):
-                raise RuntimeError('Multi-Workspace runtime requires a verified Cloud deployment')
-            cloud_model_catalog_service = CloudModelCatalogSyncService(
-                ap,
-                deployment.model_catalog_provider,
-                constants.instance_id,
-            )
-            await cloud_model_catalog_service.initialize()
-            lap('cloud_model_catalog')
-            ap.cloud_model_catalog_service = cloud_model_catalog_service
-            if deployment.sandbox_config_provider is not None:
-                from ...cloud.sandbox_config import CloudSandboxConfigSyncService
-
-                cloud_sandbox_config_service = CloudSandboxConfigSyncService(
+            if isinstance(deployment, cloud_bootstrap.VerifiedCloudDeployment):
+                cloud_model_catalog_service = CloudModelCatalogSyncService(
                     ap,
-                    deployment.sandbox_config_provider,
+                    deployment.model_catalog_provider,
                     constants.instance_id,
                 )
-                await cloud_sandbox_config_service.initialize()
-                lap('cloud_sandbox_config')
-                ap.cloud_sandbox_config_service = cloud_sandbox_config_service
-            ap.cloud_usage_reporter = deployment.usage_reporter
+                await cloud_model_catalog_service.initialize()
+                lap('cloud_model_catalog')
+                ap.cloud_model_catalog_service = cloud_model_catalog_service
+                if deployment.sandbox_config_provider is not None:
+                    from ...cloud.sandbox_config import CloudSandboxConfigSyncService
+
+                    cloud_sandbox_config_service = CloudSandboxConfigSyncService(
+                        ap,
+                        deployment.sandbox_config_provider,
+                        constants.instance_id,
+                    )
+                    await cloud_sandbox_config_service.initialize()
+                    lap('cloud_sandbox_config')
+                    ap.cloud_sandbox_config_service = cloud_sandbox_config_service
+                ap.cloud_usage_reporter = deployment.usage_reporter
+            elif not getattr(deployment, 'local_multi_workspace', False):
+                raise RuntimeError('Multi-Workspace runtime requires a verified Cloud deployment')
 
         # Persistence and the Workspace directory are both ready now. Open the
         # cheap global traceability gate if any Workspace already has tracing
@@ -290,7 +295,9 @@ class BuildAppStage(stage.BootingStage):
         ap.totp_service = totp_service.TotpService(ap)
 
         async def resolve_singleton_execution_context() -> ExecutionContext:
-            if workspace_policy.multi_workspace_enabled:
+            if workspace_policy.multi_workspace_enabled and not getattr(
+                deployment, 'local_multi_workspace', False
+            ):
                 raise WorkspaceRequiredError('Cloud runtime work requires an explicit Workspace context')
             binding = await workspace_service_inst.get_local_execution_binding()
             return ExecutionContext(
@@ -301,8 +308,16 @@ class BuildAppStage(stage.BootingStage):
             )
 
         concurrency_config = ap.instance_config.data.get('concurrency', {})
+        async def resolve_bot_execution_context(bot_uuid: str) -> ExecutionContext | None:
+            platform_mgr = getattr(ap, 'platform_mgr', None)
+            resolver = getattr(platform_mgr, 'execution_context_for_bot', None)
+            if not callable(resolver):
+                return None
+            return resolver(bot_uuid)
+
         ap.query_pool = pool.QueryPool(
             singleton_context_resolver=resolve_singleton_execution_context,
+            bot_context_resolver=resolve_bot_execution_context,
             max_queries=int(concurrency_config.get('pending_queries', 1000)),
             max_queries_per_workspace=int(concurrency_config.get('pending_queries_per_workspace', 100)),
         )

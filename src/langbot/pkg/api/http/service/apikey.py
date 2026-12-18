@@ -147,7 +147,9 @@ class ApiKeyService:
         key = result.first()
         return None if key is None else self._serialize(key)
 
-    async def authenticate_api_key(self, secret: str) -> ApiKeyIdentity | None:
+    async def authenticate_api_key(
+        self, secret: str, *, requested_workspace_uuid: str | None = None
+    ) -> ApiKeyIdentity | None:
         """Authenticate a secret and derive its Workspace without trusting headers."""
 
         if not isinstance(secret, str) or not secret.strip():
@@ -160,9 +162,24 @@ class ApiKeyService:
             and secrets.compare_digest(secret.encode('utf-8'), global_secret.encode('utf-8'))
         ):
             workspace_service = getattr(self.ap, 'workspace_service', None)
-            if workspace_service is None or workspace_service.policy.multi_workspace_enabled:
+            if workspace_service is None:
                 return None
-            binding = await workspace_service.get_local_execution_binding()
+            if workspace_service.policy.multi_workspace_enabled:
+                deployment = getattr(self.ap, 'deployment', None)
+                if not getattr(deployment, 'local_multi_workspace', False):
+                    return None
+                # Local multi-Workspace: the global key only works when the caller
+                # names the target local Workspace explicitly.
+                if not requested_workspace_uuid or not requested_workspace_uuid.strip():
+                    return None
+                try:
+                    binding = await workspace_service.get_local_execution_binding(
+                        requested_workspace_uuid.strip()
+                    )
+                except Exception:
+                    return None
+            else:
+                binding = await workspace_service.get_local_execution_binding()
             return ApiKeyIdentity(
                 instance_uuid=binding.instance_uuid,
                 workspace_uuid=binding.workspace_uuid,

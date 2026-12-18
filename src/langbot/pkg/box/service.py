@@ -113,7 +113,11 @@ class BoxService:
         self._recovery = BoxBindingRecoveryCoordinator(self)
         self._transfers = BoxTransferCoordinator(self)
         self._policy = BoxPolicyManager(self)
-        self._cloud_managed = bool(getattr(getattr(ap, 'deployment', None), 'multi_workspace_enabled', False))
+        deployment = getattr(ap, 'deployment', None)
+        self._cloud_managed = bool(
+            getattr(deployment, 'multi_workspace_enabled', False)
+            and not getattr(deployment, 'local_multi_workspace', False)
+        )
         self._enabled = self._load_enabled()
         self._runtime_connector: BoxRuntimeConnector | None = None
         if client is None:

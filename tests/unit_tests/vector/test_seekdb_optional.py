@@ -8,7 +8,7 @@ import pytest
 from tests.utils.import_isolation import isolated_sys_modules
 
 
-_INSTALL_HINT = "Install LangBot with the 'seekdb' extra"
+_INSTALL_HINT = "Install DSimbot with the 'seekdb' extra"
 
 
 def test_seekdb_vector_backend_reports_missing_optional_extra() -> None:

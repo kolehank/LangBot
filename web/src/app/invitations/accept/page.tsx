@@ -440,9 +440,9 @@ export default function AcceptInvitationPage() {
               ) : (
                 <Button
                   className="w-full"
-                  onClick={() => navigate('/login?invitation=1&auto=space')}
+                  onClick={() => navigate('/login?invitation=1')}
                 >
-                  {t('common.loginWithSpace')}
+                  {t('common.loginWithPassword')}
                 </Button>
               )}
             </div>

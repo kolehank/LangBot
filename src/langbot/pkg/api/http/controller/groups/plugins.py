@@ -130,20 +130,48 @@ class PluginsRouterGroup(group.RouterGroup):
         """Fence an authenticated resource request to its injected Workspace."""
         return await self.ap.plugin_connector.require_workspace_context(request_context)
 
-    async def _require_public_plugin_runtime_context(self) -> ExecutionContext:
-        """Resolve public assets only for the OSS singleton Workspace.
+    async def _require_public_plugin_runtime_context(
+        self,
+        workspace_uuid: str | None = None,
+        *,
+        author: str | None = None,
+        plugin_name: str | None = None,
+    ) -> ExecutionContext:
+        """Resolve public plugin assets for one explicit Workspace.
 
-        Public image and iframe requests cannot carry the WebUI bearer token.
-        They therefore remain available for the one-Workspace Core deployment,
-        but fail closed instead of guessing a Workspace when multi-Workspace
-        policy is active.
+        Public image/iframe requests cannot carry the WebUI bearer token. In
+        single-Workspace mode the only local Workspace is implied. In local
+        multi-Workspace mode the URL must name its Workspace and the plugin must
+        be installed there; Cloud multi-Workspace keeps the old fail-closed
+        behaviour until a signed public-asset contract exists.
         """
 
         workspace_service = getattr(self.ap, 'workspace_service', None)
         policy = getattr(workspace_service, 'policy', None)
-        if workspace_service is None or policy is None or getattr(policy, 'multi_workspace_enabled', False):
+        deployment = getattr(self.ap, 'deployment', None)
+        if workspace_service is None or policy is None:
             raise WorkspaceNotFoundError('Plugin resource not found')
-        binding = await workspace_service.get_local_execution_binding()
+        if not getattr(policy, 'multi_workspace_enabled', False):
+            binding = await workspace_service.get_local_execution_binding()
+        else:
+            if not getattr(deployment, 'local_multi_workspace', False) or not workspace_uuid:
+                raise WorkspaceNotFoundError('Plugin resource not found')
+            binding = await workspace_service.get_local_execution_binding(workspace_uuid)
+            if author is not None and plugin_name is not None:
+                tenant_uow = getattr(self.ap.persistence_mgr, 'tenant_uow', None)
+                statement = sqlalchemy.select(persistence_plugin.PluginSetting).where(
+                    persistence_plugin.PluginSetting.workspace_uuid == workspace_uuid,
+                    persistence_plugin.PluginSetting.plugin_author == author,
+                    persistence_plugin.PluginSetting.plugin_name == plugin_name,
+                    persistence_plugin.PluginSetting.tombstoned_at.is_(None),
+                )
+                if callable(tenant_uow):
+                    async with tenant_uow(workspace_uuid) as uow:
+                        installed = (await uow.session.execute(statement)).scalars().first()
+                else:
+                    installed = (await self.ap.persistence_mgr.execute_async(statement)).scalars().first()
+                if installed is None:
+                    raise WorkspaceNotFoundError('Plugin resource not found')
         execution_context = ExecutionContext(
             instance_uuid=binding.instance_uuid,
             workspace_uuid=binding.workspace_uuid,
@@ -813,7 +841,11 @@ class PluginsRouterGroup(group.RouterGroup):
         )
         async def _(author: str, plugin_name: str) -> quart.Response:
             try:
-                await self._require_public_plugin_runtime_context()
+                await self._require_public_plugin_runtime_context(
+                    quart.request.args.get('workspace_uuid'),
+                    author=author,
+                    plugin_name=plugin_name,
+                )
                 icon_data = await self.ap.plugin_connector.get_plugin_icon(author, plugin_name)
                 if not icon_data or not icon_data.get('plugin_icon_base64'):
                     return quart.Response('Icon not found', status=404)
@@ -829,7 +861,11 @@ class PluginsRouterGroup(group.RouterGroup):
         )
         async def _(author: str, plugin_name: str, filepath: str) -> quart.Response:
             try:
-                await self._require_public_plugin_runtime_context()
+                await self._require_public_plugin_runtime_context(
+                    quart.request.args.get('workspace_uuid'),
+                    author=author,
+                    plugin_name=plugin_name,
+                )
                 asset_path = _normalize_plugin_asset_path(filepath)
                 if asset_path is None:
                     return quart.Response('Asset not found', status=404)

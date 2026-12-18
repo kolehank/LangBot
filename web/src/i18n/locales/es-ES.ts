@@ -5907,8 +5907,6 @@ const esES = {
         'El Bot está activado. Envíale un mensaje desde tu plataforma de mensajería para continuar.',
       messageReceived:
         'El Bot recibió un mensaje. Puedes continuar al siguiente paso.',
-      messageReceivedLocalAccountWarning:
-        'La conexión del Bot está configurada correctamente y recibió un mensaje. Como no has iniciado sesión con una cuenta de DSimbot, las llamadas al modelo pueden fallar; continúa al siguiente paso para añadir tu propio modelo.',
       pageBotPreviewFailed:
         'No se pudo cargar el chat de prueba. Guarda la configuración de nuevo para reintentar.',
       pageBotTestPrompt:

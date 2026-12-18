@@ -370,8 +370,12 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
         super().__init__(ap)
         self.runtime_disconnect_callback = runtime_disconnect_callback
         self.is_enable_plugin = self.ap.instance_config.data.get('plugin', {}).get('enable', True)
+        deployment = getattr(ap, 'deployment', None)
+        local_multi = bool(getattr(deployment, 'local_multi_workspace', False))
         self.runtime_profile: typing.Literal['oss_dev', 'shared'] = (
-            'shared' if getattr(getattr(ap, 'deployment', None), 'mode', 'oss') == 'cloud' else 'oss_dev'
+            'shared'
+            if getattr(deployment, 'mode', 'oss') == 'cloud' or local_multi
+            else 'oss_dev'
         )
         self._align_plugin_file_transfer_root()
         self.runtime_identity: RuntimeIdentity | None = None
@@ -506,6 +510,16 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
         if self.runtime_profile != 'shared':
             return
         if os.environ.get(PLUGIN_FILE_STORAGE_DIR_ENV):
+            return
+        deployment = getattr(self.ap, 'deployment', None)
+        if getattr(deployment, 'local_multi_workspace', False):
+            # macOS/Windows cannot hand the shared Runtime the Linux /tmp path:
+            # /tmp may be a symlink and the SDK refuses symlinked transfer roots.
+            from ..utils import paths
+
+            root = paths.get_data_path('temp', 'lbp-rpc')
+            os.makedirs(root, mode=0o700, exist_ok=True)
+            os.environ[PLUGIN_FILE_STORAGE_DIR_ENV] = root
             return
         os.environ[PLUGIN_FILE_STORAGE_DIR_ENV] = SHARED_WORKER_FILE_STORAGE_DIR
 

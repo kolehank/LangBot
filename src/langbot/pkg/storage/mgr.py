@@ -261,6 +261,7 @@ class StorageMgr:
         object_key: str,
         *,
         expected_owner_type: str,
+        workspace_uuid: str | None = None,
     ) -> bytes | None:
         """Load an opaque public object after validating its trusted scope."""
 
@@ -269,7 +270,10 @@ class StorageMgr:
             return None
         if match.group('instance') != self._digest(self.ap.workspace_service.instance_uuid, 24):
             return None
-        workspace_uuid = match.group('workspace')
+        object_workspace_uuid = match.group('workspace')
+        if workspace_uuid is not None and object_workspace_uuid != workspace_uuid:
+            return None
+        workspace_uuid = object_workspace_uuid
         generation = int(match.group('generation'))
         with bounded_executor.blocking_work_scope(workspace_uuid):
             try:

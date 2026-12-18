@@ -268,13 +268,13 @@ class PluginWorkerLauncher:
             raise ValueError("Plugin worker launcher profile cannot be changed")
 
         if runtime_profile == "shared":
-            if self.platform == "win32":
-                # Windows cannot express nsjail or delegated cgroup v2, so a
-                # local development host executes per-plugin workers while the
-                # shared authorization contract itself is unchanged.  Linux
-                # deployments keep the fences below.
+            if self.platform in ("win32", "darwin"):
+                # These desktop hosts cannot express nsjail or delegated cgroup
+                # v2, so a local development host executes per-plugin workers
+                # while the shared authorization contract itself is unchanged.
+                # Linux deployments keep the fences below.
                 logger.warning(
-                    "Shared plugin workers require Linux nsjail; running per-plugin workers on this Windows host."
+                    "Shared plugin workers require Linux nsjail; running per-plugin workers on this host."
                 )
                 self.effective_profile = "oss_dev"
             else:

@@ -653,7 +653,7 @@ class RouterGroup(abc.ABC):
         quart.g.usage_api_key_auth = True
         authenticator = getattr(self.ap.apikey_service, 'authenticate_api_key', None)
         if callable(authenticator):
-            authenticated = authenticator(api_key)
+            authenticated = authenticator(api_key, requested_workspace_uuid=quart.request.headers.get('X-Workspace-Id'))
             if inspect.isawaitable(authenticated):
                 identity = await authenticated
                 if identity is not None:
@@ -711,6 +711,8 @@ class RouterGroup(abc.ABC):
         if deployment is None or not getattr(deployment, 'multi_workspace_enabled', False):
             return 0
         resolver = getattr(self.ap, 'entitlement_resolver', None)
+        if resolver is None and getattr(deployment, 'local_multi_workspace', False):
+            return 0
         if resolver is None:
             raise EntitlementUnavailableError('Workspace entitlement resolver is unavailable')
         if instance_uuid != resolver.instance_uuid:
