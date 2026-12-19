@@ -20,7 +20,7 @@ import langbot_plugin.api.entities.builtin.provider.message as provider_message
 from ..utils import importutil
 from ..api.http.authz import WorkspaceRequiredError
 from ..api.http.context import ExecutionContext, PrincipalContext, PrincipalType, RequestContext
-from ..workspace.errors import WorkspaceError, WorkspaceInvariantError
+from ..workspace.errors import WorkspaceError, WorkspaceExecutionUnavailableError, WorkspaceInvariantError
 from .binding_guard import (
     anext_tracking_suspension,
     await_tracking_suspension,
@@ -1166,7 +1166,15 @@ class PipelineManager:
 
         # load pipelines
         for pipeline in pipelines:
-            binding = await self.ap.workspace_service.get_execution_binding(pipeline.workspace_uuid)
+            try:
+                binding = await self.ap.workspace_service.get_execution_binding(pipeline.workspace_uuid)
+            except WorkspaceExecutionUnavailableError:
+                # Archived/inactive local Workspaces keep their rows for retention,
+                # but their pipelines must not block startup for active Workspaces.
+                self.ap.logger.info(
+                    f'Skipping pipeline {pipeline.uuid} in inactive Workspace {pipeline.workspace_uuid}'
+                )
+                continue
             await self.load_pipeline(
                 ExecutionContext(
                     instance_uuid=binding.instance_uuid,

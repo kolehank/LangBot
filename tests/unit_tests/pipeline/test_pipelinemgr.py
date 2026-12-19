@@ -9,7 +9,11 @@ from importlib import import_module
 
 from langbot.pkg.api.http.context import ExecutionContext
 from langbot.pkg.workspace.entities import WorkspaceExecutionBinding
-from langbot.pkg.workspace.errors import WorkspaceGenerationMismatchError, WorkspaceInvariantError
+from langbot.pkg.workspace.errors import (
+    WorkspaceExecutionUnavailableError,
+    WorkspaceGenerationMismatchError,
+    WorkspaceInvariantError,
+)
 
 
 RUNNER_ID = 'plugin:langbot-team/LocalAgent/default'
@@ -598,3 +602,42 @@ async def test_stage_generator_is_closed_in_the_query_task(mock_app, sample_quer
     for _ in range(5):
         await asyncio.sleep(0)
     assert loop_errors == []
+
+
+@pytest.mark.asyncio
+async def test_local_startup_skips_pipelines_in_inactive_workspaces(mock_app):
+    active = Mock(
+        uuid='active-pipeline',
+        workspace_uuid='active-workspace',
+        stages=[],
+        config={},
+        extensions_preferences={},
+    )
+    archived = Mock(
+        uuid='archived-pipeline',
+        workspace_uuid='archived-workspace',
+        stages=[],
+        config={},
+        extensions_preferences={},
+    )
+    mock_app.persistence_mgr.execute_async = AsyncMock(
+        return_value=Mock(all=Mock(return_value=[active, archived]))
+    )
+    mock_app.workspace_service.get_execution_binding = AsyncMock(
+        side_effect=lambda workspace_uuid, **kwargs: SimpleNamespace(
+            instance_uuid='test-instance',
+            workspace_uuid=workspace_uuid,
+            placement_generation=1,
+        )
+        if workspace_uuid == 'active-workspace'
+        else (_ for _ in ()).throw(
+            WorkspaceExecutionUnavailableError(f'Workspace {workspace_uuid!r} is not active')
+        )
+    )
+    manager = get_pipelinemgr_module().PipelineManager(mock_app)
+    manager.stage_dict = {}
+
+    await manager.load_pipelines_from_db()
+
+    assert len(manager.pipelines) == 1
+    assert manager.pipelines[0].workspace_uuid == 'active-workspace'

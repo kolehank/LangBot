@@ -19,7 +19,12 @@ from ...discover import engine
 from ...entity.errors import provider as provider_errors
 from ...entity.persistence import model as persistence_model
 from ...workspace.entities import WorkspaceExecutionBinding
-from ...workspace.errors import WorkspaceError, WorkspaceInvariantError, WorkspaceNotFoundError
+from ...workspace.errors import (
+    WorkspaceError,
+    WorkspaceExecutionUnavailableError,
+    WorkspaceInvariantError,
+    WorkspaceNotFoundError,
+)
 from . import requester, token
 
 
@@ -515,6 +520,9 @@ class ModelManager:
                 self.ap.logger.warning(
                     f'Requester {exc.requester_name} not found, skipping provider {provider_entity.uuid}'
                 )
+            except WorkspaceExecutionUnavailableError:
+                # Archived/inactive Workspaces keep resources for retention only.
+                continue
             except Exception as exc:
                 self.ap.logger.error(f'Failed to load provider {provider_entity.uuid}: {exc}\n{traceback.format_exc()}')
 
@@ -566,6 +574,9 @@ class ModelManager:
                     self._cache_key(context, model_entity.uuid),
                     runtime_model,
                 )
+            except WorkspaceExecutionUnavailableError:
+                # Archived/inactive Workspaces keep resources for retention only.
+                continue
             except Exception as exc:
                 self.ap.logger.error(f'Failed to load model {model_entity.uuid}: {exc}\n{traceback.format_exc()}')
 
@@ -595,6 +606,9 @@ class ModelManager:
                 self.ap.logger.warning(
                     f'Requester {exc.requester_name} not found, skipping provider {provider_entity.uuid}'
                 )
+            except WorkspaceExecutionUnavailableError:
+                # Archived/inactive Workspaces keep resources for retention only.
+                continue
             except Exception as exc:
                 self.ap.logger.error(f'Failed to load provider {provider_entity.uuid}: {exc}\n{traceback.format_exc()}')
 
@@ -647,6 +661,9 @@ class ModelManager:
                     self._cache_key(context, model_entity.uuid),
                     runtime_model,
                 )
+            except WorkspaceExecutionUnavailableError:
+                # Archived/inactive Workspaces keep resources for retention only.
+                continue
             except Exception as exc:
                 self.ap.logger.error(f'Failed to load model {model_entity.uuid}: {exc}\n{traceback.format_exc()}')
 
