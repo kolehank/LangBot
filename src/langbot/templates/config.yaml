@@ -582,7 +582,7 @@ box:
         provider: local  # 'local', 'juicefs' or 'opensandbox'
     local:
         profile: 'default'  # Network enabled by default. Use 'offline' to disable network by default.
-        image: ''  # Custom local sandbox image. Leave empty to use the profile default.
+        image: ''  # Custom local sandbox image (DSimbot: dsimbot-sandbox:latest). Leave empty to use the profile default.
         workspace_quota_mb: null  # Optional disk quota override (>= 0). null = profile default.
         # Extra environment variables injected into every Box exec payload.
         # The agent-supplied per-call env overrides matching keys. Values must be strings.

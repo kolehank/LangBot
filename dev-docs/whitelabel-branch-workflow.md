@@ -92,6 +92,7 @@ git push dstech develop
 - `src/langbot/templates/config.yaml`（当前策略：`plugin.enable_marketplace: true` + `space.url` 指向官方市场，`marketplace_upgrade.plugins: []` 禁自动升级；Models 网关、OAuth、遥测、版本检查、execution trace 保持关闭）
 - `desktop/src-tauri/tauri.conf.json`、`desktop/src-tauri/src/updates.rs`、`desktop/scripts/fetch-lbctl.mjs`
 - `web/index.html`、`desktop/index.html`、`web/src/i18n/**`、`desktop/src/locales/**`
+- 沙箱镜像（已放入本仓库）：`docker/dsimbot-sandbox/`（源于 `langbot-app/dockerfiles` 的 `langbot-sandbox/`，镜像名 `dsimbot-sandbox`；上游更新时人工比对同步，CI `.github/workflows/build-sandbox-image.yml` 构建并发布 `ghcr.io/<owner>/dsimbot-sandbox`；自托管配置 `box.local.image: dsimbot-sandbox:latest`）
 - 本地多空间增量：`src/langbot/pkg/workspace/local_multi.py`、`src/langbot/pkg/cloud/local_multi.py`、`groups/local_workspaces.py`、alembic `0080_local_multi_workspace.py`，以及上游 seam 文件（`workspace/service.py`、`groups/files.py`、`groups/plugins.py`、`pipeline/pool.py`、`platform/botmgr.py`、`storage/mgr.py`、`vector/mgr.py`、`plugin/connector.py`、`box/*`）。
 
 `scripts/whitelabel/check.py` 会自动检查品牌常量、i18n 旧品牌残留、模板配置关闭项、桌面更新阻断、内置市场和构建产物中的上游服务 URL。上游新增白标规则时，把断言补进这个脚本。

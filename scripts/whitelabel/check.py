@@ -83,6 +83,11 @@ for root, pattern in (
 
 require_token('src/langbot/templates/embed/widget.js', 'Powered by DSimbot')
 
+# Dedicated DSimbot sandbox image (vendored from langbot-app/dockerfiles).
+require_token('docker/dsimbot-sandbox/Dockerfile', 'WORKDIR /workspace')
+require_token('docker/dsimbot-sandbox/tests/smoke_test.py', 'test_default_matplotlib_renders_chinese')
+require_token('docker/dsimbot-sandbox/README.md', 'dsimbot-sandbox:latest')
+
 
 # 2. Shipped config: marketplace install stays available, hosted services stay closed.
 config_text = read('src/langbot/templates/config.yaml')
