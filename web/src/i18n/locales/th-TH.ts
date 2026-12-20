@@ -427,8 +427,7 @@ const thTH = {
       space: 'DSimbot Space',
       deepseek: 'DeepSeek',
       spaceHelp: 'ต้องใช้บัญชี DSimbot และหักเครดิตทุกครั้งที่ค้นหา',
-      deepseekHelp:
-        'ใช้ API key ของ DeepSeek ของเวิร์กสเปซเอง ไม่หักเครดิต DSimbot',
+      deepseekHelp: 'ใช้คีย์ API ของ DeepSeek ของพื้นที่ทำงานนี้',
       apiKey: 'API key',
       apiKeyHelp: 'API key จากแพลตฟอร์ม DeepSeek',
       apiKeySaved: 'มี key ที่บันทึกไว้แล้ว การกรอก key ใหม่จะแทนที่ key เดิม',
@@ -449,8 +448,7 @@ const thTH = {
       space: 'DSimbot Space',
       custom: 'โฮสต์เอง',
       off: 'ปิด',
-      autoHelp:
-        'ใช้เรนเดอร์เรอร์ของอินสแตนซ์ถ้ามีการตั้งค่าไว้ ไม่เช่นนั้นใช้ Space เมื่อเข้าสู่ระบบบัญชี DSimbot',
+      autoHelp: 'ใช้ตัวเรนเดอร์ของอินสแตนซ์หากกำหนดไว้ มิฉะนั้นข้อความจะใช้การวาดในตัวและการเรนเดอร์ HTML จะไม่สามารถใช้ได้',
       spaceHelp:
         'เรนเดอร์ผ่านเกตเวย์ DSimbot Models หัก 0.01 เครดิตต่อรูป และต้องใช้บัญชี DSimbot',
       customHelp:
@@ -468,6 +466,8 @@ const thTH = {
       testSpaceHelp: 'เรนเดอร์รูปเล็กหนึ่งรูปผ่าน Space และหัก 0.01 เครดิต',
       testCustomHelp: 'เรียก /healthz ของบริการที่บันทึกไว้',
       testOffHelp: 'ขณะปิดไม่มีบริการให้ทดสอบ',
+      testAutoHelp:
+        'ใช้ตัวเรนเดอร์ของอินสแตนซ์ที่บันทึกไว้ จะล้มเหลวหากไม่ได้กำหนดค่า',
       testPassed: 'บริการเรนเดอร์ใช้งานได้',
       testFailed: 'ทดสอบไม่สำเร็จ',
       errors: {

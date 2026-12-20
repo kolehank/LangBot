@@ -449,8 +449,7 @@ const esES = {
       deepseek: 'DeepSeek',
       spaceHelp:
         'Requiere una cuenta de DSimbot; cada búsqueda consume créditos',
-      deepseekHelp:
-        'Usa la clave de API de DeepSeek propia del espacio de trabajo; no consume créditos de DSimbot',
+      deepseekHelp: 'Usa la clave API de DeepSeek de este espacio de trabajo',
       apiKey: 'Clave de API',
       apiKeyHelp: 'Tu clave de API de la plataforma DeepSeek',
       apiKeySaved:
@@ -472,8 +471,7 @@ const esES = {
       space: 'DSimbot Space',
       custom: 'Autoalojado',
       off: 'Desactivado',
-      autoHelp:
-        'Usa el renderizador de la instancia si hay uno configurado; si no, Space cuando hay una cuenta de DSimbot iniciada',
+      autoHelp: 'Usa el renderizador de la instancia si está configurado; de lo contrario, el texto usa el dibujo integrado y el renderizado HTML no está disponible',
       spaceHelp:
         'Renderiza a través de la pasarela de DSimbot Models; cada imagen consume 0,01 créditos y requiere una cuenta de DSimbot',
       customHelp:
@@ -493,6 +491,8 @@ const esES = {
       testCustomHelp: 'Llama a /healthz del servicio guardado',
       testOffHelp:
         'No hay ningún servicio que probar mientras está desactivado',
+      testAutoHelp:
+        'Usa el renderizador de la instancia guardado; falla si no hay ninguno configurado',
       testPassed: 'El servicio de renderizado funciona',
       testFailed: 'La prueba falló',
       errors: {

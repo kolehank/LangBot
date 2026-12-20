@@ -453,8 +453,7 @@ const ptBR = {
       space: 'DSimbot Space',
       deepseek: 'DeepSeek',
       spaceHelp: 'Requer uma conta DSimbot; cada busca consome créditos',
-      deepseekHelp:
-        'Usa a chave de API da DeepSeek do próprio espaço de trabalho; não consome créditos da DSimbot',
+      deepseekHelp: 'Usa a chave API DeepSeek deste espaço de trabalho',
       apiKey: 'Chave de API',
       apiKeyHelp: 'Sua chave de API da plataforma DeepSeek',
       apiKeySaved: 'Há uma chave salva; digitar uma nova a substitui',
@@ -475,8 +474,7 @@ const ptBR = {
       space: 'DSimbot Space',
       custom: 'Auto-hospedado',
       off: 'Desativado',
-      autoHelp:
-        'Usa o renderizador da instância, se houver; senão, o Space quando uma conta DSimbot estiver conectada',
+      autoHelp: 'Usa o renderizador da instância se configurado; caso contrário, o texto usa o desenho integrado e a renderização HTML não estará disponível',
       spaceHelp:
         'Renderiza pelo gateway DSimbot Models; cada imagem consome 0,01 crédito e exige uma conta DSimbot',
       customHelp:
@@ -495,6 +493,8 @@ const ptBR = {
         'Renderiza uma imagem pequena pelo Space e consome 0,01 crédito',
       testCustomHelp: 'Chama /healthz do serviço salvo',
       testOffHelp: 'Não há serviço para testar enquanto estiver desativado',
+      testAutoHelp:
+        'Usa o renderizador da instância salvo; falha quando nenhum está configurado',
       testPassed: 'O serviço de renderização está funcionando',
       testFailed: 'O teste falhou',
       errors: {

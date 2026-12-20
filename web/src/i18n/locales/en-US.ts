@@ -437,8 +437,7 @@ const enUS = {
       space: 'DSimbot Space',
       deepseek: 'DeepSeek',
       spaceHelp: 'Requires a DSimbot account; each search uses credits',
-      deepseekHelp:
-        "Uses this Workspace's own DeepSeek API key; no DSimbot credits are used",
+      deepseekHelp: 'Uses this Workspace\'s own DeepSeek API key',
       apiKey: 'API key',
       apiKeyHelp: 'Your DeepSeek platform API key',
       apiKeySaved: 'A key is saved; entering a new one replaces it',
@@ -459,8 +458,7 @@ const enUS = {
       space: 'DSimbot Space',
       custom: 'Self-hosted',
       off: 'Off',
-      autoHelp:
-        'Uses the instance renderer if one is configured, otherwise Space once a DSimbot account is logged in',
+      autoHelp: 'Uses the instance renderer if one is configured; otherwise text uses built-in drawing and HTML rendering is unavailable',
       spaceHelp:
         'Renders through the DSimbot Models gateway; each image uses 0.01 credits and needs a DSimbot account',
       customHelp:
@@ -479,6 +477,8 @@ const enUS = {
         'Renders one small image through Space and uses 0.01 credits',
       testCustomHelp: 'Calls /healthz on the saved service',
       testOffHelp: 'There is no service to test while it is off',
+      testAutoHelp:
+        'Uses the saved instance renderer; fails when no renderer is configured',
       testPassed: 'Render service is working',
       testFailed: 'Test failed',
       errors: {

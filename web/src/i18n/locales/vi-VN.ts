@@ -439,8 +439,7 @@ const viVN = {
       space: 'DSimbot Space',
       deepseek: 'DeepSeek',
       spaceHelp: 'Cần tài khoản DSimbot; mỗi lần tìm kiếm sẽ trừ tín dụng',
-      deepseekHelp:
-        'Dùng API key DeepSeek riêng của không gian làm việc; không trừ tín dụng DSimbot',
+      deepseekHelp: 'Sử dụng khóa API DeepSeek của không gian làm việc này',
       apiKey: 'API key',
       apiKeyHelp: 'API key nền tảng DeepSeek của bạn',
       apiKeySaved: 'Đã lưu một key; nhập key mới sẽ thay thế key đó',
@@ -461,8 +460,7 @@ const viVN = {
       space: 'DSimbot Space',
       custom: 'Tự triển khai',
       off: 'Tắt',
-      autoHelp:
-        'Dùng trình kết xuất của phiên bản nếu đã cấu hình, nếu không thì dùng Space khi đã đăng nhập tài khoản DSimbot',
+      autoHelp: 'Dùng trình kết xuất của phiên bản nếu đã cấu hình; nếu không, văn bản dùng bộ vẽ tích hợp và không thể kết xuất HTML',
       spaceHelp:
         'Kết xuất qua cổng DSimbot Models; mỗi ảnh trừ 0,01 tín dụng và cần tài khoản DSimbot',
       customHelp:
@@ -480,6 +478,8 @@ const viVN = {
       testSpaceHelp: 'Kết xuất một ảnh nhỏ qua Space và trừ 0,01 tín dụng',
       testCustomHelp: 'Gọi /healthz của dịch vụ đã lưu',
       testOffHelp: 'Không có dịch vụ nào để kiểm tra khi đang tắt',
+      testAutoHelp:
+        'Dùng trình kết xuất của phiên bản đã lưu; sẽ lỗi nếu chưa cấu hình',
       testPassed: 'Dịch vụ kết xuất hoạt động',
       testFailed: 'Kiểm tra thất bại',
       errors: {

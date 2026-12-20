@@ -407,7 +407,7 @@ const zhHant = {
       space: 'DSimbot Space',
       deepseek: 'DeepSeek',
       spaceHelp: '需要登入 DSimbot 帳號，按次扣點數',
-      deepseekHelp: '使用工作區自己的 DeepSeek API key，不扣 DSimbot 點數',
+      deepseekHelp: '使用工作區自己的 DeepSeek API key',
       apiKey: 'API key',
       apiKeyHelp: '填寫 DeepSeek 開放平台的 API key',
       apiKeySaved: '已儲存一個 key；填寫新的 key 會取代它',
@@ -427,7 +427,7 @@ const zhHant = {
       space: 'DSimbot Space',
       custom: '自行部署',
       off: '關閉',
-      autoHelp: '實例設定了渲染服務時用它，否則在登入 DSimbot 帳號後使用 Space',
+      autoHelp: '實例設定了渲染服務時使用它；否則文字轉圖片使用內建繪製，HTML 渲染不可用',
       spaceHelp:
         '透過 DSimbot Models 閘道渲染，每張圖扣 0.01 點數，需要登入 DSimbot 帳號',
       customHelp:
@@ -443,6 +443,8 @@ const zhHant = {
       testSpaceHelp: '會用 Space 渲染一張小圖，扣 0.01 點數',
       testCustomHelp: '會請求已儲存服務的 /healthz',
       testOffHelp: '關閉時沒有可測試的服務',
+      testAutoHelp:
+        '會使用已儲存的實例渲染服務；未設定時測試失敗',
       testPassed: '渲染服務可用',
       testFailed: '測試失敗',
       errors: {

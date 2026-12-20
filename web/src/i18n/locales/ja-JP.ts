@@ -446,8 +446,7 @@ const jaJP = {
       space: 'DSimbot Space',
       deepseek: 'DeepSeek',
       spaceHelp: 'DSimbot アカウントが必要で、検索ごとにクレジットを消費します',
-      deepseekHelp:
-        'ワークスペース独自の DeepSeek API キーを使い、DSimbot クレジットは消費しません',
+      deepseekHelp: 'このワークスペース独自の DeepSeek API キーを使用します',
       apiKey: 'API キー',
       apiKeyHelp: 'DeepSeek プラットフォームの API キー',
       apiKeySaved: 'キーは保存済みです。新しいキーを入力すると置き換わります',
@@ -468,8 +467,7 @@ const jaJP = {
       space: 'DSimbot Space',
       custom: 'セルフホスト',
       off: 'オフ',
-      autoHelp:
-        'インスタンスにレンダラーが設定されていればそれを使い、なければ DSimbot アカウントにログインしている場合に Space を使います',
+      autoHelp: 'インスタンスにレンダラーが設定されている場合はそれを使用します。未設定の場合、テキストは内蔵描画を使い、HTML レンダリングは利用できません',
       spaceHelp:
         'DSimbot Models ゲートウェイでレンダリングし、画像 1 枚ごとに 0.01 クレジットを消費します。DSimbot アカウントが必要です',
       customHelp:
@@ -488,6 +486,8 @@ const jaJP = {
         'Space で小さな画像を 1 枚レンダリングし、0.01 クレジットを消費します',
       testCustomHelp: '保存済みサービスの /healthz を呼び出します',
       testOffHelp: 'オフの間はテストするサービスがありません',
+      testAutoHelp:
+        '保存されたインスタンスのレンダラーを使用します。未設定の場合は失敗します',
       testPassed: 'レンダリングサービスは利用可能です',
       testFailed: 'テストに失敗しました',
       errors: {

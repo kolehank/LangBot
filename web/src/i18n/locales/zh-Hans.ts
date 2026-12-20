@@ -407,7 +407,7 @@ const zhHans = {
       space: 'DSimbot Space',
       deepseek: 'DeepSeek',
       spaceHelp: '需要登录 DSimbot 账号，按次扣积分',
-      deepseekHelp: '使用工作区自己的 DeepSeek API key，不扣 DSimbot 积分',
+      deepseekHelp: '使用工作区自己的 DeepSeek API key',
       apiKey: 'API key',
       apiKeyHelp: '填写 DeepSeek 开放平台的 API key',
       apiKeySaved: '已保存一个 key；填写新的 key 会替换它',
@@ -427,7 +427,7 @@ const zhHans = {
       space: 'DSimbot Space',
       custom: '自部署',
       off: '关闭',
-      autoHelp: '实例配置了渲染服务时用它，否则在登录 DSimbot 账号后使用 Space',
+      autoHelp: '实例配置了渲染服务时使用它；否则文本转图片使用内置绘制，HTML 渲染不可用',
       spaceHelp:
         '通过 DSimbot Models 网关渲染，每张图扣 0.01 积分，需要登录 DSimbot 账号',
       customHelp:
@@ -443,6 +443,8 @@ const zhHans = {
       testSpaceHelp: '会用 Space 渲染一张小图，扣 0.01 积分',
       testCustomHelp: '会请求已保存服务的 /healthz',
       testOffHelp: '关闭时没有可测试的服务',
+      testAutoHelp:
+        '会使用已保存的实例渲染服务；未配置时测试失败',
       testPassed: '渲染服务可用',
       testFailed: '测试失败',
       errors: {

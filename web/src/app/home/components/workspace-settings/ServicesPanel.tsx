@@ -5,7 +5,6 @@ import { toast } from 'sonner';
 import type {
   RenderServiceProvider,
   RenderServiceSettings,
-  SearchServiceProvider,
   SearchServiceSettings,
 } from '@/app/infra/entities/api';
 import { backendClient, useCurrentWorkspace } from '@/app/infra/http';
@@ -35,8 +34,6 @@ function errorText(error: unknown, fallback: string) {
 
 /** Render errors carry a bare machine code as their message; show the known ones in words. */
 const RENDER_ERROR_KEYS: Record<string, string> = {
-  render_needs_account: 'workspaceServices.render.errors.needsAccount',
-  render_no_credits: 'workspaceServices.render.errors.noCredits',
   render_unavailable: 'workspaceServices.render.errors.unavailable',
   unauthorized: 'workspaceServices.render.errors.unauthorized',
 };
@@ -123,26 +120,24 @@ function SearchServiceGroup({
 }) {
   const { t } = useTranslation();
   const [saved, setSaved] = useState(initial);
-  const [provider, setProvider] = useState<SearchServiceProvider>(
-    initial.services.search.provider,
-  );
   const [apiKey, setApiKey] = useState('');
   const [saving, setSaving] = useState(false);
 
   const search = saved.services.search;
   const hasSavedKey = search.api_key === SECRET_MASK;
-  const dirty = provider !== search.provider || apiKey.trim() !== '';
-  const needsKey = provider === 'deepseek' && !hasSavedKey && !apiKey.trim();
+  // DSimbot Space is closed in this white-label build. Legacy 'space' settings
+  // are migrated to DeepSeek when the member saves a key.
+  const dirty = search.provider !== 'deepseek' || apiKey.trim() !== '';
+  const needsKey = !hasSavedKey && !apiKey.trim();
 
   async function save() {
     setSaving(true);
     try {
       const result = await backendClient.setSearchServiceSettings(
-        provider,
+        'deepseek',
         apiKey.trim() ? apiKey.trim() : undefined,
       );
       setSaved(result);
-      setProvider(result.services.search.provider);
       setApiKey('');
       toast.success(t('workspaceServices.saved'));
     } catch (error) {
@@ -172,65 +167,41 @@ function SearchServiceGroup({
       <SettingRow
         labelId="workspace-search-provider-label"
         label={t('workspaceServices.search.provider')}
+        description={t('workspaceServices.search.deepseekHelp')}
+      >
+        <span
+          className="text-sm font-medium"
+          aria-labelledby="workspace-search-provider-label"
+        >
+          DeepSeek
+        </span>
+      </SettingRow>
+      <SettingRow
+        labelId="workspace-search-key-label"
+        label={t('workspaceServices.search.apiKey')}
         description={t(
-          provider === 'space'
-            ? 'workspaceServices.search.spaceHelp'
-            : 'workspaceServices.search.deepseekHelp',
+          hasSavedKey
+            ? 'workspaceServices.search.apiKeySaved'
+            : 'workspaceServices.search.apiKeyHelp',
         )}
       >
-        <Select
-          value={provider}
-          onValueChange={(value) => setProvider(value as SearchServiceProvider)}
+        <Input
+          type="password"
+          autoComplete="off"
+          className="w-full sm:w-64"
+          aria-labelledby="workspace-search-key-label"
+          placeholder={
+            hasSavedKey ? t('workspaceServices.search.apiKeyKeep') : 'sk-...'
+          }
+          value={apiKey}
+          onChange={(event) => setApiKey(event.target.value)}
           disabled={saving || !canManage}
-        >
-          <SelectTrigger
-            className="w-full sm:w-48"
-            aria-labelledby="workspace-search-provider-label"
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="space">
-              {t('workspaceServices.search.space')}
-            </SelectItem>
-            <SelectItem value="deepseek">
-              {t('workspaceServices.search.deepseek')}
-            </SelectItem>
-          </SelectContent>
-        </Select>
+        />
       </SettingRow>
-      {provider === 'deepseek' && (
-        <SettingRow
-          labelId="workspace-search-key-label"
-          label={t('workspaceServices.search.apiKey')}
-          description={t(
-            hasSavedKey
-              ? 'workspaceServices.search.apiKeySaved'
-              : 'workspaceServices.search.apiKeyHelp',
-          )}
-        >
-          <Input
-            type="password"
-            autoComplete="off"
-            className="w-full sm:w-64"
-            aria-labelledby="workspace-search-key-label"
-            placeholder={
-              hasSavedKey ? t('workspaceServices.search.apiKeyKeep') : 'sk-...'
-            }
-            value={apiKey}
-            onChange={(event) => setApiKey(event.target.value)}
-            disabled={saving || !canManage}
-          />
-        </SettingRow>
-      )}
       {canManage && (
         <ActionsRow
           label={t('workspaceServices.search.test')}
-          description={t(
-            search.provider === 'space'
-              ? 'workspaceServices.search.testSpaceHelp'
-              : 'workspaceServices.search.testHelp',
-          )}
+          description={t('workspaceServices.search.testHelp')}
           dirty={dirty}
           canSave={!needsKey}
           saving={saving}
@@ -251,21 +222,27 @@ function RenderServiceGroup({
   canManage: boolean;
 }) {
   const { t } = useTranslation();
+  const normalizeProvider = (
+    value: RenderServiceProvider,
+  ): RenderServiceProvider => (value === 'space' ? null : value);
   const [saved, setSaved] = useState(initial);
   const [provider, setProvider] = useState<RenderServiceProvider>(
-    initial.services.render.provider,
+    normalizeProvider(initial.services.render.provider),
   );
   const [url, setUrl] = useState(initial.services.render.url);
   const [token, setToken] = useState('');
   const [saving, setSaving] = useState(false);
 
   const render = saved.services.render;
+  const savedProvider = normalizeProvider(render.provider);
   const trimmedUrl = url.trim().replace(/\/+$/, '');
   // Core drops the saved token when the URL changes.
   const hasSavedToken =
     render.token === SECRET_MASK && trimmedUrl === render.url;
+  // Legacy 'space' is normalized to Auto and migrated on save.
   const dirty =
-    provider !== render.provider ||
+    provider !== savedProvider ||
+    render.provider !== savedProvider ||
     (provider === 'custom' &&
       (trimmedUrl !== render.url || token.trim() !== ''));
   const canSave = provider !== 'custom' || /^https?:\/\/\S+$/.test(trimmedUrl);
@@ -279,7 +256,7 @@ function RenderServiceGroup({
         provider === 'custom' && token.trim() ? token.trim() : undefined,
       );
       setSaved(result);
-      setProvider(result.services.render.provider);
+      setProvider(normalizeProvider(result.services.render.provider));
       setUrl(result.services.render.url);
       setToken('');
       toast.success(t('workspaceServices.saved'));
@@ -309,12 +286,12 @@ function RenderServiceGroup({
     }
   }
 
-  const helpKey = {
-    [AUTO]: 'workspaceServices.render.autoHelp',
-    space: 'workspaceServices.render.spaceHelp',
-    custom: 'workspaceServices.render.customHelp',
-    off: 'workspaceServices.render.offHelp',
-  }[provider ?? AUTO];
+  const helpKey =
+    provider === 'custom'
+      ? 'workspaceServices.render.customHelp'
+      : provider === 'off'
+        ? 'workspaceServices.render.offHelp'
+        : 'workspaceServices.render.autoHelp';
 
   return (
     <SettingsGroup
@@ -345,9 +322,6 @@ function RenderServiceGroup({
           <SelectContent>
             <SelectItem value={AUTO}>
               {t('workspaceServices.render.auto')}
-            </SelectItem>
-            <SelectItem value="space">
-              {t('workspaceServices.render.space')}
             </SelectItem>
             <SelectItem value="custom">
               {t('workspaceServices.render.custom')}
@@ -404,11 +378,11 @@ function RenderServiceGroup({
         <ActionsRow
           label={t('workspaceServices.render.test')}
           description={t(
-            render.provider === 'custom'
+            savedProvider === 'custom'
               ? 'workspaceServices.render.testCustomHelp'
-              : render.provider === 'off'
+              : savedProvider === 'off'
                 ? 'workspaceServices.render.testOffHelp'
-                : 'workspaceServices.render.testSpaceHelp',
+                : 'workspaceServices.render.testAutoHelp',
           )}
           dirty={dirty}
           canSave={canSave}
