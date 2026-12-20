@@ -1,0 +1,109 @@
+name: Build Sandbox Image
+
+on:
+  push:
+    branches:
+      - master
+      - rebrand
+      - develop
+      - "whitelabel/**"
+      - "release/**"
+    paths:
+      - "docker/dsimbot-sandbox/**"
+      - ".github/workflows/build-sandbox-image.yml"
+  pull_request:
+    paths:
+      - "docker/dsimbot-sandbox/**"
+      - ".github/workflows/build-sandbox-image.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-sandbox:
+    name: DSimbot sandbox image
+    if: ${{ github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Resolve image tags
+        id: image
+        shell: bash
+        run: |
+          set -euo pipefail
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          image="ghcr.io/${owner}/dsimbot-sandbox"
+          tags="${image}:sha-${GITHUB_SHA}"
+          push="true"
+          platforms="linux/amd64,linux/arm64"
+
+          if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
+            push="false"
+            platforms="linux/amd64"
+          elif [[ "${GITHUB_EVENT_NAME}" == "release" ]]; then
+            version="${GITHUB_REF_NAME}"
+            tags="${tags}"$'\n'"${image}:${version}"
+            if [[ "${PRERELEASE}" == "true" ]]; then
+              platforms="linux/amd64,linux/arm64"
+            else
+              tags="${tags}"$'\n'"${image}:latest"
+            fi
+          elif [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
+            branch="${GITHUB_REF#refs/heads/}"
+            branch_tag="${branch//\//-}"
+            tags="${image}:${branch_tag}"$'\n'"${tags}"
+            if [[ "${branch}" == "master" || "${branch}" == "rebrand" ]]; then
+              tags="${tags}"$'\n'"${image}:latest"
+            fi
+          else
+            tags="${tags}"$'\n'"${image}:latest"
+          fi
+
+          {
+            echo "image=${image}"
+            echo "push=${push}"
+            echo "platforms=${platforms}"
+            echo "tags<<TAGS_EOF"
+            echo "${tags}"
+            echo "TAGS_EOF"
+          } >> "$GITHUB_OUTPUT"
+        env:
+          PRERELEASE: ${{ github.event.release.prerelease }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GitHub Container Registry
+        if: steps.image.outputs.push == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and publish sandbox image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./docker/dsimbot-sandbox
+          file: ./docker/dsimbot-sandbox/Dockerfile
+          platforms: ${{ steps.image.outputs.platforms }}
+          push: ${{ steps.image.outputs.push == 'true' }}
+          tags: ${{ steps.image.outputs.tags }}
+          cache-from: type=gha,scope=dsimbot-sandbox
+          cache-to: type=gha,mode=max,scope=dsimbot-sandbox
+          labels: |
+            org.opencontainers.image.title=DSimbot Sandbox
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
